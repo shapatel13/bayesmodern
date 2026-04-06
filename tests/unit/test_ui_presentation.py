@@ -3,7 +3,14 @@ from __future__ import annotations
 from llm.structured_output import ResearchReport
 from ui.charts.probabilities import differential_figure
 from ui.components.report_cards import headline_cards
-from ui.viewmodels.cockpit import build_differential_display, next_test_rows, summarize_next_steps, technical_next_test_rows
+from ui.viewmodels.cockpit import (
+    build_clinician_brief,
+    build_differential_display,
+    grouped_next_test_rows,
+    next_test_rows,
+    summarize_next_steps,
+    technical_next_test_rows,
+)
 
 
 def _build_report(*, first_disposition: str = "defer") -> ResearchReport:
@@ -212,3 +219,17 @@ def test_differential_display_collapses_low_support_tail_into_bucket_rows() -> N
     display = build_differential_display(report, named_limit=3, low_support_threshold=0.025)
     assert display["hidden_count"] == 2
     assert any(row["Diagnosis"] == "Other low-support diagnoses" for row in display["display_rows"])
+
+
+def test_clinician_brief_splits_result_into_three_plain_language_sections() -> None:
+    brief = build_clinician_brief(_build_report())
+    assert brief["what_i_think"]["headline"] == "Acute Decompensated Heart Failure"
+    assert "Main physiology" in " ".join(brief["what_i_think"]["bullets"])
+    assert brief["what_im_worried_about"]["headline"] == "Icu Consider"
+    assert brief["what_to_do_now"]["headline"] == "Repeat hemoglobin trend"
+
+
+def test_grouped_next_test_rows_bucket_tests_by_actionability() -> None:
+    grouped = grouped_next_test_rows(_build_report())
+    assert grouped["Do now"][0]["Test"] == "Repeat hemoglobin trend"
+    assert grouped["Can wait"][0]["Test"] == "CT Pulmonary Angiography"

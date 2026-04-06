@@ -9,6 +9,11 @@ _DISPOSITION_LABELS = {
     "unnecessary": "Usually not helpful now",
     "already_answered": "Already done",
 }
+_CALIBRATION_LABELS = {
+    "confident": "More stable",
+    "moderately_uncertain": "Some uncertainty",
+    "fragile": "Needs caution",
+}
 
 
 def _fit_label_display(value: str) -> str:
@@ -17,6 +22,18 @@ def _fit_label_display(value: str) -> str:
         "partial_fit": "Partial fit",
         "weak_fit": "Weak fit",
     }.get(value, value.replace("_", " ").title())
+
+
+def _plain_calibration(value: str) -> str:
+    return _CALIBRATION_LABELS.get(value, value.replace("_", " ").title())
+
+
+def plain_calibration_label(value: str) -> str:
+    return _plain_calibration(value)
+
+
+def _percent_display(value: float) -> str:
+    return f"{round(value * 100):.0f}%"
 
 
 def _humanize_slug(value: str) -> str:
@@ -99,6 +116,56 @@ def summarize_next_steps(report: ResearchReport) -> dict[str, object]:
     }
 
 
+def build_clinician_brief(report: ResearchReport) -> dict[str, dict[str, object]]:
+    top = report.differential.ranked[0] if report.differential.ranked else None
+    runner_ups = [entry.name for entry in report.differential.ranked[1:3]]
+    top_mechanism = report.mechanism_states.ranked[0] if report.mechanism_states.ranked else None
+    next_step = summarize_next_steps(report)
+
+    what_i_think = {
+        "headline": top.name if top else "No lead diagnosis yet",
+        "summary": (
+            f"Lead diagnosis looks most consistent with the current evidence at about {_percent_display(top.posterior)}."
+            if top
+            else "The current evidence does not support a reliable lead diagnosis yet."
+        ),
+        "bullets": [
+            *([f"Main physiology: {top_mechanism.name} ({_percent_display(top_mechanism.posterior)})."] if top_mechanism else []),
+            *([f"Also still considering: {', '.join(runner_ups)}."] if runner_ups else []),
+        ],
+    }
+
+    worry_lines: list[str] = []
+    if report.triage.urgency in {"urgent", "emergent"}:
+        worry_lines.append(f"This case still looks {report.triage.urgency}.")
+    if report.mechanism_states.mixed_physiology:
+        worry_lines.append("More than one physiologic process may be active at the same time.")
+    worry_lines.extend(report.decision_quality.reasons[:2])
+    if not worry_lines:
+        worry_lines.append("No major contradiction or uncertainty signal is dominant right now.")
+
+    what_im_worried_about = {
+        "headline": report.threshold_decision.action.replace("_", " ").title(),
+        "summary": report.threshold_decision.plain_language,
+        "bullets": worry_lines,
+    }
+
+    what_to_do_now = {
+        "headline": str(next_step["headline"]),
+        "summary": str(next_step["message"]),
+        "bullets": [
+            f"Status: {next_step['status']}.",
+            f"Threshold framing: {report.threshold_decision.plain_language}",
+        ],
+    }
+
+    return {
+        "what_i_think": what_i_think,
+        "what_im_worried_about": what_im_worried_about,
+        "what_to_do_now": what_to_do_now,
+    }
+
+
 def _bucket_label(category: str) -> str:
     category_lower = str(category or "").lower()
     if any(token in category_lower for token in ("cardio", "vascular", "respir", "pulmon")):
@@ -133,11 +200,10 @@ def build_differential_display(
     bucket_rows = [
         {
             "Diagnosis": label,
-            "Posterior": round(mass, 3),
+            "Estimated Chance": _percent_display(mass),
             "Fit": "Weak fit",
             "Why Included": "Collapsed low-support tail for readability. Open the tail view to inspect named diagnoses.",
-            "Interval": "",
-            "Coverage": "",
+            "Confidence": "Needs caution",
         }
         for label, mass in sorted(bucket_masses.items(), key=lambda item: item[1], reverse=True)
         if mass >= 0.001
@@ -146,11 +212,10 @@ def build_differential_display(
     named_rows = [
         {
             "Diagnosis": entry.name,
-            "Posterior": round(entry.posterior, 3),
+            "Estimated Chance": _percent_display(entry.posterior),
             "Fit": _fit_label_display(entry.fit_label),
             "Why Included": " ".join(entry.why_included) if entry.why_included else "Retained after coherence filtering.",
-            "Interval": f"{entry.interval_low:.2f} - {entry.interval_high:.2f}",
-            "Coverage": round(entry.symptom_coverage, 2),
+            "Confidence": _plain_calibration(entry.calibration_state),
         }
         for entry in named_entries
     ]
@@ -158,11 +223,10 @@ def build_differential_display(
     hidden_rows = [
         {
             "Diagnosis": entry.name,
-            "Posterior": round(entry.posterior, 3),
+            "Estimated Chance": _percent_display(entry.posterior),
             "Fit": _fit_label_display(entry.fit_label),
             "Why Included": " ".join(entry.why_included) if entry.why_included else "Low-support retained diagnosis.",
-            "Interval": f"{entry.interval_low:.2f} - {entry.interval_high:.2f}",
-            "Coverage": round(entry.symptom_coverage, 2),
+            "Confidence": _plain_calibration(entry.calibration_state),
             "Category": entry.category,
             "Relevance": round(entry.relevance_score, 3),
         }
@@ -206,6 +270,33 @@ def next_test_rows(report: ResearchReport) -> list[dict[str, object]]:
     ]
 
 
+def grouped_next_test_rows(report: ResearchReport) -> dict[str, list[dict[str, object]]]:
+    grouped: dict[str, list[dict[str, object]]] = {
+        "Do now": [],
+        "Can wait": [],
+        "Not helpful now": [],
+        "Already done": [],
+    }
+    for recommendation in report.next_best_tests:
+        label = _DISPOSITION_LABELS.get(recommendation.disposition, recommendation.disposition.replace("_", " "))
+        bucket = "Not helpful now"
+        if label == "Do now":
+            bucket = "Do now"
+        elif label == "Can wait":
+            bucket = "Can wait"
+        elif label == "Already done":
+            bucket = "Already done"
+        grouped[bucket].append(
+            {
+                "Test": recommendation.name,
+                "Why It Helps": _plain_test_value(report, recommendation),
+                "Watchouts": _plain_watchouts(recommendation),
+                "Cost": recommendation.direct_cost,
+            }
+        )
+    return grouped
+
+
 def technical_next_test_rows(report: ResearchReport) -> list[dict[str, object]]:
     return [
         {
@@ -229,11 +320,10 @@ def mechanism_rows(report: ResearchReport) -> list[dict[str, object]]:
     return [
         {
             "Mechanism State": estimate.name,
-            "Posterior": round(estimate.posterior, 3),
-            "Interval": f"{estimate.interval_low:.2f} - {estimate.interval_high:.2f}",
-            "Confidence": estimate.confidence_state,
-            "Evidence For": len(estimate.evidence_for),
-            "Evidence Against": len(estimate.evidence_against),
+            "Estimated Activity": _percent_display(estimate.posterior),
+            "Confidence": _plain_calibration(estimate.confidence_state),
+            "Support Signals": len(estimate.evidence_for),
+            "Counter-Signals": len(estimate.evidence_against),
         }
         for estimate in report.mechanism_states.ranked
     ]

@@ -41,9 +41,13 @@ from security.secrets import validate_live_llm_config
 from ui.charts.probabilities import calibration_figure, differential_figure
 from ui.components.report_cards import headline_cards
 from ui.viewmodels.cockpit import (
+    build_clinician_brief,
     build_differential_display,
+    differential_rows,
+    grouped_next_test_rows,
     mechanism_rows,
     next_test_rows,
+    plain_calibration_label,
     provenance_rows,
     summarize_next_steps,
     technical_next_test_rows,
@@ -311,6 +315,26 @@ def main() -> None:
                 unsafe_allow_html=True,
             )
 
+        advanced_view = st.toggle(
+            "Show advanced Bayesian details",
+            value=False,
+            help="Keep this off for the simplest read. Turn it on to see intervals, calibration labels, and technical scoring tables.",
+        )
+        brief = build_clinician_brief(report)
+        brief_cols = st.columns(3)
+        brief_sections = [
+            ("What I Think", brief["what_i_think"]),
+            ("What I'm Worried About", brief["what_im_worried_about"]),
+            ("What To Do Now", brief["what_to_do_now"]),
+        ]
+        for column, (title, section) in zip(brief_cols, brief_sections, strict=True):
+            with column:
+                st.markdown(f"**{title}**")
+                st.markdown(f"**{section['headline']}**")
+                st.caption(str(section["summary"]))
+                for bullet in section["bullets"]:
+                    st.markdown(f"- {bullet}")
+
         tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(
             ["Diagnostic Cockpit", "Mechanism Layer", "Next Best Test", "Safety & Provenance", "Calibration Lab", "Audit Trail"]
         )
@@ -322,6 +346,13 @@ def main() -> None:
                 use_container_width=True,
             )
             right.dataframe(pd.DataFrame(differential_display["display_rows"]), use_container_width=True, hide_index=True)
+            if advanced_view:
+                with right.expander("Advanced Differential Details", expanded=False):
+                    right.dataframe(
+                        pd.DataFrame(differential_rows(report)),
+                        use_container_width=True,
+                        hide_index=True,
+                    )
             if differential_display["hidden_count"]:
                 right.caption(
                     f"{differential_display['hidden_count']} low-support diagnosis"
@@ -342,13 +373,21 @@ def main() -> None:
                 use_container_width=True,
                 hide_index=True,
             )
-            mechanism_right.json(
-                {
-                    "active_states": report.mechanism_states.active_states,
-                    "mixed_physiology": report.mechanism_states.mixed_physiology,
-                    "model_note": report.mechanism_states.model_note,
-                }
+            mechanism_right.markdown("**What this means**")
+            mechanism_right.caption(
+                "This is the physiology layer. It can keep overlapping processes active at the same time instead of forcing a single diagnosis."
             )
+            mechanism_right.markdown(f"- Active states: {', '.join(report.mechanism_states.active_states) or 'None clearly active'}")
+            mechanism_right.markdown(f"- Mixed physiology: {'Yes' if report.mechanism_states.mixed_physiology else 'No'}")
+            if advanced_view:
+                with mechanism_right.expander("Advanced Mechanism Details", expanded=False):
+                    mechanism_right.json(
+                        {
+                            "active_states": report.mechanism_states.active_states,
+                            "mixed_physiology": report.mechanism_states.mixed_physiology,
+                            "model_note": report.mechanism_states.model_note,
+                        }
+                    )
         with tab3:
             next_step_summary = summarize_next_steps(report)
             status_col, detail_col = st.columns([0.9, 2.1])
@@ -357,17 +396,29 @@ def main() -> None:
             st.caption(
                 "This section separates tests that look actionable now from tests that may be informative later but do not yet clear the immediate-action threshold."
             )
-            st.dataframe(pd.DataFrame(next_test_rows(report)), use_container_width=True, hide_index=True)
-            with st.expander("Technical Scoring Details", expanded=False):
-                st.dataframe(pd.DataFrame(technical_next_test_rows(report)), use_container_width=True, hide_index=True)
-            for recommendation in report.next_best_tests[:3]:
-                label = {
-                    "worth_it_now": "Do now",
-                    "defer": "Can wait",
-                    "unnecessary": "Usually not helpful now",
-                    "already_answered": "Already done",
-                }.get(recommendation.disposition, recommendation.disposition.replace("_", " "))
-                st.info(f"{label}: {recommendation.name}. {recommendation.rationale}")
+            grouped_tests = grouped_next_test_rows(report)
+            for section_name in ("Do now", "Can wait", "Not helpful now"):
+                st.markdown(f"**{section_name}**")
+                rows = grouped_tests[section_name]
+                if rows:
+                    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+                else:
+                    st.caption("None in this group.")
+            if grouped_tests["Already done"]:
+                with st.expander("Already Done", expanded=False):
+                    st.dataframe(pd.DataFrame(grouped_tests["Already done"]), use_container_width=True, hide_index=True)
+            if advanced_view:
+                with st.expander("Advanced Test Details", expanded=False):
+                    st.dataframe(pd.DataFrame(next_test_rows(report)), use_container_width=True, hide_index=True)
+                    st.dataframe(pd.DataFrame(technical_next_test_rows(report)), use_container_width=True, hide_index=True)
+                    for recommendation in report.next_best_tests[:5]:
+                        label = {
+                            "worth_it_now": "Do now",
+                            "defer": "Can wait",
+                            "unnecessary": "Usually not helpful now",
+                            "already_answered": "Already done",
+                        }.get(recommendation.disposition, recommendation.disposition.replace("_", " "))
+                        st.info(f"{label}: {recommendation.name}. {recommendation.rationale}")
         with tab4:
             runtime_col_1, runtime_col_2, runtime_col_3, runtime_col_4 = st.columns(4)
             runtime_col_1.metric("Triage", report.triage.urgency.title())
@@ -414,14 +465,24 @@ def main() -> None:
         with tab5:
             left, right = st.columns([1, 1])
             left.plotly_chart(calibration_figure(report), use_container_width=True)
-            right.json(
-                {
-                    "top_hypothesis": report.differential.ranked[0].name if report.differential.ranked else None,
-                    "calibration_state": report.differential.ranked[0].calibration_state if report.differential.ranked else None,
-                    "posterior_mass_top3": round(report.differential.posterior_mass_top3, 3),
-                    "top_mechanism": report.mechanism_states.ranked[0].name if report.mechanism_states.ranked else None,
-                }
+            right.markdown("**Confidence Readout**")
+            if report.differential.ranked:
+                top_entry = report.differential.ranked[0]
+                right.markdown(f"- Lead diagnosis: {top_entry.name}")
+                right.markdown(f"- Confidence label: {plain_calibration_label(top_entry.calibration_state)}")
+            right.markdown(
+                f"- Top three diagnoses together account for about {round(report.differential.posterior_mass_top3 * 100):.0f}% of the visible probability mass."
             )
+            if advanced_view:
+                with right.expander("Advanced Calibration Details", expanded=False):
+                    right.json(
+                        {
+                            "top_hypothesis": report.differential.ranked[0].name if report.differential.ranked else None,
+                            "calibration_state": report.differential.ranked[0].calibration_state if report.differential.ranked else None,
+                            "posterior_mass_top3": round(report.differential.posterior_mass_top3, 3),
+                            "top_mechanism": report.mechanism_states.ranked[0].name if report.mechanism_states.ranked else None,
+                        }
+                    )
         with tab6:
             st.code(json.dumps(report.model_dump(), indent=2), language="json")
 
