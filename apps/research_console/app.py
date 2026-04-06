@@ -40,7 +40,14 @@ from llm.openai_case_review import AIReviewerFeedback, review_case_with_openai
 from security.secrets import validate_live_llm_config
 from ui.charts.probabilities import calibration_figure, differential_figure
 from ui.components.report_cards import headline_cards
-from ui.viewmodels.cockpit import differential_rows, mechanism_rows, next_test_rows, provenance_rows
+from ui.viewmodels.cockpit import (
+    differential_rows,
+    mechanism_rows,
+    next_test_rows,
+    provenance_rows,
+    summarize_next_steps,
+    technical_next_test_rows,
+)
 from ui.viewmodels.research_lab import (
     benchmark_summary_cards,
     comparison_rows,
@@ -270,7 +277,11 @@ def main() -> None:
             st.session_state["analysis_error"] = str(exc)
 
     if "analysis_error" in st.session_state:
-        st.error(f"Case analysis failed but your prior workbench state was preserved: {st.session_state['analysis_error']}")
+        st.error(
+            "Case analysis failed, but your prior workbench state was preserved. "
+            "This is often a provider, authentication, or network problem. "
+            f"Details: {st.session_state['analysis_error']}"
+        )
 
     report_json = st.session_state.get("report_json")
     if report_json:
@@ -300,6 +311,7 @@ def main() -> None:
         )
         with tab1:
             left, right = st.columns([1.2, 1])
+            left.caption("Read top to bottom: more likely to less likely.")
             left.plotly_chart(differential_figure(report), use_container_width=True)
             right.dataframe(pd.DataFrame(differential_rows(report)), use_container_width=True, hide_index=True)
         with tab2:
@@ -318,9 +330,24 @@ def main() -> None:
                 }
             )
         with tab3:
+            next_step_summary = summarize_next_steps(report)
+            status_col, detail_col = st.columns([0.9, 2.1])
+            status_col.metric("Action Now", str(next_step_summary["status"]))
+            detail_col.info(str(next_step_summary["message"]))
+            st.caption(
+                "This section separates tests that look actionable now from tests that may be informative later but do not yet clear the immediate-action threshold."
+            )
             st.dataframe(pd.DataFrame(next_test_rows(report)), use_container_width=True, hide_index=True)
+            with st.expander("Technical Scoring Details", expanded=False):
+                st.dataframe(pd.DataFrame(technical_next_test_rows(report)), use_container_width=True, hide_index=True)
             for recommendation in report.next_best_tests[:3]:
-                st.info(f"{recommendation.name}: {recommendation.rationale}")
+                label = {
+                    "worth_it_now": "Do now",
+                    "defer": "Can wait",
+                    "unnecessary": "Usually not helpful now",
+                    "already_answered": "Already done",
+                }.get(recommendation.disposition, recommendation.disposition.replace("_", " "))
+                st.info(f"{label}: {recommendation.name}. {recommendation.rationale}")
         with tab4:
             runtime_col_1, runtime_col_2, runtime_col_3, runtime_col_4 = st.columns(4)
             runtime_col_1.metric("Triage", report.triage.urgency.title())

@@ -25,6 +25,7 @@ def differential_figure(report: ResearchReport) -> go.Figure:
         template="plotly_white",
         height=380,
         margin=dict(l=0, r=0, t=45, b=0),
+        yaxis=dict(autorange="reversed"),
     )
     return figure
 
@@ -51,4 +52,3 @@ def calibration_figure(report: ResearchReport) -> go.Figure:
     )
     figure.update_layout(height=280, margin=dict(l=20, r=20, t=40, b=20))
     return figure
-

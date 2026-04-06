@@ -1,0 +1,176 @@
+from __future__ import annotations
+
+from llm.structured_output import ResearchReport
+from ui.charts.probabilities import differential_figure
+from ui.components.report_cards import headline_cards
+from ui.viewmodels.cockpit import next_test_rows, summarize_next_steps, technical_next_test_rows
+
+
+def _build_report(*, first_disposition: str = "defer") -> ResearchReport:
+    return ResearchReport.model_validate(
+        {
+            "context": {
+                "case_id": "demo",
+                "specialty": "general_internal_medicine",
+                "findings": [],
+                "completed_tests": [],
+                "comorbidities": [],
+                "medications": [],
+                "adverse_events": [],
+                "symptoms_free_text": None,
+                "age_years": None,
+                "pregnant": False,
+                "renal_impairment": True,
+                "hemodynamic_instability": False,
+                "critical_values_present": False,
+                "safety_mode": "conservative",
+            },
+            "differential": {
+                "ranked": [
+                    {
+                        "slug": "heart_failure",
+                        "name": "Acute Decompensated Heart Failure",
+                        "prior": 0.2,
+                        "posterior": 0.31,
+                        "interval_low": 0.28,
+                        "interval_high": 0.34,
+                        "evidence_for": [],
+                        "evidence_against": [],
+                        "symptom_coverage": 0.6,
+                        "explaining_away": [],
+                        "calibration_state": "fragile",
+                        "provenance_badges": ["source:hard-coded"],
+                    },
+                    {
+                        "slug": "pe",
+                        "name": "Pulmonary Embolism",
+                        "prior": 0.15,
+                        "posterior": 0.24,
+                        "interval_low": 0.22,
+                        "interval_high": 0.26,
+                        "evidence_for": [],
+                        "evidence_against": [],
+                        "symptom_coverage": 0.5,
+                        "explaining_away": [],
+                        "calibration_state": "fragile",
+                        "provenance_badges": ["source:hard-coded"],
+                    },
+                ],
+                "posterior_mass_top3": 0.55,
+                "posterior_entropy": 0.5,
+                "model_note": "demo",
+            },
+            "mechanism_states": {
+                "ranked": [
+                    {
+                        "slug": "venous_congestion",
+                        "name": "Venous Congestion",
+                        "category": "hemodynamic",
+                        "prior": 0.2,
+                        "posterior": 0.92,
+                        "interval_low": 0.88,
+                        "interval_high": 0.95,
+                        "evidence_for": [],
+                        "evidence_against": [],
+                        "confidence_state": "confident",
+                        "provenance_badges": ["source:hard-coded"],
+                    }
+                ],
+                "active_states": ["Venous Congestion"],
+                "mixed_physiology": True,
+                "summary": "Mixed physiology.",
+                "model_note": "demo",
+            },
+            "next_best_tests": [
+                {
+                    "slug": "ctpa",
+                    "name": "CT Pulmonary Angiography",
+                    "score": 0.3,
+                    "expected_information_gain": 0.25,
+                    "expected_posterior_movement": 0.34,
+                    "mechanistic_information_gain": 0.16,
+                    "stewardship_score": 0.06,
+                    "disposition": first_disposition,
+                    "discriminates_between": ["pe"],
+                    "target_states": ["obstructive_physiology", "thrombotic_ischemic_tendency"],
+                    "rationale": "High-yield structural clarification.",
+                    "lr_plus": 3.0,
+                    "lr_minus": 0.3,
+                    "direct_cost": 850,
+                    "downstream_cost": 300,
+                    "risk_penalty": 0.8,
+                    "provenance_badges": ["source:hard-coded"],
+                },
+                {
+                    "slug": "repeat_hemoglobin",
+                    "name": "Repeat hemoglobin trend",
+                    "score": 0.15,
+                    "expected_information_gain": 0.08,
+                    "expected_posterior_movement": 0.11,
+                    "mechanistic_information_gain": 0.05,
+                    "stewardship_score": 0.05,
+                    "disposition": "worth_it_now",
+                    "discriminates_between": ["upper_gi_bleed"],
+                    "target_states": ["hemorrhagic_tendency_active_blood_loss"],
+                    "rationale": "Helps clarify active blood loss.",
+                    "lr_plus": 2.0,
+                    "lr_minus": 0.4,
+                    "direct_cost": 18,
+                    "downstream_cost": 40,
+                    "risk_penalty": 0.1,
+                    "provenance_badges": ["source:hard-coded"],
+                },
+            ],
+            "triage": {
+                "urgency": "urgent",
+                "reasons": ["demo"],
+                "admit_threshold_crossed": True,
+                "icu_threshold_crossed": False,
+            },
+            "threshold_decision": {
+                "action": "icu_consider",
+                "clinician_language": "demo",
+                "plain_language": "demo",
+            },
+            "model_route": {
+                "parser_model": "offline",
+                "reasoning_model": "offline",
+                "verifier_model": "offline",
+                "mode": "offline",
+            },
+        }
+    )
+
+
+def test_differential_figure_shows_most_likely_at_top() -> None:
+    figure = differential_figure(_build_report())
+    assert figure.layout.yaxis.autorange == "reversed"
+
+
+def test_headline_cards_show_no_immediate_test_when_best_option_is_deferred() -> None:
+    report = _build_report(first_disposition="defer")
+    cards = dict(headline_cards(report))
+    assert cards["Next Step Now"] == "Repeat hemoglobin trend"
+
+
+def test_next_step_summary_explains_when_only_deferred_test_exists() -> None:
+    report = _build_report(first_disposition="defer").model_copy(
+        update={
+            "next_best_tests": [
+                recommendation.model_copy(update={"disposition": "defer"})
+                for recommendation in _build_report(first_disposition="defer").next_best_tests
+            ]
+        }
+    )
+    summary = summarize_next_steps(report)
+    assert summary["headline"] == "No strong immediate test"
+    assert "can wait" in str(summary["status"]).lower()
+
+
+def test_clinician_and_technical_next_test_rows_are_both_available() -> None:
+    report = _build_report()
+    clinician_row = next_test_rows(report)[0]
+    technical_row = technical_next_test_rows(report)[0]
+    assert clinician_row["Use"] in {"Do now", "Can wait", "Usually not helpful now", "Already done"}
+    assert "Why It Helps" in clinician_row
+    assert technical_row["Disposition"] in {"worth_it_now", "defer", "unnecessary", "already_answered"}
