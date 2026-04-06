@@ -5,15 +5,16 @@ import plotly.graph_objects as go
 from llm.structured_output import ResearchReport
 
 
-def differential_figure(report: ResearchReport) -> go.Figure:
+def differential_figure(report: ResearchReport, entries=None) -> go.Figure:
+    ranked = list(entries) if entries is not None else list(report.differential.ranked)
     figure = go.Figure(
         data=[
             go.Bar(
-                x=[entry.posterior for entry in report.differential.ranked],
-                y=[entry.name for entry in report.differential.ranked],
+                x=[entry.posterior for entry in ranked],
+                y=[entry.name for entry in ranked],
                 orientation="h",
                 marker=dict(
-                    color=["#0b7285", "#1971c2", "#2f9e44", "#f08c00", "#c92a2a"][: len(report.differential.ranked)]
+                    color=["#0b7285", "#1971c2", "#2f9e44", "#f08c00", "#c92a2a"][: len(ranked)]
                 ),
             )
         ]

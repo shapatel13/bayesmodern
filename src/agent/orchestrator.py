@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from core.differential import DifferentialEngine
+from core.candidate_generation import generate_candidate_set
 from core.latent_states import LatentStateEngine
 from core.mechanism_coupling import apply_mechanism_coupling
 from core.next_best_test import NextBestTestEngine
@@ -213,12 +214,24 @@ class PRIORIXOrchestrator:
     def analyze_context(self, context, *, policy_version: str | None = None, prompt_template: str | None = None) -> ResearchReport:
         policy: ReasoningPolicy = get_reasoning_policy(policy_version) if policy_version else self.policy
         base_hypotheses = default_hypotheses(context=context)
+        base_candidate_generation = generate_candidate_set(
+            context,
+            base_hypotheses,
+            settings=self.settings,
+        )
+        logger.info(
+            "Candidate gate | syndromes=%s | proposed=%s | pruned=%s | kept=%s",
+            base_candidate_generation.syndrome_weights,
+            [assessment.slug for assessment in base_candidate_generation.proposed],
+            {assessment.slug: assessment.prune_reason for assessment in base_candidate_generation.pruned},
+            [assessment.slug for assessment in base_candidate_generation.kept],
+        )
         mechanism_result = self.mechanism_engine.infer(
             context,
             seed=self.settings.seed,
             enable_dag_refinement=self.settings.mechanism_dag_enabled,
         )
-        coupled_hypotheses = apply_mechanism_coupling(base_hypotheses, mechanism_result)
+        coupled_hypotheses = apply_mechanism_coupling(base_candidate_generation.final_hypotheses, mechanism_result)
         base_differential = self.differential_engine.rank(
             context,
             coupled_hypotheses,
@@ -251,12 +264,25 @@ class PRIORIXOrchestrator:
                 seed=self.settings.seed,
                 enable_dag_refinement=self.settings.mechanism_dag_enabled,
             )
-            hypotheses = apply_mechanism_coupling(
-                merge_open_world_hypotheses(
+            merged_hypotheses = merge_open_world_hypotheses(
                 default_hypotheses(context=context),
                 open_world_plan,
                 context=context,
-                ),
+            )
+            final_candidate_generation = generate_candidate_set(
+                context,
+                merged_hypotheses,
+                settings=self.settings,
+            )
+            logger.info(
+                "Candidate gate after open-world merge | syndromes=%s | proposed=%s | pruned=%s | kept=%s",
+                final_candidate_generation.syndrome_weights,
+                [assessment.slug for assessment in final_candidate_generation.proposed],
+                {assessment.slug: assessment.prune_reason for assessment in final_candidate_generation.pruned},
+                [assessment.slug for assessment in final_candidate_generation.kept],
+            )
+            hypotheses = apply_mechanism_coupling(
+                final_candidate_generation.final_hypotheses,
                 mechanism_result,
             )
             differential = self.differential_engine.rank(
@@ -320,7 +346,17 @@ class PRIORIXOrchestrator:
                 final_top_posterior=differential.ranked[0].posterior if differential.ranked else None,
                 open_world_hypothesis_count=len(open_world_plan.hypotheses) if open_world_plan else 0,
                 open_world_test_count=len(open_world_plan.suggested_tests) if open_world_plan else 0,
-                notes=(open_world_plan.notes if open_world_plan else []),
+                notes=[
+                    *(open_world_plan.notes if open_world_plan else []),
+                    (
+                        "Candidate coherence filtering kept "
+                        f"{len(base_candidate_generation.kept)} of {len(base_candidate_generation.proposed)} initial diagnoses."
+                    ),
+                    (
+                        "Dominant syndrome clusters: "
+                        + (", ".join(base_candidate_generation.dominant_syndromes) if base_candidate_generation.dominant_syndromes else "uncertain")
+                    ),
+                ],
             ),
             decision_quality=_decision_quality(context, differential, mechanism_result),
             model_route=route_models(self.settings),

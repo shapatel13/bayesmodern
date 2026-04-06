@@ -9,6 +9,8 @@ from utils.config import Settings
 
 
 SUPPORTED_FINDINGS: dict[str, str] = {
+    "dyspnea": "Dyspnea",
+    "altered_mental_status": "Altered mental status",
     "pleuritic_chest_pain": "Pleuritic chest pain",
     "tachycardia": "Tachycardia",
     "hypoxemia": "Hypoxemia",
@@ -29,6 +31,11 @@ SUPPORTED_FINDINGS: dict[str, str] = {
     "diaphoresis": "Diaphoresis",
     "pain_radiation": "Radiation to arm or jaw",
     "purulent_sputum": "Purulent sputum",
+    "hemoptysis": "Hemoptysis or blood-streaked sputum",
+    "unilateral_calf_symptoms": "Unilateral calf swelling, discomfort, or tenderness",
+    "lung_opacity": "Lung opacity or focal consolidation",
+    "pleural_effusion": "Pleural effusion",
+    "cardiomegaly": "Cardiomegaly",
     "anticoagulated": "On anticoagulation",
     "active_gi_bleeding": "Active gastrointestinal bleeding",
     "melena": "Melena",
@@ -39,6 +46,15 @@ SUPPORTED_FINDINGS: dict[str, str] = {
     "elevated_lactate": "Elevated lactate",
     "bnp_elevated": "Elevated BNP/NT-proBNP",
     "hyponatremia": "Hyponatremia",
+    "leukocytosis": "Leukocytosis",
+    "d_dimer_elevated": "Elevated D-dimer",
+    "bun_elevated": "Elevated BUN",
+    "temporal_lobe_mri_pattern": "Temporal-lobe MRI encephalitis pattern",
+    "hsv_pcr_negative_timed": "Timed negative CSF HSV PCR",
+    "repeat_hsv_pcr_negative_dependent": "Repeat negative CSF HSV PCR with partial dependence modeled",
+    "no_csf_pleocytosis": "No CSF pleocytosis",
+    "eeg_without_classic_temporal_features": "EEG without classic temporal HSV features",
+    "acyclovir_associated_aki": "Acyclovir-associated AKI concern",
 }
 
 
@@ -80,8 +96,14 @@ def extract_context_with_openai(
                     "to the supported chest-pain findings when clearly present. "
                     "For anticoagulation-bleeding language, map warfarin or other anticoagulant exposure, melena, "
                     "hematemesis, GI bleed phrasing, and symptomatic anemia to the supported bleeding findings when clearly present. "
+                    "For neuroinfectious cases, map altered mental status, mesial/temporal-lobe MRI encephalitis patterns, "
+                    "appropriately timed negative HSV PCR results, repeat negative HSV PCRs, absent CSF pleocytosis, "
+                    "nonclassic EEG findings, and acyclovir-associated AKI concern when clearly present. "
+                    "For cardiopulmonary cases, map dyspnea, hemoptysis or blood-streaked sputum, unilateral calf symptoms, "
+                    "lung opacity or focal consolidation, pleural effusion, cardiomegaly, leukocytosis, elevated D-dimer, "
+                    "and elevated BUN when explicitly present. "
                     "Also extract explicit medication names, explicit adverse-event or harm mentions as short phrases, "
-                    "and clearly already-completed tests such as ECG, troponin, BNP, chest radiograph, D-dimer, CTA, INR, CBC, echo, endoscopy, or type and screen. "
+                    "and clearly already-completed tests such as ECG, troponin, BNP, chest radiograph, D-dimer, CTA, INR, CBC, echo, endoscopy, type and screen, EEG, lumbar puncture, brain MRI, or CSF HSV PCR. "
                     "Do not diagnose. Do not invent findings. Output only the structured schema."
                 ),
             },

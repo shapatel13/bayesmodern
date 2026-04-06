@@ -29,6 +29,29 @@ PRIORI-X now includes a deterministic latent-state / mechanism layer that runs a
 
 The runtime extractor also uses more structured note understanding than before. It can now detect high-yield explicit numeric signals such as hypotension, tachycardia, hypoxemia, fever, anemia, supratherapeutic INR, elevated creatinine, elevated lactate, and elevated BNP, and it can track already-completed tests so the next-best-test engine avoids blindly re-recommending them.
 
+## Candidate Coherence Filtering
+
+PRIORI-X now applies a deterministic candidate-generation gate before posterior scoring. The pipeline is:
+
+1. intake parsing
+2. syndrome weighting
+3. candidate proposal
+4. candidate pruning
+5. Bayesian posterior scoring
+6. report generation
+
+The gate uses structured findings to weight broad syndrome families such as respiratory, cardiac, infectious, neurologic, GI bleed, renal, metabolic, tox, and multisystem. Diagnoses are then kept only if they stay clinically relevant and explainable.
+
+Key rules:
+
+- candidates should primarily come from the dominant syndrome clusters
+- cross-cluster diagnoses need explicit supporting evidence
+- every kept diagnosis must explain the chief complaint or another major abnormal feature
+- syndrome-specific diagnoses can require trigger evidence before they are even scored
+- weak low-support leftovers are collapsed in the UI rather than shown as noisy tiny named tails by default
+
+This keeps strong top differentials while suppressing absurd low-probability tails such as unrelated neurologic or hemorrhagic diagnoses in otherwise cardiopulmonary cases.
+
 ## What PRIORI-X Is Not
 
 PRIORI-X is not:

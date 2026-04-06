@@ -6,6 +6,13 @@ from core.models import HypothesisEvidence, LikelihoodRatioRange
 LR_CATALOG: dict[str, list[HypothesisEvidence]] = {
     "pe": [
         HypothesisEvidence(
+            finding_key="dyspnea",
+            label="Dyspnea",
+            lr=LikelihoodRatioRange(positive_lr=1.4, negative_lr=0.88, positive_lr_low=1.1, positive_lr_high=1.8),
+            rationale="Dyspnea is common but non-specific support for clinically meaningful PE.",
+            provenance_refs=["rule:wells_pe"],
+        ),
+        HypothesisEvidence(
             finding_key="pleuritic_chest_pain",
             label="Pleuritic chest pain",
             lr=LikelihoodRatioRange(positive_lr=1.8, negative_lr=0.8, positive_lr_low=1.2, positive_lr_high=2.4),
@@ -24,6 +31,27 @@ LR_CATALOG: dict[str, list[HypothesisEvidence]] = {
             label="Hypoxemia",
             lr=LikelihoodRatioRange(positive_lr=2.0, negative_lr=0.6, positive_lr_low=1.3, positive_lr_high=2.8),
             rationale="Gas exchange impairment supports clinically meaningful PE.",
+            provenance_refs=["rule:wells_pe"],
+        ),
+        HypothesisEvidence(
+            finding_key="hemoptysis",
+            label="Hemoptysis",
+            lr=LikelihoodRatioRange(positive_lr=2.0, negative_lr=0.88, positive_lr_low=1.3, positive_lr_high=2.8),
+            rationale="Hemoptysis modestly increases suspicion for pulmonary embolism in the right clinical context.",
+            provenance_refs=["rule:wells_pe"],
+        ),
+        HypothesisEvidence(
+            finding_key="unilateral_calf_symptoms",
+            label="Unilateral calf symptoms",
+            lr=LikelihoodRatioRange(positive_lr=2.6, negative_lr=0.76, positive_lr_low=1.8, positive_lr_high=3.5),
+            rationale="Unilateral calf swelling or tenderness supports a venous thromboembolic source.",
+            provenance_refs=["rule:wells_pe"],
+        ),
+        HypothesisEvidence(
+            finding_key="d_dimer_elevated",
+            label="Elevated D-dimer",
+            lr=LikelihoodRatioRange(positive_lr=1.8, negative_lr=0.7, positive_lr_low=1.2, positive_lr_high=2.4),
+            rationale="Markedly elevated D-dimer supports thromboembolic disease but remains non-specific.",
             provenance_refs=["rule:wells_pe"],
         ),
         HypothesisEvidence(
@@ -50,6 +78,13 @@ LR_CATALOG: dict[str, list[HypothesisEvidence]] = {
     ],
     "pneumonia": [
         HypothesisEvidence(
+            finding_key="dyspnea",
+            label="Dyspnea",
+            lr=LikelihoodRatioRange(positive_lr=1.4, negative_lr=0.92, positive_lr_low=1.1, positive_lr_high=1.8),
+            rationale="Dyspnea provides modest support for clinically significant pneumonia.",
+            provenance_refs=["study:cxr_pneumonia"],
+        ),
+        HypothesisEvidence(
             finding_key="fever",
             label="Fever",
             lr=LikelihoodRatioRange(positive_lr=2.1, negative_lr=0.5, positive_lr_low=1.5, positive_lr_high=2.8),
@@ -71,6 +106,27 @@ LR_CATALOG: dict[str, list[HypothesisEvidence]] = {
             provenance_refs=["study:cxr_pneumonia"],
         ),
         HypothesisEvidence(
+            finding_key="lung_opacity",
+            label="Lung opacity or consolidation",
+            lr=LikelihoodRatioRange(positive_lr=3.8, negative_lr=0.52, positive_lr_low=2.8, positive_lr_high=5.0),
+            rationale="A new focal opacity or consolidation is strong supportive evidence for pneumonia.",
+            provenance_refs=["study:cxr_pneumonia"],
+        ),
+        HypothesisEvidence(
+            finding_key="pleural_effusion",
+            label="Pleural effusion",
+            lr=LikelihoodRatioRange(positive_lr=1.3, negative_lr=0.96, positive_lr_low=1.0, positive_lr_high=1.7),
+            rationale="A small pleural effusion can accompany pneumonia but is only weakly supportive.",
+            provenance_refs=["study:cxr_pneumonia"],
+        ),
+        HypothesisEvidence(
+            finding_key="leukocytosis",
+            label="Leukocytosis",
+            lr=LikelihoodRatioRange(positive_lr=1.8, negative_lr=0.82, positive_lr_low=1.3, positive_lr_high=2.3),
+            rationale="Leukocytosis adds moderate infectious support for pneumonia.",
+            provenance_refs=["study:cxr_pneumonia"],
+        ),
+        HypothesisEvidence(
             finding_key="hypoxemia",
             label="Hypoxemia",
             lr=LikelihoodRatioRange(positive_lr=1.5, negative_lr=0.82, positive_lr_low=1.1, positive_lr_high=2.0),
@@ -79,6 +135,13 @@ LR_CATALOG: dict[str, list[HypothesisEvidence]] = {
         ),
     ],
     "heart_failure": [
+        HypothesisEvidence(
+            finding_key="dyspnea",
+            label="Dyspnea",
+            lr=LikelihoodRatioRange(positive_lr=1.5, negative_lr=0.86, positive_lr_low=1.2, positive_lr_high=1.9),
+            rationale="Dyspnea is supportive but not specific for acute decompensated heart failure.",
+            provenance_refs=["study:bnp_hf"],
+        ),
         HypothesisEvidence(
             finding_key="orthopnea",
             label="Orthopnea",
@@ -112,6 +175,20 @@ LR_CATALOG: dict[str, list[HypothesisEvidence]] = {
             label="Elevated BNP/NT-proBNP",
             lr=LikelihoodRatioRange(positive_lr=3.2, negative_lr=0.45, positive_lr_low=2.2, positive_lr_high=4.4),
             rationale="Elevated natriuretic peptides support congestion and heart failure physiology.",
+            provenance_refs=["study:bnp_hf"],
+        ),
+        HypothesisEvidence(
+            finding_key="pleural_effusion",
+            label="Pleural effusion",
+            lr=LikelihoodRatioRange(positive_lr=1.7, negative_lr=0.86, positive_lr_low=1.2, positive_lr_high=2.2),
+            rationale="Pleural effusions are supportive of volume overload in the right cardiopulmonary context.",
+            provenance_refs=["study:bnp_hf"],
+        ),
+        HypothesisEvidence(
+            finding_key="cardiomegaly",
+            label="Cardiomegaly",
+            lr=LikelihoodRatioRange(positive_lr=2.2, negative_lr=0.82, positive_lr_low=1.6, positive_lr_high=2.9),
+            rationale="Cardiomegaly adds support for chronic or acute heart failure physiology.",
             provenance_refs=["study:bnp_hf"],
         ),
         HypothesisEvidence(
@@ -229,6 +306,94 @@ LR_CATALOG: dict[str, list[HypothesisEvidence]] = {
             lr=LikelihoodRatioRange(positive_lr=0.6, negative_lr=1.02, positive_lr_low=0.4, positive_lr_high=0.85),
             rationale="Pleuritic pain shifts attention toward pulmonary causes over GI hemorrhage.",
             provenance_refs=["registry:upper_gi_bleed_profile"],
+        ),
+    ],
+    "hsv_encephalitis": [
+        HypothesisEvidence(
+            finding_key="altered_mental_status",
+            label="Altered mental status",
+            lr=LikelihoodRatioRange(positive_lr=1.4, negative_lr=0.96, positive_lr_low=1.1, positive_lr_high=1.8),
+            rationale="Altered mental status supports an encephalitic process but is not HSV-specific.",
+            provenance_refs=["estimate:hsv_encephalitis_mental_status"],
+        ),
+        HypothesisEvidence(
+            finding_key="temporal_lobe_mri_pattern",
+            label="Temporal-lobe MRI encephalitis pattern",
+            lr=LikelihoodRatioRange(positive_lr=2.6, negative_lr=0.86, positive_lr_low=2.0, positive_lr_high=3.2),
+            rationale="Mesial temporal MRI signal provides moderate positive support for HSV encephalitis, but the pattern is not specific enough to be definitive.",
+            provenance_refs=["estimate:hsv_temporal_mri_moderate_support"],
+        ),
+        HypothesisEvidence(
+            finding_key="no_csf_pleocytosis",
+            label="No CSF pleocytosis",
+            lr=LikelihoodRatioRange(positive_lr=0.93, negative_lr=1.02, positive_lr_low=0.85, positive_lr_high=1.0),
+            rationale="Absence of pleocytosis is treated as only weakly negative because HSV encephalitis can lack pleocytosis early or initially.",
+            provenance_refs=["estimate:hsv_no_pleocytosis_weak_negative"],
+        ),
+        HypothesisEvidence(
+            finding_key="eeg_without_classic_temporal_features",
+            label="EEG without classic temporal HSV features",
+            lr=LikelihoodRatioRange(positive_lr=0.87, negative_lr=1.02, positive_lr_low=0.8, positive_lr_high=0.95),
+            rationale="Nonclassic EEG findings are only weakly negative because absence of classic temporal features does not reliably exclude HSV.",
+            provenance_refs=["estimate:hsv_eeg_weak_negative"],
+        ),
+        HypothesisEvidence(
+            finding_key="hsv_pcr_negative_timed",
+            label="Timed negative CSF HSV PCR",
+            lr=LikelihoodRatioRange(positive_lr=0.04, negative_lr=1.08, positive_lr_low=0.02, positive_lr_high=0.08),
+            rationale="An appropriately timed negative CSF HSV PCR is dominant negative evidence against HSV encephalitis in this model.",
+            provenance_refs=["estimate:hsv_pcr_timed_negative_dominant"],
+        ),
+        HypothesisEvidence(
+            finding_key="repeat_hsv_pcr_negative_dependent",
+            label="Repeat negative CSF HSV PCR with partial dependence",
+            lr=LikelihoodRatioRange(positive_lr=0.25, negative_lr=1.04, positive_lr_low=0.2, positive_lr_high=0.3),
+            rationale="A second negative CSF HSV PCR adds further negative evidence, but the effect is damped to model partial dependence rather than full independence.",
+            provenance_refs=["estimate:hsv_repeat_pcr_partial_dependence"],
+        ),
+    ],
+    "non_hsv_temporal_encephalitis": [
+        HypothesisEvidence(
+            finding_key="altered_mental_status",
+            label="Altered mental status",
+            lr=LikelihoodRatioRange(positive_lr=1.35, negative_lr=0.98, positive_lr_low=1.1, positive_lr_high=1.7),
+            rationale="Altered mental status supports an encephalitic syndrome even when HSV-specific evidence weakens.",
+            provenance_refs=["estimate:non_hsv_temporal_encephalitis_general_support"],
+        ),
+        HypothesisEvidence(
+            finding_key="temporal_lobe_mri_pattern",
+            label="Temporal-lobe MRI encephalitis pattern",
+            lr=LikelihoodRatioRange(positive_lr=2.2, negative_lr=0.9, positive_lr_low=1.7, positive_lr_high=2.8),
+            rationale="Temporal-lobe MRI abnormalities support a temporal-limbic encephalitis pattern but are not specific for HSV.",
+            provenance_refs=["estimate:non_hsv_temporal_mri_support"],
+        ),
+        HypothesisEvidence(
+            finding_key="no_csf_pleocytosis",
+            label="No CSF pleocytosis",
+            lr=LikelihoodRatioRange(positive_lr=1.03, negative_lr=0.99, positive_lr_low=0.95, positive_lr_high=1.1),
+            rationale="Absent pleocytosis is essentially neutral to slightly supportive for non-HSV alternatives once HSV-specific evidence weakens.",
+            provenance_refs=["estimate:non_hsv_no_pleocytosis_near_neutral"],
+        ),
+        HypothesisEvidence(
+            finding_key="eeg_without_classic_temporal_features",
+            label="EEG without classic temporal HSV features",
+            lr=LikelihoodRatioRange(positive_lr=1.05, negative_lr=0.98, positive_lr_low=0.96, positive_lr_high=1.15),
+            rationale="A nonclassic EEG pattern is treated as near-neutral to mildly supportive of non-HSV alternatives.",
+            provenance_refs=["estimate:non_hsv_eeg_near_neutral"],
+        ),
+        HypothesisEvidence(
+            finding_key="hsv_pcr_negative_timed",
+            label="Timed negative CSF HSV PCR",
+            lr=LikelihoodRatioRange(positive_lr=1.6, negative_lr=0.96, positive_lr_low=1.3, positive_lr_high=1.9),
+            rationale="Once the temporal-lobe syndrome is established, a timed negative HSV PCR shifts belief toward non-HSV explanations.",
+            provenance_refs=["estimate:non_hsv_shift_after_negative_pcr"],
+        ),
+        HypothesisEvidence(
+            finding_key="repeat_hsv_pcr_negative_dependent",
+            label="Repeat negative CSF HSV PCR with partial dependence",
+            lr=LikelihoodRatioRange(positive_lr=1.45, negative_lr=0.98, positive_lr_low=1.2, positive_lr_high=1.7),
+            rationale="A second negative HSV PCR adds incremental support for non-HSV etiologies without assuming full independence.",
+            provenance_refs=["estimate:non_hsv_shift_after_repeat_negative_pcr"],
         ),
     ],
 }

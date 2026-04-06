@@ -42,6 +42,13 @@ class Settings(BaseSettings):
     lightning_rollout_batch_timeout_sec: float = Field(
         default=900.0, alias="PRIORI_LIGHTNING_ROLLOUT_BATCH_TIMEOUT_SEC"
     )
+    candidate_generation_enabled: bool = Field(default=True, alias="PRIORI_CANDIDATE_GENERATION_ENABLED")
+    candidate_generation_min_relevance: float = Field(default=0.24, alias="PRIORI_CANDIDATE_GENERATION_MIN_RELEVANCE")
+    candidate_generation_cross_cluster_threshold: float = Field(
+        default=0.34, alias="PRIORI_CANDIDATE_GENERATION_CROSS_CLUSTER_THRESHOLD"
+    )
+    differential_named_display_limit: int = Field(default=5, alias="PRIORI_DIFFERENTIAL_NAMED_DISPLAY_LIMIT")
+    differential_low_support_threshold: float = Field(default=0.025, alias="PRIORI_DIFFERENTIAL_LOW_SUPPORT_THRESHOLD")
     mechanism_dag_enabled: bool = Field(default=True, alias="PRIORI_MECHANISM_DAG_ENABLED")
     open_world_reasoning_enabled: bool = Field(default=True, alias="PRIORI_OPEN_WORLD_REASONING_ENABLED")
     open_world_expand_uncertain_only: bool = Field(default=True, alias="PRIORI_OPEN_WORLD_EXPAND_UNCERTAIN_ONLY")

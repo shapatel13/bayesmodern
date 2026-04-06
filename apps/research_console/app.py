@@ -41,7 +41,7 @@ from security.secrets import validate_live_llm_config
 from ui.charts.probabilities import calibration_figure, differential_figure
 from ui.components.report_cards import headline_cards
 from ui.viewmodels.cockpit import (
-    differential_rows,
+    build_differential_display,
     mechanism_rows,
     next_test_rows,
     provenance_rows,
@@ -288,6 +288,11 @@ def main() -> None:
         from llm.structured_output import ResearchReport
 
         report = ResearchReport.model_validate(report_json)
+        differential_display = build_differential_display(
+            report,
+            named_limit=settings.differential_named_display_limit,
+            low_support_threshold=settings.differential_low_support_threshold,
+        )
         if report.decision_quality.needs_clinician_review:
             st.warning(
                 "Clinician review recommended: "
@@ -312,8 +317,23 @@ def main() -> None:
         with tab1:
             left, right = st.columns([1.2, 1])
             left.caption("Read top to bottom: more likely to less likely.")
-            left.plotly_chart(differential_figure(report), use_container_width=True)
-            right.dataframe(pd.DataFrame(differential_rows(report)), use_container_width=True, hide_index=True)
+            left.plotly_chart(
+                differential_figure(report, entries=differential_display["named_entries"]),
+                use_container_width=True,
+            )
+            right.dataframe(pd.DataFrame(differential_display["display_rows"]), use_container_width=True, hide_index=True)
+            if differential_display["hidden_count"]:
+                right.caption(
+                    f"{differential_display['hidden_count']} low-support diagnosis"
+                    f"{'es' if differential_display['hidden_count'] != 1 else ''} "
+                    f"collapsed by default (combined posterior {differential_display['hidden_mass']})."
+                )
+                tail_expander = right.expander("Show Low-Support Tail", expanded=False)
+                tail_expander.dataframe(
+                    pd.DataFrame(differential_display["hidden_rows"]),
+                    use_container_width=True,
+                    hide_index=True,
+                )
         with tab2:
             st.markdown(f"**Mechanism Summary:** {report.mechanism_states.summary}")
             mechanism_left, mechanism_right = st.columns([1.1, 1])

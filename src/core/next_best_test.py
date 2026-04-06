@@ -9,6 +9,7 @@ from core.risk import compute_test_risk_penalty
 
 def _contextual_test_multiplier(test: CandidateTest, context: ClinicalDecisionContext) -> float:
     present_keys = {finding.key for finding in context.findings if finding.present}
+    medications = {item.strip().lower() for item in context.medications}
     acs_supportive_context = bool(
         present_keys & {"pressure_chest_pain", "pain_radiation", "diaphoresis", "troponin_positive", "ecg_ischemia"}
     )
@@ -19,9 +20,36 @@ def _contextual_test_multiplier(test: CandidateTest, context: ClinicalDecisionCo
     ) or bool(
         {event.strip().lower() for event in context.adverse_events} & {"gi bleed", "melena", "symptomatic anemia"}
     ) or bool(
-        {medication.strip().lower() for medication in context.medications}
-        & {"warfarin", "heparin", "apixaban", "rivaroxaban", "dabigatran", "enoxaparin"}
+        medications & {"warfarin", "heparin", "apixaban", "rivaroxaban", "dabigatran", "enoxaparin"}
     )
+    neuroinfectious_context = bool(
+        present_keys
+        & {
+            "altered_mental_status",
+            "temporal_lobe_mri_pattern",
+            "hsv_pcr_negative_timed",
+            "repeat_hsv_pcr_negative_dependent",
+            "no_csf_pleocytosis",
+            "eeg_without_classic_temporal_features",
+        }
+    )
+    if neuroinfectious_context:
+        if test.slug == "csf_autoimmune_panel":
+            if present_keys & {"hsv_pcr_negative_timed", "repeat_hsv_pcr_negative_dependent"}:
+                return 3.25
+            return 2.0
+        if test.slug == "repeat_creatinine":
+            return 1.8
+        if test.slug == "repeat_hsv_pcr_csf":
+            return 1.25
+        if not (context.hemodynamic_instability or context.critical_values_present):
+            return 0.1
+        if set(test.target_diagnoses) & {"pe", "pneumonia", "heart_failure", "acs", "upper_gi_bleed"}:
+            return 0.2 if not mechanism_clarifier else 0.3
+    if test.slug == "repeat_creatinine" and not (
+        "acyclovir" in medications or "acyclovir_associated_aki" in present_keys
+    ):
+        return 0.45
     if "acs" in test.target_diagnoses:
         if bleeding_supportive_context and not acs_supportive_context:
             return 0.85 if mechanism_clarifier else 0.35
@@ -123,15 +151,25 @@ def _mechanistic_clarifier_multiplier(
 
     multiplier = 1.0
     if test.slug == "repeat_hemoglobin" and hemorrhage_signal >= 0.7 and low_eav_signal >= 0.65:
-        multiplier *= 1.45
+        multiplier *= 2.35
+        if context.hemodynamic_instability or "severe_anemia" in present_keys:
+            multiplier *= 1.2
     if test.slug == "type_screen" and hemorrhage_signal >= 0.82 and context.hemodynamic_instability:
         multiplier *= 1.2
     if test.slug == "bedside_echo" and congestion_signal >= 0.68 and cardiogenic_signal >= 0.5:
         multiplier *= 2.1 if context.hemodynamic_instability else 1.45
+    if mixed_cardiorenal_bleeding and test.slug == "bedside_echo":
+        multiplier *= 0.82
     if test.slug == "plr_lvot_vti" and congestion_signal >= 0.62 and low_eav_signal >= 0.55:
         multiplier *= 1.4
     if mixed_cardiorenal_bleeding and test.slug == "pt_inr" and anticoagulated:
         multiplier *= 0.52
+    if test.slug == "repeat_creatinine":
+        if "acyclovir" in medications or "acyclovir_associated_aki" in present_keys:
+            if mechanism_map.get("medication_toxicity_effect", 0.0) >= 0.55:
+                multiplier *= 1.55
+        else:
+            multiplier *= 0.45
     if test.slug in {"ecg", "hs_troponin"} and target_diagnosis_posterior < 0.12 and ischemic_signal < 0.45:
         multiplier *= 0.55
     return multiplier

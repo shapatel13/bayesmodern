@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field
 SourceType = Literal["hard_coded", "llm_inferred", "user_supplied", "evidence_registry"]
 UrgencyLevel = Literal["routine", "expedited", "urgent", "emergent"]
 CalibrationState = Literal["confident", "moderately_uncertain", "fragile"]
+FitLabel = Literal["strong_fit", "partial_fit", "weak_fit"]
 
 
 class ClinicalFinding(BaseModel):
@@ -58,11 +59,16 @@ class DiagnosisHypothesis(BaseModel):
     urgency_weight: float = Field(default=0.0, ge=0.0, le=1.0)
     supporting_findings: list[HypothesisEvidence] = Field(default_factory=list)
     contradicting_findings: list[HypothesisEvidence] = Field(default_factory=list)
+    candidate_relevance_score: float = Field(default=1.0, ge=0.0, le=1.0)
+    candidate_weight_multiplier: float = Field(default=1.0, ge=0.0)
+    fit_label: FitLabel = "partial_fit"
+    why_included: list[str] = Field(default_factory=list)
 
 
 class DifferentialEntry(BaseModel):
     slug: str
     name: str
+    category: str = "general"
     prior: float
     posterior: float
     interval_low: float
@@ -70,6 +76,9 @@ class DifferentialEntry(BaseModel):
     evidence_for: list[FindingContribution]
     evidence_against: list[FindingContribution]
     symptom_coverage: float
+    relevance_score: float = Field(default=1.0, ge=0.0, le=1.0)
+    fit_label: FitLabel = "partial_fit"
+    why_included: list[str] = Field(default_factory=list)
     explaining_away: list[str] = Field(default_factory=list)
     calibration_state: CalibrationState
     provenance_badges: list[str] = Field(default_factory=list)

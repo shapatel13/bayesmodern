@@ -11,6 +11,14 @@ _DISPOSITION_LABELS = {
 }
 
 
+def _fit_label_display(value: str) -> str:
+    return {
+        "strong_fit": "Strong fit",
+        "partial_fit": "Partial fit",
+        "weak_fit": "Weak fit",
+    }.get(value, value.replace("_", " ").title())
+
+
 def _humanize_slug(value: str) -> str:
     special_cases = {
         "acs": "ACS",
@@ -88,6 +96,87 @@ def summarize_next_steps(report: ResearchReport) -> dict[str, object]:
         "status": "Unavailable",
         "message": "No candidate tests were available.",
         "deferred_name": None,
+    }
+
+
+def _bucket_label(category: str) -> str:
+    category_lower = str(category or "").lower()
+    if any(token in category_lower for token in ("cardio", "vascular", "respir", "pulmon")):
+        return "Other cardiopulmonary"
+    if "infect" in category_lower:
+        return "Other infectious"
+    return "Other low-support diagnoses"
+
+
+def build_differential_display(
+    report: ResearchReport,
+    *,
+    named_limit: int = 5,
+    low_support_threshold: float = 0.025,
+) -> dict[str, object]:
+    ranked = list(report.differential.ranked)
+    named_entries = [
+        entry
+        for entry in ranked
+        if entry.posterior >= low_support_threshold
+    ][: max(named_limit, 1)]
+    if not named_entries and ranked:
+        named_entries = ranked[:1]
+    named_slugs = {entry.slug for entry in named_entries}
+    hidden_entries = [entry for entry in ranked if entry.slug not in named_slugs]
+
+    bucket_masses: dict[str, float] = {}
+    for entry in hidden_entries:
+        label = _bucket_label(entry.category)
+        bucket_masses[label] = bucket_masses.get(label, 0.0) + entry.posterior
+
+    bucket_rows = [
+        {
+            "Diagnosis": label,
+            "Posterior": round(mass, 3),
+            "Fit": "Weak fit",
+            "Why Included": "Collapsed low-support tail for readability. Open the tail view to inspect named diagnoses.",
+            "Interval": "",
+            "Coverage": "",
+        }
+        for label, mass in sorted(bucket_masses.items(), key=lambda item: item[1], reverse=True)
+        if mass >= 0.001
+    ]
+
+    named_rows = [
+        {
+            "Diagnosis": entry.name,
+            "Posterior": round(entry.posterior, 3),
+            "Fit": _fit_label_display(entry.fit_label),
+            "Why Included": " ".join(entry.why_included) if entry.why_included else "Retained after coherence filtering.",
+            "Interval": f"{entry.interval_low:.2f} - {entry.interval_high:.2f}",
+            "Coverage": round(entry.symptom_coverage, 2),
+        }
+        for entry in named_entries
+    ]
+
+    hidden_rows = [
+        {
+            "Diagnosis": entry.name,
+            "Posterior": round(entry.posterior, 3),
+            "Fit": _fit_label_display(entry.fit_label),
+            "Why Included": " ".join(entry.why_included) if entry.why_included else "Low-support retained diagnosis.",
+            "Interval": f"{entry.interval_low:.2f} - {entry.interval_high:.2f}",
+            "Coverage": round(entry.symptom_coverage, 2),
+            "Category": entry.category,
+            "Relevance": round(entry.relevance_score, 3),
+        }
+        for entry in hidden_entries
+    ]
+
+    return {
+        "named_entries": named_entries,
+        "hidden_entries": hidden_entries,
+        "display_rows": [*named_rows, *bucket_rows],
+        "hidden_rows": hidden_rows,
+        "hidden_count": len(hidden_entries),
+        "hidden_mass": round(sum(entry.posterior for entry in hidden_entries), 3),
+        "bucket_rows": bucket_rows,
     }
 
 

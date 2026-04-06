@@ -3,7 +3,7 @@ from __future__ import annotations
 from llm.structured_output import ResearchReport
 from ui.charts.probabilities import differential_figure
 from ui.components.report_cards import headline_cards
-from ui.viewmodels.cockpit import next_test_rows, summarize_next_steps, technical_next_test_rows
+from ui.viewmodels.cockpit import build_differential_display, next_test_rows, summarize_next_steps, technical_next_test_rows
 
 
 def _build_report(*, first_disposition: str = "defer") -> ResearchReport:
@@ -174,3 +174,41 @@ def test_clinician_and_technical_next_test_rows_are_both_available() -> None:
     assert clinician_row["Use"] in {"Do now", "Can wait", "Usually not helpful now", "Already done"}
     assert "Why It Helps" in clinician_row
     assert technical_row["Disposition"] in {"worth_it_now", "defer", "unnecessary", "already_answered"}
+
+
+def test_differential_display_collapses_low_support_tail_into_bucket_rows() -> None:
+    report = _build_report().model_copy(
+        update={
+            "differential": _build_report().differential.model_copy(
+                update={
+                    "ranked": [
+                        *_build_report().differential.ranked,
+                        _build_report().differential.ranked[0].model_copy(
+                            update={
+                                "slug": "hsv_encephalitis",
+                                "name": "HSV Encephalitis",
+                                "category": "neuroinfectious",
+                                "posterior": 0.012,
+                                "fit_label": "weak_fit",
+                                "why_included": ["Safety-conscious low-support alternative."],
+                            }
+                        ),
+                        _build_report().differential.ranked[0].model_copy(
+                            update={
+                                "slug": "upper_gi_bleed",
+                                "name": "Upper Gastrointestinal Bleeding",
+                                "category": "gastrointestinal",
+                                "posterior": 0.009,
+                                "fit_label": "weak_fit",
+                                "why_included": ["Safety-conscious low-support alternative."],
+                            }
+                        ),
+                    ]
+                }
+            )
+        }
+    )
+
+    display = build_differential_display(report, named_limit=3, low_support_threshold=0.025)
+    assert display["hidden_count"] == 2
+    assert any(row["Diagnosis"] == "Other low-support diagnoses" for row in display["display_rows"])

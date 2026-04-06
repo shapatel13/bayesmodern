@@ -9,6 +9,11 @@ from utils.logging import get_logger
 
 
 KEYWORD_FINDINGS: dict[str, tuple[str, str]] = {
+    "dyspnea": ("dyspnea", "Dyspnea"),
+    "shortness of breath": ("dyspnea", "Dyspnea"),
+    "altered mental status": ("altered_mental_status", "Altered mental status"),
+    "confusion": ("altered_mental_status", "Altered mental status"),
+    "encephalopathy": ("altered_mental_status", "Altered mental status"),
     "pleuritic": ("pleuritic_chest_pain", "Pleuritic chest pain"),
     "tachycard": ("tachycardia", "Tachycardia"),
     "hypox": ("hypoxemia", "Hypoxemia"),
@@ -62,6 +67,21 @@ KEYWORD_FINDINGS: dict[str, tuple[str, str]] = {
     "radiating to the jaw": ("pain_radiation", "Radiation to arm or jaw"),
     "radiates to jaw": ("pain_radiation", "Radiation to arm or jaw"),
     "sputum": ("purulent_sputum", "Purulent sputum"),
+    "hemoptysis": ("hemoptysis", "Hemoptysis"),
+    "blood-streaked sputum": ("hemoptysis", "Hemoptysis"),
+    "bloody sputum": ("hemoptysis", "Hemoptysis"),
+    "unilateral calf": ("unilateral_calf_symptoms", "Unilateral calf symptoms"),
+    "calf swelling": ("unilateral_calf_symptoms", "Unilateral calf symptoms"),
+    "calf discomfort": ("unilateral_calf_symptoms", "Unilateral calf symptoms"),
+    "calf tender": ("unilateral_calf_symptoms", "Unilateral calf symptoms"),
+    "calf tenderness": ("unilateral_calf_symptoms", "Unilateral calf symptoms"),
+    "lung opacity": ("lung_opacity", "Lung opacity"),
+    "consolidation": ("lung_opacity", "Lung opacity"),
+    "infiltrate": ("lung_opacity", "Lung opacity"),
+    "pleural effusion": ("pleural_effusion", "Pleural effusion"),
+    "cardiomegaly": ("cardiomegaly", "Cardiomegaly"),
+    "enlarged rv": ("rv_strain", "RV enlargement / strain"),
+    "rv enlargement": ("rv_strain", "RV enlargement / strain"),
     "melena": ("melena", "Melena"),
     "black tarry": ("melena", "Melena"),
     "tarry stool": ("melena", "Melena"),
@@ -89,6 +109,7 @@ KEYWORD_MEDICATIONS: dict[str, str] = {
     "torsemide": "torsemide",
     "furosemide": "furosemide",
     "bumetanide": "bumetanide",
+    "acyclovir": "acyclovir",
 }
 
 KEYWORD_ADVERSE_EVENTS: dict[str, str] = {
@@ -106,6 +127,7 @@ KEYWORD_ADVERSE_EVENTS: dict[str, str] = {
     "rash": "rash",
     "thrombocytopenia": "thrombocytopenia",
     "bleeding": "bleeding",
+    "nephrotoxicity": "nephrotoxicity",
 }
 
 logger = get_logger(__name__)
@@ -125,9 +147,13 @@ COMPLETED_TEST_PATTERNS: dict[str, tuple[str, ...]] = {
     "pt_inr": ("inr", "pt/inr", "pt inr", "protime"),
     "type_screen": ("type and screen", "type & screen"),
     "upper_endoscopy": ("endoscopy", "egd", "upper endoscopy"),
-    "bedside_echo": ("bedside echo", "echocardiogram", "echo showed", "tte"),
+    "bedside_echo": ("bedside echo", "echocardiogram", "echo showed", "transthoracic echocardiogram"),
     "plr_lvot_vti": ("passive leg raise", "plr", "lvot vti"),
     "repeat_hemoglobin": ("repeat hemoglobin", "repeat hgb", "serial hemoglobin"),
+    "brain_mri": ("brain mri", "mri shows", "mri demonstrated", "flair hyperintensity", "mesial temporal"),
+    "lp": ("lp #", "lumbar puncture", "csf"),
+    "eeg": ("eeg", "electroencephalogram"),
+    "hsv_pcr_csf": ("hsv pcr", "hsv-1/2 pcr", "csf hsv pcr"),
 }
 
 AGE_PATTERN = re.compile(r"\b(\d{1,3})[- ]year[- ]old\b")
@@ -142,7 +168,13 @@ LACTATE_PATTERN = re.compile(r"\b(?:lactate)\s*(?:is|was|of|:)?\s*(\d{1,2}(?:\.\
 SODIUM_PATTERN = re.compile(r"\b(?:sodium|na)\s*(?:is|was|of|:)?\s*(\d{2,3}(?:\.\d+)?)\b")
 BNP_PATTERN = re.compile(r"\b(?:bnp|nt-probnp)\s*(?:is|was|of|:)?\s*(\d{2,6}(?:\.\d+)?)\b")
 TROPONIN_PATTERN = re.compile(r"\b(?:troponin|hs troponin|high-sensitivity troponin)\s*(?:is|was|of|:)?\s*(\d+(?:\.\d+)?)\b")
+WBC_PATTERN = re.compile(r"\b(?:wbc|white blood cell(?: count)?)\s*(?:is|was|of|:)?\s*(\d{1,2}(?:\.\d+)?)\b")
+D_DIMER_PATTERN = re.compile(r"\b(?:d-dimer|d dimer|ddimer)\s*(?:is|was|of|:)?\s*(\d{1,5}(?:\.\d+)?)\b")
+BUN_PATTERN = re.compile(r"\b(?:bun|blood urea nitrogen)\s*(?:is|was|of|:)?\s*(\d{1,3}(?:\.\d+)?)\b")
 EF_PATTERN = re.compile(r"\bef\s*(?:is|was|of|=|:)?\s*(\d{1,2})\s*%")
+HSV_NEGATIVE_PCR_PATTERN = re.compile(
+    r"(?:negative\s+hsv(?:[- ]?1/2)?\s*pcr|hsv(?:[- ]?1/2)?\s*pcr(?:\s*(?:is|was))?\s*negative)"
+)
 
 
 def _append_if_missing(findings: list[ClinicalFinding], key: str, label: str, *, source_type: str = "user_supplied") -> None:
@@ -218,6 +250,109 @@ def _extract_age(note_text: str) -> int | None:
         return None
     age = int(match.group(1))
     return age if 0 <= age <= 120 else None
+
+
+def _contains_any(lowered: str, needles: tuple[str, ...]) -> bool:
+    return any(needle in lowered for needle in needles)
+
+
+def _extract_hsv_negative_pcr_count(lowered: str) -> int:
+    return len(HSV_NEGATIVE_PCR_PATTERN.findall(lowered))
+
+
+def _augment_neuroinfectious_findings(
+    lowered: str,
+    findings_by_key: dict[str, ClinicalFinding],
+    medications: list[str],
+    completed_tests: list[str],
+) -> None:
+    if (
+        "mri" in lowered
+        and _contains_any(lowered, ("temporal lobe", "mesial temporal"))
+        and _contains_any(lowered, ("flair hyperintensity", "hyperintensity", "enhancement"))
+    ):
+        _replace_or_append_finding(
+            findings_by_key,
+            key="temporal_lobe_mri_pattern",
+            label="Temporal-lobe MRI encephalitis pattern",
+            present=True,
+        )
+
+    if _contains_any(lowered, ("no pleocytosis", "without pleocytosis")):
+        _replace_or_append_finding(
+            findings_by_key,
+            key="no_csf_pleocytosis",
+            label="No CSF pleocytosis",
+            present=True,
+        )
+
+    if "eeg" in lowered and _contains_any(
+        lowered,
+        (
+            "without periodic lateralized epileptiform discharges",
+            "without classic temporal epileptiform features",
+            "no periodic lateralized epileptiform discharges",
+            "no classic temporal epileptiform features",
+            "without classic temporal features",
+        ),
+    ):
+        _replace_or_append_finding(
+            findings_by_key,
+            key="eeg_without_classic_temporal_features",
+            label="EEG without classic temporal HSV features",
+            present=True,
+        )
+
+    hsv_negative_count = _extract_hsv_negative_pcr_count(lowered)
+    timed_pcr_context = _contains_any(
+        lowered,
+        (
+            "72 hours after symptom onset",
+            "more than 72 hours after symptom onset",
+            "over 72 hours after symptom onset",
+            "after symptom onset",
+            "3 to 7 days later",
+            "3-7 days later",
+        ),
+    )
+    if hsv_negative_count >= 1 and timed_pcr_context:
+        _replace_or_append_finding(
+            findings_by_key,
+            key="hsv_pcr_negative_timed",
+            label="Timed negative CSF HSV PCR",
+            present=True,
+        )
+    if hsv_negative_count >= 2:
+        _replace_or_append_finding(
+            findings_by_key,
+            key="repeat_hsv_pcr_negative_dependent",
+            label="Repeat negative CSF HSV PCR (partially dependent)",
+            present=True,
+        )
+        completed_tests.append("repeat_hsv_pcr_csf")
+
+    if "acyclovir" in medications and (
+        _contains_any(
+            lowered,
+            (
+                "acute kidney injury",
+                "aki",
+                "creatinine rising",
+                "creatinine rose",
+                "rising during empiric iv acyclovir",
+                "during empiric iv acyclovir",
+                "while on acyclovir",
+            ),
+        )
+        or "creatinine_elevated" in findings_by_key
+    ):
+        _replace_or_append_finding(
+            findings_by_key,
+            key="acyclovir_associated_aki",
+            label="Acyclovir-associated AKI concern",
+            present=True,
+        )
+        completed_tests.append("repeat_creatinine")
 
 
 def _extract_numeric_findings(note_text: str) -> tuple[dict[str, ClinicalFinding], dict[str, float], dict[str, str]]:
@@ -426,6 +561,48 @@ def _extract_numeric_findings(note_text: str) -> tuple[dict[str, ClinicalFinding
                 note=f"Troponin {troponin:g}",
             )
 
+    if match := WBC_PATTERN.search(lowered):
+        wbc = float(match.group(1))
+        numeric_values["wbc"] = wbc
+        units["wbc"] = "K/uL"
+        if wbc >= 12.0:
+            _upsert_numeric_finding(
+                findings,
+                key="leukocytosis",
+                label="Leukocytosis",
+                value=wbc,
+                units="K/uL",
+                note=f"WBC {wbc:.1f} K/uL",
+            )
+
+    if match := D_DIMER_PATTERN.search(lowered):
+        d_dimer = float(match.group(1))
+        numeric_values["d_dimer"] = d_dimer
+        units["d_dimer"] = "ng/mL"
+        if d_dimer >= 500:
+            _upsert_numeric_finding(
+                findings,
+                key="d_dimer_elevated",
+                label="Elevated D-dimer",
+                value=d_dimer,
+                units="ng/mL",
+                note=f"D-dimer {d_dimer:.0f}",
+            )
+
+    if match := BUN_PATTERN.search(lowered):
+        bun = float(match.group(1))
+        numeric_values["bun"] = bun
+        units["bun"] = "mg/dL"
+        if bun >= 30:
+            _upsert_numeric_finding(
+                findings,
+                key="bun_elevated",
+                label="Elevated BUN",
+                value=bun,
+                units="mg/dL",
+                note=f"BUN {bun:.0f} mg/dL",
+            )
+
     return findings, numeric_values, units
 
 
@@ -442,10 +619,11 @@ def _keyword_extract_context(case_id: str, note_text: str) -> ClinicalDecisionCo
             findings_by_key[key] = ClinicalFinding(key=key, label=label, present=False)
     numeric_findings, numeric_values, units = _extract_numeric_findings(note_text)
     findings_by_key.update(numeric_findings)
-    findings = list(findings_by_key.values())
     medications = sorted({canonical for needle, canonical in KEYWORD_MEDICATIONS.items() if needle in lowered})
     adverse_events = sorted({canonical for needle, canonical in KEYWORD_ADVERSE_EVENTS.items() if needle in lowered})
     completed_tests = _extract_completed_tests(lowered)
+    _augment_neuroinfectious_findings(lowered, findings_by_key, medications, completed_tests)
+    findings = list(findings_by_key.values())
     age_years = _extract_age(note_text)
     pregnant = any(token in lowered for token in ("pregnant", "pregnancy", "gestation"))
     renal_impairment = (
@@ -465,7 +643,7 @@ def _keyword_extract_context(case_id: str, note_text: str) -> ClinicalDecisionCo
         case_id=case_id,
         symptoms_free_text=note_text,
         findings=findings,
-        completed_tests=completed_tests,
+        completed_tests=sorted(set(completed_tests)),
         medications=medications,
         adverse_events=adverse_events,
         age_years=age_years,

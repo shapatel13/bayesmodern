@@ -61,6 +61,14 @@ def _contextual_prior_multiplier(
         multiplier += policy.differential.dangerous_context_boost * max(hypothesis.urgency_weight, 0.5)
     if context.renal_impairment and hypothesis.slug == "heart_failure":
         multiplier += 0.05
+    if {"altered_mental_status", "temporal_lobe_mri_pattern"} <= present_keys and hypothesis.slug in {
+        "pe",
+        "pneumonia",
+        "heart_failure",
+        "acs",
+        "upper_gi_bleed",
+    }:
+        multiplier *= 0.18
     if hypothesis.slug == "upper_gi_bleed":
         if present_keys & {"active_gi_bleeding", "melena", "symptomatic_anemia"}:
             multiplier += 0.55
@@ -127,6 +135,7 @@ class DifferentialEngine:
             adjusted_posterior *= _contextual_prior_multiplier(context, hypothesis, resolved_policy)
             adjusted_posterior *= _coverage_multiplier(coverage, resolved_policy)
             adjusted_posterior *= _contradiction_multiplier(_contradiction_load(support), resolved_policy)
+            adjusted_posterior *= max(hypothesis.candidate_weight_multiplier, 0.0)
             raw_posteriors[hypothesis.slug] = adjusted_posterior
             adjustment_factors[hypothesis.slug] = adjusted_posterior / max(posterior, 1e-9)
             evidence_for[hypothesis.slug] = [item for item in support if item.direction == "for"]
@@ -163,6 +172,7 @@ class DifferentialEngine:
                 DifferentialEntry(
                     slug=hypothesis.slug,
                     name=hypothesis.name,
+                    category=hypothesis.category,
                     prior=hypothesis.prior,
                     posterior=normalized[hypothesis.slug],
                     interval_low=interval.low,
@@ -170,6 +180,9 @@ class DifferentialEngine:
                     evidence_for=evidence_for[hypothesis.slug],
                     evidence_against=evidence_against[hypothesis.slug],
                     symptom_coverage=coverages[hypothesis.slug],
+                    relevance_score=hypothesis.candidate_relevance_score,
+                    fit_label=hypothesis.fit_label,
+                    why_included=hypothesis.why_included,
                     explaining_away=self._explanations(hypothesis.slug, normalized, coverages),
                     calibration_state=classify_calibration(normalized[hypothesis.slug], interval.high - interval.low),
                     provenance_badges=self._provenance_badges(evidence_for[hypothesis.slug], evidence_against[hypothesis.slug]),
@@ -182,7 +195,7 @@ class DifferentialEngine:
             posterior_mass_top3=sum(entry.posterior for entry in ranked_entries[:3]),
             posterior_entropy=shannon_entropy({entry.slug: entry.posterior for entry in ranked_entries}),
             model_note=(
-                f"Hybrid deterministic Bayesian differential with Monte Carlo uncertainty, "
+                f"Hybrid deterministic Bayesian differential with candidate coherence filtering, Monte Carlo uncertainty, "
                 f"explaining-away, and reasoning policy `{resolved_policy.version}`."
             ),
         )
