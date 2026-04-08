@@ -239,6 +239,38 @@ _EXAM_KEYS = {
 }
 _CHIEF_COMPLAINT_KEYS = {"dyspnea", "pleuritic_chest_pain", "pressure_chest_pain", "altered_mental_status", "active_gi_bleeding", "melena"}
 
+_CATEGORY_TOKEN_TO_SYNDROME: tuple[tuple[str, SyndromeName], ...] = (
+    ("shock", "multisystem"),
+    ("mixed", "multisystem"),
+    ("hemodynamic", "multisystem"),
+    ("critical", "multisystem"),
+    ("multisystem", "multisystem"),
+    ("cardio", "cardiac"),
+    ("heart", "cardiac"),
+    ("coronary", "cardiac"),
+    ("vascular", "cardiac"),
+    ("respir", "respiratory"),
+    ("pulm", "respiratory"),
+    ("lung", "respiratory"),
+    ("infect", "infectious"),
+    ("sepsis", "infectious"),
+    ("septic", "infectious"),
+    ("neuro", "neurologic"),
+    ("encephal", "neurologic"),
+    ("mening", "neurologic"),
+    ("bleed", "gi_bleed"),
+    ("gastro", "gi_bleed"),
+    ("hemorr", "gi_bleed"),
+    ("renal", "renal"),
+    ("kidney", "renal"),
+    ("aki", "renal"),
+    ("metab", "metabolic"),
+    ("electrolyte", "metabolic"),
+    ("tox", "tox"),
+    ("drug", "tox"),
+    ("medication", "tox"),
+)
+
 
 def _normalized_note(context: ClinicalDecisionContext) -> str:
     return str(context.symptoms_free_text or "").strip().lower()
@@ -307,6 +339,19 @@ def classify_syndromes(context: ClinicalDecisionContext) -> tuple[dict[str, floa
     return normalized, dominant
 
 
+def _syndrome_families_from_category(category: str) -> list[SyndromeName]:
+    category_lower = str(category or "").strip().lower()
+    if not category_lower:
+        return []
+    families: list[SyndromeName] = []
+    seen: set[SyndromeName] = set()
+    for token, syndrome in _CATEGORY_TOKEN_TO_SYNDROME:
+        if token in category_lower and syndrome not in seen:
+            seen.add(syndrome)
+            families.append(syndrome)
+    return families
+
+
 def _rule_for_hypothesis(hypothesis: DiagnosisHypothesis) -> _DiagnosisRule:
     if hypothesis.slug in _DIAGNOSIS_RULES:
         return _DIAGNOSIS_RULES[hypothesis.slug]
@@ -314,7 +359,7 @@ def _rule_for_hypothesis(hypothesis: DiagnosisHypothesis) -> _DiagnosisRule:
     for token, rule in _CATEGORY_RULES:
         if token in category_lower:
             return rule
-    return _DiagnosisRule(syndrome_families=[hypothesis.category.lower().replace(" ", "_")] if hypothesis.category else [])
+    return _DiagnosisRule(syndrome_families=_syndrome_families_from_category(hypothesis.category))
 
 
 def _fit_label(score: float) -> FitLabel:

@@ -184,3 +184,42 @@ def test_open_world_disabled_by_settings_skips_generation(monkeypatch) -> None:
     assert report.reasoning_runtime.mode == "curated_only"
     assert report.reasoning_runtime.open_world_triggered is False
     assert report.reasoning_runtime.gate_reason == "Open-world expansion disabled by configuration."
+
+
+def test_open_world_unknown_category_like_mixed_shock_does_not_crash_candidate_gate(monkeypatch) -> None:
+    plan = OpenWorldReasoningPlan(
+        specialty="critical_care",
+        hypotheses=[
+            OpenWorldHypothesisProposal(
+                slug="mixed_shock",
+                name="Mixed Shock",
+                category="mixed_shock",
+                dangerous=True,
+                urgency_weight=1.0,
+                prior_hint=0.16,
+                rationale="Hypotension, fever, congestion, and low-flow signs support mixed shock physiology.",
+                evidence_clues=[
+                    OpenWorldEvidenceClue(label="Fever", finding_key="fever", strength="moderate"),
+                    OpenWorldEvidenceClue(label="Hypotension", finding_key="hemodynamic_instability", strength="strong"),
+                    OpenWorldEvidenceClue(label="Elevated JVP", finding_key="elevated_jvp", strength="moderate"),
+                    OpenWorldEvidenceClue(label="Cool extremities", finding_key="cool_extremities", strength="strong"),
+                ],
+            )
+        ],
+        suggested_tests=[],
+    )
+    monkeypatch.setattr(orchestrator_module, "generate_open_world_reasoning_plan", lambda *args, **kwargs: plan)
+    orchestrator = PRIORIXOrchestrator(
+        settings=Settings(_env_file=None, allow_live_llm=False, default_model_provider="offline")
+    )
+
+    report = orchestrator.analyze_context(
+        ClinicalDecisionContext(
+            case_id="open-world-6",
+            symptoms_free_text="Fever, hypotension, elevated JVP, and cool extremities.",
+        )
+    )
+
+    slugs = [entry.slug for entry in report.differential.ranked]
+    assert "mixed_shock" in slugs
+    assert report.reasoning_runtime.mode == "hybrid_open_world"
