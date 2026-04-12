@@ -168,6 +168,17 @@ def main(argv: Sequence[str] | None = None) -> int:
             "policies": [policy.version for policy in list_reasoning_policies()],
             "active_prompt_version": get_active_prompt_record().version,
             "prompt_registry_sync_target": get_prompt_registry_sync_target(),
+            "training_cost_strategy": settings.training_cost_strategy,
+            "reviewed_repair_defaults": {
+                "train_cap": settings.reviewed_repair_train_cap,
+                "validation_cap": settings.reviewed_repair_validation_cap,
+                "n_runners": settings.reviewed_repair_n_runners,
+            },
+            "broad_improvement_defaults": {
+                "train_cap": settings.broad_improvement_train_cap,
+                "validation_cap": settings.broad_improvement_validation_cap,
+                "n_runners": settings.broad_improvement_n_runners,
+            },
             "lightning_training_profile": settings.lightning_training_profile,
             "lightning_disable_agentops": settings.lightning_disable_agentops,
             "lightning_runtime": detect_lightning_runtime(settings).model_dump(),

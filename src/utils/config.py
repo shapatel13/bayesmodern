@@ -9,6 +9,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 SafetyMode = Literal["conservative", "standard", "research"]
 LightningTrainingProfile = Literal["fast", "balanced", "deep"]
+TrainingCostStrategy = Literal["reviewed_first", "balanced", "broad"]
 
 
 class Settings(BaseSettings):
@@ -42,6 +43,15 @@ class Settings(BaseSettings):
     lightning_rollout_batch_timeout_sec: float = Field(
         default=900.0, alias="PRIORI_LIGHTNING_ROLLOUT_BATCH_TIMEOUT_SEC"
     )
+    training_cost_strategy: TrainingCostStrategy = Field(
+        default="reviewed_first", alias="PRIORI_TRAINING_COST_STRATEGY"
+    )
+    reviewed_repair_train_cap: int = Field(default=4, alias="PRIORI_REVIEWED_REPAIR_TRAIN_CAP")
+    reviewed_repair_validation_cap: int = Field(default=1, alias="PRIORI_REVIEWED_REPAIR_VALIDATION_CAP")
+    reviewed_repair_n_runners: int = Field(default=1, alias="PRIORI_REVIEWED_REPAIR_N_RUNNERS")
+    broad_improvement_train_cap: int = Field(default=4, alias="PRIORI_BROAD_IMPROVEMENT_TRAIN_CAP")
+    broad_improvement_validation_cap: int = Field(default=2, alias="PRIORI_BROAD_IMPROVEMENT_VALIDATION_CAP")
+    broad_improvement_n_runners: int = Field(default=1, alias="PRIORI_BROAD_IMPROVEMENT_N_RUNNERS")
     candidate_generation_enabled: bool = Field(default=True, alias="PRIORI_CANDIDATE_GENERATION_ENABLED")
     candidate_generation_min_relevance: float = Field(default=0.24, alias="PRIORI_CANDIDATE_GENERATION_MIN_RELEVANCE")
     candidate_generation_cross_cluster_threshold: float = Field(

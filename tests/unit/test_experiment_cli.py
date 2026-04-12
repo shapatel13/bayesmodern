@@ -61,6 +61,9 @@ def test_experiment_cli_status_prints_runtime(capsys) -> None:
     captured = json.loads(capsys.readouterr().out)
     assert exit_code == 0
     assert "lightning_runtime" in captured
+    assert captured["training_cost_strategy"] == "reviewed_first"
+    assert captured["reviewed_repair_defaults"]["n_runners"] == 1
+    assert captured["broad_improvement_defaults"]["validation_cap"] == 2
     assert captured["lightning_training_profile"] == "balanced"
     assert captured["lightning_disable_agentops"] is True
     assert "medmcqa" in captured["datasets"]
