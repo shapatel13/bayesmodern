@@ -42,6 +42,7 @@ from ui.charts.probabilities import calibration_figure, differential_figure
 from ui.components.report_cards import headline_cards
 from ui.viewmodels.cockpit import (
     build_clinician_brief,
+    build_cost_consciousness_summary,
     build_differential_display,
     differential_rows,
     grouped_next_test_rows,
@@ -395,12 +396,17 @@ def main() -> None:
                     )
         with tab3:
             next_step_summary = summarize_next_steps(report)
+            cost_summary = build_cost_consciousness_summary(report)
             status_col, detail_col = st.columns([0.9, 2.1])
             status_col.metric("Action Now", str(next_step_summary["status"]))
             detail_col.info(str(next_step_summary["message"]))
             st.caption(
-                "This section separates tests that look actionable now from tests that may be informative later but do not yet clear the immediate-action threshold."
+                "This section favors tests that materially change the decision while keeping cost, risk, and downstream cascade in view."
             )
+            st.markdown("**Cost-Conscious Strategy**")
+            st.caption(str(cost_summary["headline"]))
+            for bullet in cost_summary["bullets"]:
+                st.markdown(f"- {bullet}")
             grouped_tests = grouped_next_test_rows(report)
             for section_name in ("Do now", "Can wait", "Not helpful now"):
                 st.markdown(f"**{section_name}**")

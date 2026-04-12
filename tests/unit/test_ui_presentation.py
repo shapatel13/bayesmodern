@@ -5,6 +5,7 @@ from ui.charts.probabilities import differential_figure
 from ui.components.report_cards import headline_cards
 from ui.viewmodels.cockpit import (
     build_clinician_brief,
+    build_cost_consciousness_summary,
     build_differential_display,
     grouped_next_test_rows,
     next_test_rows,
@@ -179,8 +180,12 @@ def test_clinician_and_technical_next_test_rows_are_both_available() -> None:
     clinician_row = next_test_rows(report)[0]
     technical_row = technical_next_test_rows(report)[0]
     assert clinician_row["Use"] in {"Do now", "Can wait", "Usually not helpful now", "Already done"}
+    assert "Value For Effort" in clinician_row
     assert "Why It Helps" in clinician_row
+    assert "Cost Lens" in clinician_row
     assert technical_row["Disposition"] in {"worth_it_now", "defer", "unnecessary", "already_answered"}
+    assert "Cost Fit" in technical_row
+    assert "Expected Decision Value" in technical_row
 
 
 def test_differential_display_collapses_low_support_tail_into_bucket_rows() -> None:
@@ -233,3 +238,9 @@ def test_grouped_next_test_rows_bucket_tests_by_actionability() -> None:
     grouped = grouped_next_test_rows(_build_report())
     assert grouped["Do now"][0]["Test"] == "Repeat hemoglobin trend"
     assert grouped["Can wait"][0]["Test"] == "CT Pulmonary Angiography"
+
+
+def test_cost_consciousness_summary_prefers_lower_burden_first_when_available() -> None:
+    summary = build_cost_consciousness_summary(_build_report())
+    assert "lower-burden" in summary["headline"].lower()
+    assert any("Repeat hemoglobin trend" in bullet for bullet in summary["bullets"])

@@ -9,6 +9,12 @@ _DISPOSITION_LABELS = {
     "unnecessary": "Usually not helpful now",
     "already_answered": "Already done",
 }
+_COST_FIT_LABELS = {
+    "high_value_low_burden": "High value, low burden",
+    "reasonable_step_up": "Reasonable step-up",
+    "expensive_but_justified": "Expensive but justified",
+    "poor_value_for_now": "Poor value right now",
+}
 _CALIBRATION_LABELS = {
     "confident": "More stable",
     "moderately_uncertain": "Some uncertainty",
@@ -30,6 +36,10 @@ def _plain_calibration(value: str) -> str:
 
 def plain_calibration_label(value: str) -> str:
     return _plain_calibration(value)
+
+
+def _cost_fit_display(value: str) -> str:
+    return _COST_FIT_LABELS.get(value, value.replace("_", " ").title())
 
 
 def _percent_display(value: float) -> str:
@@ -81,6 +91,59 @@ def _plain_watchouts(recommendation) -> str:
     if not watchouts:
         return "No major downside signal."
     return ", ".join(watchouts).capitalize() + "."
+
+
+def _plain_cost_summary(recommendation) -> str:
+    if getattr(recommendation, "cost_summary", ""):
+        return recommendation.cost_summary
+    if recommendation.direct_cost >= 500:
+        return "Higher-cost test that needs a bigger payoff to be worth doing now."
+    if recommendation.direct_cost <= 50 and recommendation.risk_penalty < 0.3:
+        return "Low-burden test that is easy to justify when it can change management."
+    return "Cost and burden look proportionate to the expected value."
+
+
+def build_cost_consciousness_summary(report: ResearchReport) -> dict[str, object]:
+    if not report.next_best_tests:
+        return {
+            "headline": "No cost-conscious testing summary available",
+            "bullets": ["No candidate tests were available."],
+        }
+
+    do_now = next((recommendation for recommendation in report.next_best_tests if recommendation.disposition == "worth_it_now"), None)
+    deferred_expensive = next(
+        (
+            recommendation
+            for recommendation in report.next_best_tests
+            if recommendation.disposition == "defer"
+            and recommendation.cost_fit in {"expensive_but_justified", "poor_value_for_now"}
+        ),
+        None,
+    )
+    low_burden_now = next(
+        (
+            recommendation
+            for recommendation in report.next_best_tests
+            if recommendation.disposition == "worth_it_now" and recommendation.cost_fit == "high_value_low_burden"
+        ),
+        None,
+    )
+
+    headline = "Start with lower-burden tests that can still change management."
+    if do_now and do_now.cost_fit == "expensive_but_justified":
+        headline = "The current best test is more burdensome, but it appears worth it in this case."
+    elif do_now is None:
+        headline = "No test clearly clears the burden threshold right now."
+
+    bullets: list[str] = []
+    if low_burden_now is not None:
+        bullets.append(f"Best value-for-effort step now: {low_burden_now.name}. {_plain_cost_summary(low_burden_now)}")
+    elif do_now is not None:
+        bullets.append(f"Best available step now: {do_now.name}. {_plain_cost_summary(do_now)}")
+    if deferred_expensive is not None:
+        bullets.append(f"Higher-burden option being held back: {deferred_expensive.name}. {_plain_cost_summary(deferred_expensive)}")
+    bullets.append("PRIORI-X favors tests that meaningfully change the decision while avoiding unnecessary cost, risk, and diagnostic cascade.")
+    return {"headline": headline, "bullets": bullets}
 
 
 def summarize_next_steps(report: ResearchReport) -> dict[str, object]:
@@ -262,7 +325,9 @@ def next_test_rows(report: ResearchReport) -> list[dict[str, object]]:
         {
             "Test": recommendation.name,
             "Use": _DISPOSITION_LABELS.get(recommendation.disposition, recommendation.disposition.replace("_", " ")),
+            "Value For Effort": _cost_fit_display(recommendation.cost_fit),
             "Why It Helps": _plain_test_value(report, recommendation),
+            "Cost Lens": _plain_cost_summary(recommendation),
             "Watchouts": _plain_watchouts(recommendation),
             "Cost": recommendation.direct_cost,
         }
@@ -289,7 +354,9 @@ def grouped_next_test_rows(report: ResearchReport) -> dict[str, list[dict[str, o
         grouped[bucket].append(
             {
                 "Test": recommendation.name,
+                "Value For Effort": _cost_fit_display(recommendation.cost_fit),
                 "Why It Helps": _plain_test_value(report, recommendation),
+                "Cost Lens": _plain_cost_summary(recommendation),
                 "Watchouts": _plain_watchouts(recommendation),
                 "Cost": recommendation.direct_cost,
             }
@@ -304,11 +371,16 @@ def technical_next_test_rows(report: ResearchReport) -> list[dict[str, object]]:
             "Disposition": recommendation.disposition,
             "Info Gain": round(recommendation.expected_information_gain, 3),
             "Mechanism Gain": round(recommendation.mechanistic_information_gain, 3),
+            "Expected Decision Value": round(recommendation.expected_value_of_information, 3),
             "Stewardship": round(recommendation.stewardship_score, 3),
+            "Burden": round(recommendation.total_burden_score, 3),
+            "Value / Burden": round(recommendation.value_per_burden, 3),
+            "Cost Fit": _cost_fit_display(recommendation.cost_fit),
             "Target States": ", ".join(recommendation.target_states),
             "Direct Cost": recommendation.direct_cost,
             "Downstream Cost": recommendation.downstream_cost,
             "Risk Penalty": round(recommendation.risk_penalty, 2),
+            "Dominated By": recommendation.dominated_by or "",
             "LR+": round(recommendation.lr_plus, 2),
             "LR-": round(recommendation.lr_minus, 2),
         }

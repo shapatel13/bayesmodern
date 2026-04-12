@@ -154,7 +154,18 @@ class TestRecommendation(BaseModel):
     expected_information_gain: float
     expected_posterior_movement: float
     mechanistic_information_gain: float = 0.0
+    expected_value_of_information: float = 0.0
     stewardship_score: float
+    total_burden_score: float = 0.0
+    value_per_burden: float = 0.0
+    cost_fit: Literal[
+        "high_value_low_burden",
+        "reasonable_step_up",
+        "expensive_but_justified",
+        "poor_value_for_now",
+    ] = "reasonable_step_up"
+    cost_summary: str = ""
+    dominated_by: str | None = None
     disposition: Literal["worth_it_now", "defer", "unnecessary", "already_answered"]
     discriminates_between: list[str]
     target_states: list[str] = Field(default_factory=list)

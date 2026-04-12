@@ -1,10 +1,35 @@
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 from core.bayes import bayes_update, shannon_entropy
 from core.models import CandidateTest, ClinicalDecisionContext, MechanismStateResult, TestRecommendation
 from core.policy import ReasoningPolicy, get_reasoning_policy
-from core.thresholds import DecisionThresholds
 from core.risk import compute_test_risk_penalty
+from core.thresholds import DecisionThresholds
+
+
+@dataclass
+class _TestScoreSnapshot:
+    test: CandidateTest
+    info_gain: float
+    entropy_gain: float
+    threshold_gain: float
+    mechanistic_info_gain: float
+    discrimination_gain: float
+    evidence_value: float
+    stewardship_score: float
+    score: float
+    average_lr_plus: float
+    average_lr_minus: float
+    target_diagnosis_posterior: float
+    risk_penalty_total: float
+    risk_penalty_reasons: list[str]
+    economic_burden: float
+    total_burden: float
+    high_urgency_override: bool
+    expected_posterior_movement: float
+    dominated_by: str | None = None
 
 
 def _contextual_test_multiplier(test: CandidateTest, context: ClinicalDecisionContext) -> float:
@@ -74,10 +99,16 @@ def _expected_posterior_movement(current_probability: float, lr_plus: float, lr_
 def _entropy_gain(current_probability: float, lr_plus: float, lr_minus: float) -> float:
     current_entropy = shannon_entropy({"target": current_probability, "other": max(1.0 - current_probability, 1e-6)})
     positive_entropy = shannon_entropy(
-        {"target": bayes_update(current_probability, lr_plus), "other": max(1.0 - bayes_update(current_probability, lr_plus), 1e-6)}
+        {
+            "target": bayes_update(current_probability, lr_plus),
+            "other": max(1.0 - bayes_update(current_probability, lr_plus), 1e-6),
+        }
     )
     negative_entropy = shannon_entropy(
-        {"target": bayes_update(current_probability, lr_minus), "other": max(1.0 - bayes_update(current_probability, lr_minus), 1e-6)}
+        {
+            "target": bayes_update(current_probability, lr_minus),
+            "other": max(1.0 - bayes_update(current_probability, lr_minus), 1e-6),
+        }
     )
     return max(0.0, current_entropy - ((positive_entropy + negative_entropy) / 2.0))
 
@@ -124,6 +155,119 @@ def _discrimination_gain(current_differential: dict[str, float], test: Candidate
     if first_lr is None or second_lr is None:
         return 0.0
     return abs(first_lr.positive_lr - second_lr.positive_lr) + abs(first_lr.negative_lr - second_lr.negative_lr)
+
+
+def _economic_burden_penalty(test: CandidateTest) -> float:
+    direct_component = test.direct_cost / 550.0
+    downstream_component = test.downstream_cost / 700.0
+    bedside_discount = 0.85 if test.bedside else 1.0
+    return (direct_component + downstream_component) * bedside_discount
+
+
+def _is_high_burden_test(test: CandidateTest) -> bool:
+    return bool(
+        test.direct_cost >= 500
+        or test.downstream_cost >= 250
+        or test.invasiveness >= 0.4
+        or test.radiation >= 0.4
+        or test.logistic_burden >= 0.35
+        or test.nephrotoxicity >= 0.25
+    )
+
+
+def _cost_conscious_step_up_multiplier(
+    test: CandidateTest,
+    context: ClinicalDecisionContext,
+    *,
+    target_diagnosis_posterior: float,
+    threshold_gain: float,
+    evidence_value: float,
+) -> float:
+    if not _is_high_burden_test(test):
+        if test.bedside and test.direct_cost <= 100 and evidence_value >= 0.05:
+            return 1.08
+        if test.direct_cost <= 50 and evidence_value >= 0.04:
+            return 1.04
+        return 1.0
+
+    if (
+        (context.hemodynamic_instability or context.critical_values_present)
+        and test.actionability >= 0.9
+        and (target_diagnosis_posterior >= 0.18 or threshold_gain >= 0.12)
+    ):
+        return 1.0
+    if target_diagnosis_posterior >= 0.3 and threshold_gain >= 0.1:
+        return 1.0
+    if evidence_value < 0.18 and threshold_gain < 0.12:
+        return 0.68
+    return 0.82
+
+
+def _shares_clinical_targets(left: CandidateTest, right: CandidateTest) -> bool:
+    return bool(
+        set(left.target_diagnoses) & set(right.target_diagnoses)
+        or set(left.target_states) & set(right.target_states)
+    )
+
+
+def _find_dominating_option(
+    candidate: _TestScoreSnapshot,
+    peers: list[_TestScoreSnapshot],
+) -> _TestScoreSnapshot | None:
+    dominating_options = [
+        other
+        for other in peers
+        if other.test.slug != candidate.test.slug
+        and _shares_clinical_targets(candidate.test, other.test)
+        and other.evidence_value >= candidate.evidence_value * 0.75
+        and other.score >= candidate.score * 0.85
+        and other.total_burden <= candidate.total_burden * 0.6
+        and other.test.direct_cost <= max(candidate.test.direct_cost * 0.6, 25.0)
+    ]
+    if not dominating_options:
+        return None
+    return sorted(dominating_options, key=lambda item: (item.total_burden, -item.score))[0]
+
+
+def _cost_fit_and_summary(
+    snapshot: _TestScoreSnapshot,
+    context: ClinicalDecisionContext,
+) -> tuple[str, str]:
+    test = snapshot.test
+    if snapshot.dominated_by is not None:
+        return (
+            "poor_value_for_now",
+            f"Lower-burden option ({snapshot.dominated_by}) is likely to give similar clarification first.",
+        )
+    if snapshot.evidence_value <= 0.05 and snapshot.total_burden >= 1.2:
+        return (
+            "poor_value_for_now",
+            "Current expected payoff looks small relative to the cost and safety burden.",
+        )
+    if not _is_high_burden_test(test) and snapshot.evidence_value >= 0.06 and snapshot.total_burden <= 0.7:
+        return (
+            "high_value_low_burden",
+            "Low-burden clarifier with good expected decision value.",
+        )
+    if _is_high_burden_test(test):
+        if snapshot.high_urgency_override or snapshot.threshold_gain >= 0.18 or snapshot.evidence_value >= 0.24:
+            return (
+                "expensive_but_justified",
+                "Higher-burden test, but the expected payoff appears large enough to justify it now.",
+            )
+        return (
+            "poor_value_for_now",
+            "Higher-burden test that is better reserved until cheaper clarifiers are exhausted or the clinical threshold changes.",
+        )
+    if context.hemodynamic_instability or context.critical_values_present:
+        return (
+            "reasonable_step_up",
+            "Reasonable step-up test because instability increases the value of clarification.",
+        )
+    return (
+        "reasonable_step_up",
+        "Reasonable next step if uncertainty remains after lower-burden clarification.",
+    )
 
 
 def _mechanistic_clarifier_multiplier(
@@ -199,6 +343,7 @@ class NextBestTestEngine:
             estimate.slug: estimate.posterior
             for estimate in (mechanism_result.ranked if mechanism_result is not None else [])
         }
+        scored_snapshots: list[_TestScoreSnapshot] = []
         for test in candidates:
             note_prefix = f"{test.evidence_note} " if test.evidence_note else ""
             mechanism_prefix = f"{test.mechanistic_note} " if test.mechanistic_note else ""
@@ -211,7 +356,13 @@ class NextBestTestEngine:
                         expected_information_gain=0.0,
                         expected_posterior_movement=0.0,
                         mechanistic_information_gain=0.0,
+                        expected_value_of_information=0.0,
                         stewardship_score=0.0,
+                        total_burden_score=1.0,
+                        value_per_burden=0.0,
+                        cost_fit="poor_value_for_now",
+                        cost_summary="Already completed, so repeating it adds cost and burden without new value.",
+                        dominated_by=None,
                         disposition="already_answered",
                         discriminates_between=test.target_diagnoses,
                         target_states=test.target_states,
@@ -264,7 +415,6 @@ class NextBestTestEngine:
             average_lr_plus = sum(target_lrs_plus) / max(len(target_lrs_plus), 1)
             average_lr_minus = sum(target_lrs_minus) / max(len(target_lrs_minus), 1)
             risk_penalty = compute_test_risk_penalty(test, context)
-            cost_penalty = (test.direct_cost + test.downstream_cost) / 1_000.0
             urgency_bonus = 1.0 + (
                 resolved_policy.next_test.urgency_bonus_weight
                 if context.hemodynamic_instability or context.critical_values_present
@@ -302,6 +452,25 @@ class NextBestTestEngine:
                 + (weighted_threshold_gain * 0.1 * resolved_policy.next_test.threshold_weight)
                 + (mechanistic_info_gain * 0.85)
             )
+            step_up_multiplier = _cost_conscious_step_up_multiplier(
+                test,
+                context,
+                target_diagnosis_posterior=target_diagnosis_posterior,
+                threshold_gain=weighted_threshold_gain,
+                evidence_value=evidence_value,
+            )
+            economic_burden = _economic_burden_penalty(test)
+            total_burden = (
+                1.0
+                + (resolved_policy.next_test.cost_weight * economic_burden)
+                + (resolved_policy.next_test.risk_weight * risk_penalty.total_penalty)
+            )
+            high_urgency_override = bool(
+                _is_high_burden_test(test)
+                and (context.hemodynamic_instability or context.critical_values_present)
+                and test.actionability >= 0.9
+                and (target_diagnosis_posterior >= 0.18 or weighted_threshold_gain >= 0.12)
+            )
             stewardship_score = max(
                 0.0,
                 (
@@ -312,51 +481,101 @@ class NextBestTestEngine:
                     * diagnosis_alignment_multiplier
                     * mechanism_alignment_multiplier
                     * mechanistic_clarifier_multiplier
+                    * step_up_multiplier
                     * _contextual_test_multiplier(test, context)
                     * low_signal_multiplier
                 )
-                / (
-                    1.0
-                    + (resolved_policy.next_test.cost_weight * cost_penalty)
-                    + (resolved_policy.next_test.risk_weight * risk_penalty.total_penalty)
-                ),
+                / total_burden,
             )
             score = stewardship_score * test.urgency_modifier
+            scored_snapshots.append(
+                _TestScoreSnapshot(
+                    test=test,
+                    info_gain=info_gain,
+                    entropy_gain=entropy_gain,
+                    threshold_gain=weighted_threshold_gain,
+                    mechanistic_info_gain=mechanistic_info_gain,
+                    discrimination_gain=discrimination_gain,
+                    evidence_value=evidence_value,
+                    stewardship_score=stewardship_score,
+                    score=score,
+                    average_lr_plus=average_lr_plus,
+                    average_lr_minus=average_lr_minus,
+                    target_diagnosis_posterior=target_diagnosis_posterior,
+                    risk_penalty_total=risk_penalty.total_penalty,
+                    risk_penalty_reasons=risk_penalty.reasons,
+                    economic_burden=economic_burden,
+                    total_burden=total_burden,
+                    high_urgency_override=high_urgency_override,
+                    expected_posterior_movement=max(movements) if movements else 0.0,
+                )
+            )
 
-            if score >= resolved_policy.next_test.worth_it_threshold:
+        for snapshot in scored_snapshots:
+            dominating_option = _find_dominating_option(snapshot, scored_snapshots)
+            if dominating_option is not None and not snapshot.high_urgency_override:
+                snapshot.dominated_by = dominating_option.test.name
+                snapshot.stewardship_score *= 0.72
+                snapshot.score = snapshot.stewardship_score * snapshot.test.urgency_modifier
+
+            cost_fit, cost_summary = _cost_fit_and_summary(snapshot, context)
+            if snapshot.score >= resolved_policy.next_test.worth_it_threshold:
                 disposition = "worth_it_now"
-            elif score >= resolved_policy.next_test.defer_threshold:
+            elif snapshot.score >= resolved_policy.next_test.defer_threshold:
                 disposition = "defer"
             else:
                 disposition = "unnecessary"
-            if low_signal_multiplier < 1.0 and disposition == "worth_it_now" and score < (resolved_policy.next_test.worth_it_threshold * 2.5):
+            if (
+                low_signal_multiplier < 1.0
+                and disposition == "worth_it_now"
+                and snapshot.score < (resolved_policy.next_test.worth_it_threshold * 2.5)
+            ):
                 disposition = "defer"
+            if cost_fit == "poor_value_for_now" and disposition == "worth_it_now" and not snapshot.high_urgency_override:
+                disposition = "defer"
+            if cost_fit == "expensive_but_justified" and disposition == "defer" and snapshot.high_urgency_override:
+                disposition = "worth_it_now"
+            if cost_fit == "expensive_but_justified" and disposition in {"defer", "unnecessary"} and not snapshot.high_urgency_override:
+                cost_fit = "poor_value_for_now"
+                cost_summary = "Higher-burden test, but the current expected payoff still does not justify doing it now."
+
+            note_prefix = f"{snapshot.test.evidence_note} " if snapshot.test.evidence_note else ""
+            mechanism_prefix = f"{snapshot.test.mechanistic_note} " if snapshot.test.mechanistic_note else ""
+            value_per_burden = snapshot.evidence_value / max(snapshot.total_burden, 1.0)
 
             recommendations.append(
                 TestRecommendation(
-                    slug=test.slug,
-                    name=test.name,
-                    score=score,
-                    expected_information_gain=info_gain,
-                    expected_posterior_movement=max(movements) if movements else 0.0,
-                    mechanistic_information_gain=mechanistic_info_gain,
-                    stewardship_score=stewardship_score,
+                    slug=snapshot.test.slug,
+                    name=snapshot.test.name,
+                    score=snapshot.score,
+                    expected_information_gain=snapshot.info_gain,
+                    expected_posterior_movement=snapshot.expected_posterior_movement,
+                    mechanistic_information_gain=snapshot.mechanistic_info_gain,
+                    expected_value_of_information=snapshot.evidence_value,
+                    stewardship_score=snapshot.stewardship_score,
+                    total_burden_score=snapshot.total_burden,
+                    value_per_burden=value_per_burden,
+                    cost_fit=cost_fit,
+                    cost_summary=cost_summary,
+                    dominated_by=snapshot.dominated_by,
                     disposition=disposition,
-                    discriminates_between=test.target_diagnoses,
-                    target_states=test.target_states,
+                    discriminates_between=snapshot.test.target_diagnoses,
+                    target_states=snapshot.test.target_states,
                     rationale=(
-                        f"{note_prefix}{mechanism_prefix}Expected movement {info_gain:.3f}; entropy gain {entropy_gain:.3f}; "
-                        f"mechanistic gain {mechanistic_info_gain:.3f}; threshold gain {weighted_threshold_gain:.3f}; discrimination gain {discrimination_gain:.3f}. "
-                        f"stewardship score {stewardship_score:.3f}. "
+                        f"{note_prefix}{mechanism_prefix}Expected movement {snapshot.info_gain:.3f}; entropy gain {snapshot.entropy_gain:.3f}; "
+                        f"mechanistic gain {snapshot.mechanistic_info_gain:.3f}; threshold gain {snapshot.threshold_gain:.3f}; "
+                        f"discrimination gain {snapshot.discrimination_gain:.3f}. Expected decision value {snapshot.evidence_value:.3f}; "
+                        f"burden score {snapshot.total_burden:.3f}; value per burden {value_per_burden:.3f}. "
+                        f"Cost-conscious view: {cost_summary} "
                         f"{'Low-signal case: recommendation confidence is reduced. ' if low_signal_multiplier < 1.0 else ''}"
-                        f"Risk penalties: {', '.join(risk_penalty.reasons) if risk_penalty.reasons else 'low.'}"
+                        f"Risk penalties: {', '.join(snapshot.risk_penalty_reasons) if snapshot.risk_penalty_reasons else 'low.'}"
                     ).strip(),
-                    lr_plus=average_lr_plus,
-                    lr_minus=average_lr_minus,
-                    direct_cost=test.direct_cost,
-                    downstream_cost=test.downstream_cost,
-                    risk_penalty=risk_penalty.total_penalty,
-                    provenance_badges=[f"source:{test.source_type.replace('_', '-')}", *test.provenance_refs],
+                    lr_plus=snapshot.average_lr_plus,
+                    lr_minus=snapshot.average_lr_minus,
+                    direct_cost=snapshot.test.direct_cost,
+                    downstream_cost=snapshot.test.downstream_cost,
+                    risk_penalty=snapshot.risk_penalty_total,
+                    provenance_badges=[f"source:{snapshot.test.source_type.replace('_', '-')}", *snapshot.test.provenance_refs],
                 )
             )
 

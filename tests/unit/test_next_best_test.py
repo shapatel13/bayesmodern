@@ -28,6 +28,8 @@ def test_next_best_test_prefers_discriminative_low_risk_option() -> None:
     ]
     ranked = engine.rank({"pe": 0.25}, candidates, context)
     assert ranked[0].slug == "d_dimer"
+    assert ranked[1].cost_fit == "poor_value_for_now"
+    assert ranked[1].value_per_burden < ranked[0].value_per_burden
 
 
 def test_next_best_test_can_prefer_mechanistic_clarifier_when_state_uncertainty_is_high() -> None:
@@ -108,3 +110,26 @@ def test_next_best_test_can_prefer_mechanistic_clarifier_when_state_uncertainty_
 
     assert ranked[0].slug == "plr_lvot_vti"
     assert ranked[0].mechanistic_information_gain > 0.1
+
+
+def test_high_burden_test_can_still_be_justified_under_instability() -> None:
+    engine = NextBestTestEngine()
+    context = ClinicalDecisionContext(case_id="case-3", hemodynamic_instability=True, renal_impairment=False)
+    candidates = [
+        CandidateTest(
+            slug="cta",
+            name="CT pulmonary angiography",
+            target_diagnoses=["pe"],
+            diagnosis_lrs={"pe": LikelihoodRatioRange(positive_lr=8.0, negative_lr=0.1)},
+            direct_cost=850,
+            downstream_cost=300,
+            radiation=0.6,
+            actionability=0.95,
+            urgency_modifier=1.3,
+        )
+    ]
+
+    ranked = engine.rank({"pe": 0.42}, candidates, context)
+
+    assert ranked[0].cost_fit == "expensive_but_justified"
+    assert ranked[0].disposition == "worth_it_now"
