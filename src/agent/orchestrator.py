@@ -379,6 +379,7 @@ class PRIORIXOrchestrator:
             mechanism_result=mechanism_result,
             thresholds=thresholds,
             policy=policy,
+            urgency_weights={hypothesis.slug: hypothesis.urgency_weight for hypothesis in hypotheses},
         )[:5]
         threshold_decision = explain_threshold_position(differential.ranked[0].posterior, thresholds)
         threshold_decision = _hsv_threshold_refinement(context, differential, threshold_decision)

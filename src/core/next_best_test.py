@@ -261,6 +261,50 @@ def _cost_conscious_step_up_multiplier(
     return 0.82
 
 
+CANT_MISS_URGENCY = 0.9
+CANT_MISS_POSTERIOR = 0.18
+CANT_MISS_ESTABLISHED = 0.9  # above this the diagnosis is established; the decisive test no longer needs protecting
+
+
+def _cant_miss_cost_exemptions(
+    current_differential: dict[str, float],
+    candidates: list[CandidateTest],
+    context: ClinicalDecisionContext,
+    urgency_weights: dict[str, float],
+    thresholds: DecisionThresholds | None = None,
+) -> set[str]:
+    """Slugs of the most discriminating available high-burden test for each can't-miss diagnosis in the testing band.
+
+    Cheap tests are never suppressed by price, so they need no exemption; above the treatment threshold the
+    diagnostic question is answered and the exemption no longer applies.
+    """
+    exempt: set[str] = set()
+    # Not the treatment threshold: for can't-miss diagnoses the decisive test changes management even after
+    # treatment has started (e.g. CSF results in suspected bacterial meningitis), so protection lasts until the
+    # diagnosis is essentially established.
+    upper = CANT_MISS_ESTABLISHED
+    available = [
+        t for t in candidates
+        if not t.already_done and t.slug not in context.completed_tests and _is_high_burden_test(t)
+    ]
+    for diagnosis, posterior in current_differential.items():
+        if urgency_weights.get(diagnosis, 0.0) < CANT_MISS_URGENCY:
+            continue
+        if not CANT_MISS_POSTERIOR <= posterior < upper:
+            continue
+        best, best_power = None, 1.0
+        for test in available:
+            lr = test.diagnosis_lrs.get(diagnosis)
+            if lr is None:
+                continue
+            power = max(lr.positive_lr, 1.0 / max(lr.negative_lr, 1e-6))
+            if power > best_power:
+                best, best_power = test.slug, power
+        if best is not None:
+            exempt.add(best)
+    return exempt
+
+
 def _shares_clinical_targets(left: CandidateTest, right: CandidateTest) -> bool:
     return bool(
         set(left.target_diagnoses) & set(right.target_diagnoses)
@@ -386,7 +430,16 @@ class NextBestTestEngine:
         mechanism_result: MechanismStateResult | None = None,
         thresholds: DecisionThresholds | None = None,
         policy: ReasoningPolicy | str | None = None,
+        urgency_weights: dict[str, float] | None = None,
     ) -> list[TestRecommendation]:
+        """Rank candidate tests.
+
+        ``urgency_weights`` (diagnosis slug -> urgency) enables the can't-miss exemption: for every diagnosis with
+        urgency >= CANT_MISS_URGENCY that is plausible but not established (CANT_MISS_POSTERIOR <= p <
+        CANT_MISS_ESTABLISHED), the most discriminating high-burden test still available for it is not penalized
+        for price (procedural risk still counts). Cost-awareness never outranks the decisive test for a dangerous
+        diagnosis that is still in question.
+        """
         resolved_policy = get_reasoning_policy(policy) if isinstance(policy, str) or policy is None else policy
         recommendations: list[TestRecommendation] = []
         top_diagnosis_slug = max(current_differential, key=current_differential.get) if current_differential else None
@@ -401,6 +454,9 @@ class NextBestTestEngine:
             estimate.slug: estimate.posterior
             for estimate in (mechanism_result.ranked if mechanism_result is not None else [])
         }
+        cost_exempt = _cant_miss_cost_exemptions(
+            current_differential, candidates, context, urgency_weights or {}, thresholds
+        )
         scored_snapshots: list[_TestScoreSnapshot] = []
         for test in candidates:
             note_prefix = f"{test.evidence_note} " if test.evidence_note else ""
@@ -517,13 +573,15 @@ class NextBestTestEngine:
                 threshold_gain=weighted_threshold_gain,
                 evidence_value=evidence_value,
             )
-            economic_burden = _economic_burden_penalty(test)
+            if test.slug in cost_exempt:
+                step_up_multiplier = max(step_up_multiplier, 1.0)
+            economic_burden = 0.0 if test.slug in cost_exempt else _economic_burden_penalty(test)
             total_burden = (
                 1.0
                 + (resolved_policy.next_test.cost_weight * economic_burden)
                 + (resolved_policy.next_test.risk_weight * risk_penalty.total_penalty)
             )
-            high_urgency_override = bool(
+            high_urgency_override = test.slug in cost_exempt or bool(
                 _is_high_burden_test(test)
                 and (context.hemodynamic_instability or context.critical_values_present)
                 and test.actionability >= 0.9

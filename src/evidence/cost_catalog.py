@@ -384,6 +384,35 @@ TEST_CATALOG: dict[str, CandidateTest] = {
 }
 
 
+
+def _apply_chargemaster_prices(catalog: dict[str, CandidateTest]) -> dict[str, CandidateTest]:
+    """Replace hand-entered direct costs with chargemaster prices (median gross charge per CPT, as SDBench bills).
+
+    The engine then optimizes against the same prices it is evaluated on. Falls back to the hand-entered costs
+    if the committed price snapshot is missing.
+    """
+    try:
+        from evidence.pricing import default_price_snapshot
+
+        snapshot = default_price_snapshot()
+    except (FileNotFoundError, KeyError, ValueError):
+        return catalog
+    priced = {}
+    for slug, test in catalog.items():
+        price = snapshot.priorix_test_cost(slug)
+        if price is None:
+            priced[slug] = test
+            continue
+        refs = [ref for ref in test.provenance_refs if ref != "cost:starter_us_hospital"]
+        priced[slug] = test.model_copy(
+            update={"direct_cost": round(price, 2), "provenance_refs": [*refs, "cost:kp_wa_chargemaster_gross"]}
+        )
+    return priced
+
+
+TEST_CATALOG = _apply_chargemaster_prices(TEST_CATALOG)
+
+
 def default_test_catalog(
     *,
     context: ClinicalDecisionContext | None = None,
