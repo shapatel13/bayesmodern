@@ -117,6 +117,33 @@ def test_keyword_extraction_parses_diuretic_and_low_ef_clues() -> None:
     assert "reduced_ef" in findings
 
 
+def test_keyword_extraction_recognizes_hsv_reassessment_clues() -> None:
+    context = extract_context_from_text(
+        case_id="extract-hsv-1",
+        note_text=(
+            "8-year-old with altered mental status. Brain MRI shows unilateral mesial temporal lobe FLAIR "
+            "hyperintensity/enhancement. LP #1 obtained more than 72 hours after symptom onset shows no "
+            "pleocytosis and negative HSV-1/2 PCR. EEG shows diffuse slowing without periodic lateralized "
+            "epileptiform discharges. LP #2 repeated 3 to 7 days later again shows negative HSV PCR. "
+            "Creatinine is rising during empiric IV acyclovir."
+        ),
+        settings=Settings(_env_file=None, allow_live_llm=False),
+    )
+    findings = {finding.key for finding in context.findings if finding.present}
+
+    assert {
+        "altered_mental_status",
+        "temporal_lobe_mri_pattern",
+        "hsv_pcr_negative_timed",
+        "repeat_hsv_pcr_negative_dependent",
+        "no_csf_pleocytosis",
+        "eeg_without_classic_temporal_features",
+        "acyclovir_associated_aki",
+    } <= findings
+    assert "acyclovir" in context.medications
+    assert {"brain_mri", "lp", "eeg", "hsv_pcr_csf", "repeat_hsv_pcr_csf", "repeat_creatinine"} <= set(context.completed_tests)
+
+
 def test_extraction_falls_back_when_openai_parse_raises(monkeypatch) -> None:
     from llm import extraction
 

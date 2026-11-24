@@ -14,6 +14,14 @@ KEYWORD_FINDINGS: dict[str, tuple[str, str]] = {
     "altered mental status": ("altered_mental_status", "Altered mental status"),
     "confusion": ("altered_mental_status", "Altered mental status"),
     "encephalopathy": ("altered_mental_status", "Altered mental status"),
+    "neck stiffness": ("neck_stiffness", "Neck stiffness"),
+    "nuchal rigidity": ("neck_stiffness", "Neck stiffness"),
+    "photophobia": ("photophobia", "Photophobia"),
+    "seizure": ("seizure", "Seizure"),
+    "aphasia": ("focal_neurologic_finding", "Focal neurologic finding"),
+    "focal deficit": ("focal_neurologic_finding", "Focal neurologic finding"),
+    "focal neurologic": ("focal_neurologic_finding", "Focal neurologic finding"),
+    "weakness": ("focal_neurologic_finding", "Focal neurologic finding"),
     "pleuritic": ("pleuritic_chest_pain", "Pleuritic chest pain"),
     "tachycard": ("tachycardia", "Tachycardia"),
     "hypox": ("hypoxemia", "Hypoxemia"),
@@ -30,6 +38,15 @@ KEYWORD_FINDINGS: dict[str, tuple[str, str]] = {
     "cool extremit": ("cool_extremities", "Cool extremities"),
     "warm extremit": ("warm_extremities", "Warm extremities"),
     "oliguria": ("oliguria", "Oliguria"),
+    "anuria": ("anuria", "Anuria"),
+    "dysuria": ("dysuria", "Dysuria"),
+    "flank pain": ("flank_pain", "Flank pain"),
+    "cva tenderness": ("flank_pain", "Flank pain / CVA tenderness"),
+    "suprapubic fullness": ("suprapubic_fullness", "Suprapubic fullness"),
+    "urinary retention": ("suprapubic_fullness", "Suprapubic fullness / retention signal"),
+    "pyuria": ("pyuria", "Pyuria"),
+    "positive leukocyte esterase": ("pyuria", "Pyuria / positive leukocyte esterase"),
+    "nitrite positive": ("nitrite_positive", "Nitrite-positive urine"),
     "reduced ef": ("reduced_ef", "Reduced ejection fraction"),
     "low ejection fraction": ("reduced_ef", "Reduced ejection fraction"),
     "reduced systolic function": ("reduced_ef", "Reduced ejection fraction"),
@@ -89,6 +106,8 @@ KEYWORD_FINDINGS: dict[str, tuple[str, str]] = {
     "gi bleed": ("active_gi_bleeding", "Active gastrointestinal bleeding"),
     "gastrointestinal bleed": ("active_gi_bleeding", "Active gastrointestinal bleeding"),
     "hematemesis": ("active_gi_bleeding", "Active gastrointestinal bleeding"),
+    "toxic": ("medication_toxicity_signal", "Medication / toxicity signal"),
+    "overdose": ("medication_toxicity_signal", "Medication / toxicity signal"),
 }
 
 KEYWORD_MEDICATIONS: dict[str, str] = {
@@ -166,15 +185,19 @@ INR_PATTERN = re.compile(r"\b(?:inr)\s*(?:is|was|of|:)?\s*(\d{1,2}(?:\.\d+)?)\b"
 CREATININE_PATTERN = re.compile(r"\b(?:creatinine|cr)\s*(?:is|was|of|:)?\s*(\d{1,2}(?:\.\d+)?)\b")
 LACTATE_PATTERN = re.compile(r"\b(?:lactate)\s*(?:is|was|of|:)?\s*(\d{1,2}(?:\.\d+)?)\b")
 SODIUM_PATTERN = re.compile(r"\b(?:sodium|na)\s*(?:is|was|of|:)?\s*(\d{2,3}(?:\.\d+)?)\b")
+POTASSIUM_PATTERN = re.compile(r"\b(?:potassium|k)\s*(?:is|was|of|:)?\s*(\d(?:\.\d+)?)\b")
+BICARB_PATTERN = re.compile(r"\b(?:hco3|bicarbonate|serum bicarbonate|co2)\s*(?:is|was|of|:)?\s*(\d{1,2}(?:\.\d+)?)\b")
 BNP_PATTERN = re.compile(r"\b(?:bnp|nt-probnp)\s*(?:is|was|of|:)?\s*(\d{2,6}(?:\.\d+)?)\b")
 TROPONIN_PATTERN = re.compile(r"\b(?:troponin|hs troponin|high-sensitivity troponin)\s*(?:is|was|of|:)?\s*(\d+(?:\.\d+)?)\b")
 WBC_PATTERN = re.compile(r"\b(?:wbc|white blood cell(?: count)?)\s*(?:is|was|of|:)?\s*(\d{1,2}(?:\.\d+)?)\b")
 D_DIMER_PATTERN = re.compile(r"\b(?:d-dimer|d dimer|ddimer)\s*(?:is|was|of|:)?\s*(\d{1,5}(?:\.\d+)?)\b")
 BUN_PATTERN = re.compile(r"\b(?:bun|blood urea nitrogen)\s*(?:is|was|of|:)?\s*(\d{1,3}(?:\.\d+)?)\b")
+SERUM_OSM_PATTERN = re.compile(r"\b(?:serum osmolality|osmolality)\s*(?:is|was|of|:)?\s*(\d{2,3}(?:\.\d+)?)\b")
 EF_PATTERN = re.compile(r"\bef\s*(?:is|was|of|=|:)?\s*(\d{1,2})\s*%")
 HSV_NEGATIVE_PCR_PATTERN = re.compile(
     r"(?:negative\s+hsv(?:[- ]?1/2)?\s*pcr|hsv(?:[- ]?1/2)?\s*pcr(?:\s*(?:is|was))?\s*negative)"
 )
+DIURETIC_ESCALATION_PATTERN = re.compile(r"\b(?:torsemide|furosemide|bumetanide).{0,40}(?:increased|increase|escalat|higher dose)\b")
 
 
 def _append_if_missing(findings: list[ClinicalFinding], key: str, label: str, *, source_type: str = "user_supplied") -> None:
@@ -227,8 +250,16 @@ def _keyword_signal_state(lowered: str, needle: str) -> bool | None:
         index = lowered.find(needle, search_start)
         if index == -1:
             break
-        prefix = lowered[max(0, index - 24):index]
-        negated = any(prefix.endswith(cue) for cue in NEGATION_PREFIXES)
+        prefix = lowered[max(0, index - 80):index]
+        negated = False
+        for cue in NEGATION_PREFIXES:
+            cue_index = prefix.rfind(cue)
+            if cue_index == -1:
+                continue
+            boundary_index = max(prefix.rfind("."), prefix.rfind(";"), prefix.rfind(":"), prefix.rfind("\n"))
+            if cue_index > boundary_index:
+                negated = True
+                break
         states.append(not negated)
         search_start = index + len(needle)
     if not states:
@@ -519,6 +550,43 @@ def _extract_numeric_findings(note_text: str) -> tuple[dict[str, ClinicalFinding
                 note=f"Sodium {sodium:.0f} mEq/L",
             )
 
+    if match := POTASSIUM_PATTERN.search(lowered):
+        potassium = float(match.group(1))
+        numeric_values["potassium"] = potassium
+        units["potassium"] = "mEq/L"
+        if potassium >= 5.5:
+            _upsert_numeric_finding(
+                findings,
+                key="hyperkalemia",
+                label="Hyperkalemia",
+                value=potassium,
+                units="mEq/L",
+                note=f"Potassium {potassium:.1f} mEq/L",
+            )
+            if potassium >= 6.0:
+                _upsert_numeric_finding(
+                    findings,
+                    key="critical_values_present",
+                    label="Critical potassium value",
+                    value=potassium,
+                    units="mEq/L",
+                    note=f"Potassium {potassium:.1f} mEq/L",
+                )
+
+    if match := BICARB_PATTERN.search(lowered):
+        bicarbonate = float(match.group(1))
+        numeric_values["bicarbonate"] = bicarbonate
+        units["bicarbonate"] = "mEq/L"
+        if bicarbonate <= 20:
+            _upsert_numeric_finding(
+                findings,
+                key="metabolic_acidosis_signal",
+                label="Low bicarbonate / metabolic acidosis signal",
+                value=bicarbonate,
+                units="mEq/L",
+                note=f"Bicarbonate {bicarbonate:.0f} mEq/L",
+            )
+
     if match := BNP_PATTERN.search(lowered):
         bnp = float(match.group(1))
         numeric_values["bnp"] = bnp
@@ -603,6 +671,29 @@ def _extract_numeric_findings(note_text: str) -> tuple[dict[str, ClinicalFinding
                 note=f"BUN {bun:.0f} mg/dL",
             )
 
+    if match := SERUM_OSM_PATTERN.search(lowered):
+        osmolality = float(match.group(1))
+        numeric_values["serum_osmolality"] = osmolality
+        units["serum_osmolality"] = "mOsm/kg"
+        if osmolality < 275:
+            _upsert_numeric_finding(
+                findings,
+                key="hypoosmolar_state",
+                label="Hypo-osmolar state",
+                value=osmolality,
+                units="mOsm/kg",
+                note=f"Serum osmolality {osmolality:.0f} mOsm/kg",
+            )
+        if osmolality >= 320:
+            _upsert_numeric_finding(
+                findings,
+                key="hyperosmolar_state",
+                label="Hyperosmolar state",
+                value=osmolality,
+                units="mOsm/kg",
+                note=f"Serum osmolality {osmolality:.0f} mOsm/kg",
+            )
+
     return findings, numeric_values, units
 
 
@@ -620,7 +711,13 @@ def _keyword_extract_context(case_id: str, note_text: str) -> ClinicalDecisionCo
     numeric_findings, numeric_values, units = _extract_numeric_findings(note_text)
     findings_by_key.update(numeric_findings)
     medications = sorted({canonical for needle, canonical in KEYWORD_MEDICATIONS.items() if needle in lowered})
-    adverse_events = sorted({canonical for needle, canonical in KEYWORD_ADVERSE_EVENTS.items() if needle in lowered})
+    adverse_events = sorted(
+        {
+            canonical
+            for needle, canonical in KEYWORD_ADVERSE_EVENTS.items()
+            if _keyword_signal_state(lowered, needle) is True
+        }
+    )
     completed_tests = _extract_completed_tests(lowered)
     _augment_neuroinfectious_findings(lowered, findings_by_key, medications, completed_tests)
     findings = list(findings_by_key.values())
@@ -639,6 +736,14 @@ def _keyword_extract_context(case_id: str, note_text: str) -> ClinicalDecisionCo
         _append_if_missing(findings, "melena", "Melena")
     if "symptomatic anemia" in adverse_events:
         _append_if_missing(findings, "symptomatic_anemia", "Symptomatic anemia")
+    if set(medications) & {"ibuprofen", "naproxen", "acyclovir", "gentamicin", "vancomycin"}:
+        _append_if_missing(findings, "nephrotoxin_exposure", "Nephrotoxin exposure")
+    if set(medications) & {"lisinopril"}:
+        _append_if_missing(findings, "ace_inhibitor_exposure", "ACE inhibitor exposure")
+    if set(medications) & {"torsemide", "furosemide", "bumetanide"}:
+        _append_if_missing(findings, "diuretic_exposure", "Diuretic exposure")
+        if DIURETIC_ESCALATION_PATTERN.search(lowered):
+            _append_if_missing(findings, "diuretic_escalation", "Recent diuretic escalation")
     return ClinicalDecisionContext(
         case_id=case_id,
         symptoms_free_text=note_text,

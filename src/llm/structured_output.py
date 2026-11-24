@@ -4,7 +4,18 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from core.models import ClinicalDecisionContext, DifferentialResult, MechanismStateResult, TestRecommendation, TriageAssessment
+from core.models import (
+    ActionRecommendation,
+    ActionTradeoff,
+    ClinicalDecisionContext,
+    DifferentialResult,
+    ExplanationBlock,
+    MechanismStateResult,
+    OntologyTrace,
+    ReassessmentDelta,
+    TestRecommendation,
+    TriageAssessment,
+)
 from core.thresholds import ThresholdDecision
 
 
@@ -55,11 +66,17 @@ class ResearchReport(BaseModel):
     context: ClinicalDecisionContext
     differential: DifferentialResult
     mechanism_states: MechanismStateResult = Field(default_factory=MechanismStateResult)
+    mechanism_explanation: ExplanationBlock = Field(default_factory=ExplanationBlock)
     next_best_tests: list[TestRecommendation]
+    action_ranking: list[ActionRecommendation] = Field(default_factory=list)
+    action_tradeoffs: list[ActionTradeoff] = Field(default_factory=list)
     triage: TriageAssessment
     threshold_decision: ThresholdDecision
     reasoning_runtime: ReasoningRuntimeTrace = Field(default_factory=ReasoningRuntimeTrace)
     decision_quality: DecisionQualityAssessment = Field(default_factory=DecisionQualityAssessment)
+    reassessment_delta: ReassessmentDelta = Field(default_factory=ReassessmentDelta)
+    ontology_trace: OntologyTrace = Field(default_factory=OntologyTrace)
+    graph_reasoning_notes: list[str] = Field(default_factory=list)
     contradictions: list[str] = Field(default_factory=list)
     provenance_warnings: list[str] = Field(default_factory=list)
     generation_audit: GenerationAuditResult | None = None

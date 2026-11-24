@@ -47,10 +47,36 @@ def load_dataset_rows(
         env.pop("PYTHONPATH", None)
     else:
         env["PYTHONPATH"] = sanitized_pythonpath
+    env["PRIORI_LOCAL_SRC_ROOT"] = str(_SRC_ROOT.resolve())
 
     command = (
-        "import json, os\n"
+        "import json, os, sys\n"
+        "from importlib.metadata import distribution\n"
+        "from pathlib import Path\n"
         "payload = json.loads(os.environ['PRIORI_HF_DATASET_REQUEST'])\n"
+        "local_src_root = Path(os.environ['PRIORI_LOCAL_SRC_ROOT']).resolve()\n"
+        "current_cwd = Path.cwd().resolve()\n"
+        "filtered_sys_path = []\n"
+        "for part in sys.path:\n"
+        "    if not part:\n"
+        "        resolved = current_cwd\n"
+        "    else:\n"
+        "        try:\n"
+        "            resolved = Path(part).resolve()\n"
+        "        except OSError:\n"
+        "            filtered_sys_path.append(part)\n"
+        "            continue\n"
+        "    if resolved == local_src_root:\n"
+        "        continue\n"
+        "    filtered_sys_path.append(part)\n"
+        "sys.path[:] = filtered_sys_path\n"
+        "sys.modules.pop('datasets', None)\n"
+        "hf_init = Path(distribution('datasets').locate_file('datasets/__init__.py')).resolve()\n"
+        "if not hf_init.exists():\n"
+        "    raise RuntimeError(\n"
+        "        f'Installed Hugging Face datasets package is incomplete: missing {hf_init}. '\n"
+        "        'Reinstall with `python -m pip install --force-reinstall datasets==4.8.4`.'\n"
+        "    )\n"
         "from datasets import load_dataset\n"
         "dataset = load_dataset(payload['dataset_name'], payload['subset'], split=payload['split'])\n"
         "limit = payload.get('limit')\n"
@@ -65,6 +91,7 @@ def load_dataset_rows(
         text=True,
         check=False,
         env=env,
+        cwd=str(Path.home()),
     )
     if result.returncode != 0:
         stderr = result.stderr.strip() or result.stdout.strip() or "unknown error"
