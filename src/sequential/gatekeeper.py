@@ -9,7 +9,12 @@ text off third-party services and makes every run reproducible. Differences to d
 - Lab results come back as structured findings, positive or negative, using the admission (earliest) value.
   Imaging, ECG and microbiology come back as their report paragraphs, read by PRIORI-X's own extractor.
 
-Leakage control: never revealed are Discharge Diagnosis, Brief Hospital Course, discharge medications /
+Actions: ``visit`` (history & physical, one clinician visit) or a catalog test slug. A test absent from the record
+returns status ``not_in_record``: it is charged and the engine treats it as uninformative (LR = 1), mirroring
+SDBench's diagnostically neutral results for absent findings. Identical input gives identical output.
+
+Leakage control: imaging/procedure reports are returned without their Indication / History / Clinical information /
+Reason-for-exam sections, which reveal what the ordering clinician suspected. Never revealed are Discharge Diagnosis, Brief Hospital Course, discharge medications /
 instructions / condition / disposition, procedures, service, the DISCHARGE LABS subsection and the discharge exam.
 In the HPI, sentences describing workup or results ("in the ED", "showed", "troponin", "CT", ...) are removed so
 that results must be ordered, and paid for, to be seen.
@@ -45,6 +50,22 @@ _DISCHARGE_EXAM = re.compile(r"(?i)discharge (physical )?exam")
 _DISCHARGE_LABS = re.compile(r"(?im)^.*discharge labs.*$")
 _LAB_VALUE = re.compile(r"\b([A-Za-z][A-Za-z0-9()%]*)-([<>]?)(\d+(?:\.\d+)?)(\*?)")
 _SENTENCE = re.compile(r"(?<=[.!?])\s+")
+IMAGING_CONTEXT_HEADERS = frozenset({"INDICATION", "HISTORY", "CLINICAL INFORMATION", "CLINICAL HISTORY",
+                                     "REASON FOR EXAM", "REASON FOR EXAMINATION", "REASON"})
+_REPORT_HEADER = re.compile(r"(?m)^[ \t]*([A-Z][A-Z /]{2,30}):")
+
+
+def strip_report_context(report: str) -> str:
+    """Drop Indication/History-type sections from an imaging or procedure report; keep everything else."""
+    out, keep, last = [], True, 0
+    for match in _REPORT_HEADER.finditer(report):
+        if keep:
+            out.append(report[last:match.start()])
+        keep = match.group(1).strip() not in IMAGING_CONTEXT_HEADERS
+        last = match.start()
+    if keep:
+        out.append(report[last:])
+    return "".join(out).strip()
 
 
 def split_sections(full_text: str) -> dict[str, str]:
@@ -93,6 +114,10 @@ class Revealed:
     text: str = ""
     findings: list[ClinicalFinding] = field(default_factory=list)
 
+    @property
+    def status(self) -> str:
+        return "resulted" if self.available else "not_in_record"
+
 
 class Gatekeeper:
     def __init__(self, full_text: str, missing: str = "no_info"):
@@ -130,7 +155,14 @@ class Gatekeeper:
 
     def _paragraphs(self, pattern: str) -> str:
         regex = re.compile(pattern, re.IGNORECASE)
-        return "\n\n".join(p for p in self.paragraphs if regex.search(p[:300]))
+        return "\n\n".join(strip_report_context(p) for p in self.paragraphs if regex.search(p[:300]))
+
+    def act(self, action: str) -> Revealed:
+        """One gatekeeper action: ``visit`` (history & physical) or a catalog test slug."""
+        if action == "visit":
+            text = self.history_and_exam()
+            return Revealed("visit", bool(text), text)
+        return self.order(action)
 
     def order(self, test: str) -> Revealed:
         handler = getattr(self, f"_test_{test}", None)

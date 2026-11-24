@@ -9,7 +9,7 @@ import math
 
 from core.models import ClinicalDecisionContext
 from core.next_best_test import _cant_miss_cost_exemptions
-from eval.sdbench_gatekeeper import Gatekeeper, split_sections
+from sequential.gatekeeper import Gatekeeper, split_sections
 from eval.sequential_eval import UNLISTED, cut, run_case, summarize
 from eval.diagnostic_eval import build_offline_orchestrator
 from evidence.cost_catalog import TEST_CATALOG
@@ -169,3 +169,47 @@ def test_threshold_cut_and_sweep():
     rows = {row["tau"]: row for row in summarize([case])["sweep"]}
     assert rows[0.5]["in_scope_accuracy"] == 0.0 and rows[0.7]["in_scope_accuracy"] == 1.0
     assert rows[0.95]["mean_cost_all"] == 1000
+
+
+# ---------------------------------------------------------------------------------------- T5 requirements
+
+REPORT_WITH_CONTEXT = """Case Summary: A 50-year-old woman presents with dyspnea.
+
+Chief Complaint:
+Dyspnea
+
+Pertinent Results:
+IMAGING:
+CTA CHEST
+INDICATION: Concern for pulmonary embolism in patient with suspected malignancy.
+TECHNIQUE: CT angiography of the chest.
+FINDINGS: No filling defect in the pulmonary arteries.
+IMPRESSION: No pulmonary embolism.
+
+Discharge Diagnosis:
+Pneumonia
+"""
+
+
+def test_imaging_reports_lose_indication_but_keep_findings():
+    from sequential.gatekeeper import strip_report_context
+
+    revealed = Gatekeeper(REPORT_WITH_CONTEXT).act("cta_pe")
+    assert revealed.status == "resulted"
+    assert "No pulmonary embolism" in revealed.text and "FINDINGS" in revealed.text
+    assert "Concern for" not in revealed.text and "malignancy" not in revealed.text
+    assert "Pneumonia" not in revealed.text  # discharge diagnosis never returned
+    assert strip_report_context("HISTORY: chest pain.\nIMPRESSION: normal.") == "IMPRESSION: normal."
+
+
+def test_visit_action_and_not_in_record_status_and_determinism():
+    gatekeeper = Gatekeeper(SYNTHETIC_SUMMARY)
+    visit = gatekeeper.act("visit")
+    assert visit.status == "resulted" and "Chief Complaint" in visit.text
+    absent = gatekeeper.act("lumbar_puncture")
+    assert absent.status == "not_in_record" and absent.findings == [] and absent.text == ""
+    first = [(r.status, r.text, [(f.key, f.present) for f in r.findings])
+             for r in (Gatekeeper(SYNTHETIC_SUMMARY).act(a) for a in ("visit", "cbc", "hs_troponin", "cxr"))]
+    second = [(r.status, r.text, [(f.key, f.present) for f in r.findings])
+              for r in (Gatekeeper(SYNTHETIC_SUMMARY).act(a) for a in ("visit", "cbc", "hs_troponin", "cxr"))]
+    assert first == second

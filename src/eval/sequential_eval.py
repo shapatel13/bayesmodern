@@ -14,7 +14,7 @@ in open-world mode -- reaches probability tau.
 
 Scoring: an in-scope case is correct when the committed diagnosis is the gold one; an out-of-scope case is
 correct when the engine commits to "not in my catalog". Not comparable to published SDBench numbers (different
-gatekeeper, no LLM judge, 12-disease catalog); see sdbench_gatekeeper.py.
+gatekeeper, no LLM judge, 12-disease catalog); see sequential/gatekeeper.py.
 
     PRIORI_ENABLE_MIMIC=true python -m eval.sequential_eval --root <SDBench folder> --split train [--empirical-priors]
 """
@@ -32,7 +32,7 @@ from typing import Any
 
 from datasets.adapters.sdbench import SPLIT_GROUPS, map_diagnosis, resolve_sdbench_file
 from eval.diagnostic_eval import DEFAULT_OUTPUT_ROOT, build_offline_orchestrator
-from eval.sdbench_gatekeeper import Gatekeeper
+from sequential.gatekeeper import Gatekeeper
 from evidence.pricing import CLINICIAN_VISIT_COST, PriceSnapshot, default_price_snapshot
 
 UNLISTED = "__not_in_catalog__"

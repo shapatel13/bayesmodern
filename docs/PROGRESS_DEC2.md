@@ -25,3 +25,6 @@ Branch `dec2-sequential` (from `phase0-stabilize` @ 23472e5). Not pushed.
 
 ## T14 synthetic demo cases (draft done; owner edits)
 - Three cases in apps/research_console/demo_cases/: (a) PE -> engine orders D-dimer first; (c) older-man chest pain -> ECG then troponin; (b) dyspnea with hypotension -> engine orders BNP/CXR before bedside ultrasound (engine gap, logged).
+
+## T5 deterministic gatekeeper (done)
+- Moved to src/sequential/gatekeeper.py. Actions: `visit` or a test slug; status `resulted` / `not_in_record` (charged, LR = 1). Imaging/procedure reports lose their Indication / History / Clinical information / Reason-for-exam sections. Never returns case-level diagnosis fields. Deterministic. Schema probe in docs/T5_schema.md (key paths, types, counts; headers with n >= 30).
