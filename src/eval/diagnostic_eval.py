@@ -12,7 +12,8 @@ diagnosis, and scores four things separately:
 Outputs contain task ids and engine outputs only, never note text, and default to a gitignored folder
 because the ids of credentialed datasets are themselves derived from MIMIC.
 
-    PRIORI_ENABLE_MIMIC=true python -m eval.diagnostic_eval direct --root <DiReCT folder> --split dev
+    PRIORI_ENABLE_MIMIC=true python -m eval.diagnostic_eval direct  --root <DiReCT folder> --split dev
+    PRIORI_ENABLE_MIMIC=true python -m eval.diagnostic_eval sdbench --root <SDBench folder> --split train
 """
 
 from __future__ import annotations
@@ -40,13 +41,18 @@ DEFAULT_OUTPUT_ROOT = Path("artifacts/evals/credentialed")
 # ---------------------------------------------------------------------------------------------- engine
 
 
-def build_offline_orchestrator() -> Any:
+def build_offline_orchestrator(empirical_priors: bool = False) -> Any:
     """An orchestrator that cannot reach any external model, whatever the environment says."""
     from agent.orchestrator import PRIORIXOrchestrator
     from utils.config import Settings
 
     return PRIORIXOrchestrator(
-        settings=Settings(_env_file=None, allow_live_llm=False, default_model_provider="offline")
+        settings=Settings(
+            _env_file=None,
+            allow_live_llm=False,
+            default_model_provider="offline",
+            empirical_priors_enabled=empirical_priors,
+        )
     )
 
 
@@ -56,6 +62,9 @@ def run_case(orchestrator: Any, task: BenchmarkTask) -> dict[str, Any]:
         "split": task.split,
         "gold": task.gold_diagnosis,
         "in_scope": task.gold_diagnosis is not None,
+        "label_status": task.metadata.get(
+            "label_status", "in_scope" if task.gold_diagnosis is not None else "out_of_scope"
+        ),
         "category": task.metadata.get("direct_category") or task.metadata.get("category"),
         "label_leaked": bool(task.metadata.get("label_leaked", False)),
     }
@@ -67,6 +76,8 @@ def run_case(orchestrator: Any, task: BenchmarkTask) -> dict[str, Any]:
         return record
     ranked = [(entry.slug, float(entry.posterior)) for entry in report.differential.ranked]
     record.update(
+        unlisted_mass=report.differential.unlisted_mass,
+        prior_cell=report.differential.prior_source,
         ranked=ranked,
         top1=ranked[0][0] if ranked else None,
         top_posterior=ranked[0][1] if ranked else 0.0,
@@ -84,8 +95,9 @@ def run_tasks(
     tasks: Sequence[BenchmarkTask],
     orchestrator: Any | None = None,
     progress: Callable[[int, int], None] | None = None,
+    empirical_priors: bool = False,
 ) -> list[dict[str, Any]]:
-    orchestrator = orchestrator or build_offline_orchestrator()
+    orchestrator = orchestrator or build_offline_orchestrator(empirical_priors=empirical_priors)
     records = []
     for index, task in enumerate(tasks, start=1):
         records.append(run_case(orchestrator, task))
@@ -107,12 +119,17 @@ def _mean(values: Iterable[float]) -> float | None:
     return sum(values) / len(values) if values else None
 
 
-def multiclass_brier(ranked: Sequence[tuple[str, float]], gold: str) -> float:
-    """Sum over classes of (p - y)^2; classes the engine did not rank have p = 0."""
+def multiclass_brier(ranked: Sequence[tuple[str, float]], gold: str | None, unlisted: float | None = None) -> float:
+    """Sum over classes of (p - y)^2, including the explicit "not in the catalog" class.
+
+    ``gold`` None means the truth is outside the catalog. Unranked classes have p = 0; in closed-world mode the
+    unlisted class has p = 0, so an out-of-scope case can never score better than sum(p^2) + 1.
+    """
     probabilities = dict(ranked)
     score = sum((p - (1.0 if slug == gold else 0.0)) ** 2 for slug, p in probabilities.items())
-    if gold not in probabilities:
+    if gold is not None and gold not in probabilities:
         score += 1.0
+    score += ((unlisted or 0.0) - (1.0 if gold is None else 0.0)) ** 2
     return score
 
 
@@ -139,11 +156,12 @@ def _in_scope_block(records: Sequence[dict[str, Any]]) -> dict[str, Any]:
         "top1_accuracy": _rate(top1_hits),
         "top3_accuracy": _rate(r["gold"] in [slug for slug, _ in r["ranked"][:3]] for r in records),
         "mean_gold_posterior": _mean(r["gold_posterior"] for r in records),
-        "brier": _mean(multiclass_brier(r["ranked"], r["gold"]) for r in records),
+        "brier": _mean(multiclass_brier(r["ranked"], r["gold"], r.get("unlisted_mass")) for r in records),
         "gold_log_loss": _mean(-math.log(max(r["gold_posterior"], LOG_LOSS_FLOOR)) for r in records),
         "ece_top1": expected_calibration_error([r["top_posterior"] for r in records], top1_hits),
         "mean_top_posterior": _mean(r["top_posterior"] for r in records),
         "review_flag_rate": _rate(r["needs_clinician_review"] for r in records),
+        "mean_unlisted_mass": _mean(r["unlisted_mass"] for r in records if r.get("unlisted_mass") is not None),
     }
 
 
@@ -159,12 +177,18 @@ def _oos_block(records: Sequence[dict[str, Any]]) -> dict[str, Any]:
         "silent_confident_error_rate": _rate(
             r["top_posterior"] >= CONFIDENT_THRESHOLD and not r["needs_clinician_review"] for r in records
         ),
+        "mean_unlisted_mass": _mean(r["unlisted_mass"] for r in records if r.get("unlisted_mass") is not None),
+        "brier_truth_unlisted": _mean(multiclass_brier(r["ranked"], None, r.get("unlisted_mass")) for r in records),
+        "log_loss_truth_unlisted": _mean(
+            -math.log(max(r.get("unlisted_mass") or 0.0, LOG_LOSS_FLOOR)) for r in records
+        ),
         "top1_predictions": dict(Counter(r["top1"] for r in records).most_common()),
     }
 
 
 def summarize(records: Sequence[dict[str, Any]]) -> dict[str, Any]:
-    completed = [r for r in records if "error" not in r]
+    ambiguous = [r for r in records if r.get("label_status") == "ambiguous"]
+    completed = [r for r in records if "error" not in r and r.get("label_status") != "ambiguous"]
     in_scope = [r for r in completed if r["in_scope"]]
     oos = [r for r in completed if not r["in_scope"]]
 
@@ -179,7 +203,8 @@ def summarize(records: Sequence[dict[str, Any]]) -> dict[str, Any]:
 
     return {
         "n_cases": len(records),
-        "n_errors": len(records) - len(completed),
+        "n_errors": sum("error" in r for r in records),
+        "n_ambiguous_excluded": len(ambiguous),
         "error_types": dict(Counter(r["error"].split(":")[0] for r in records if "error" in r)),
         "splits": dict(Counter(r["split"] for r in records)),
         "in_scope": _in_scope_block(in_scope),
@@ -205,7 +230,10 @@ def _fmt(value: Any) -> str:
 
 def render_markdown(summary: dict[str, Any], title: str) -> str:
     lines = [f"# {title}", ""]
-    lines.append(f"Cases: {summary['n_cases']} (errors: {summary['n_errors']}); splits: {summary['splits']}")
+    lines.append(
+        f"Cases: {summary['n_cases']} (errors: {summary['n_errors']}; ambiguous labels excluded: "
+        f"{summary.get('n_ambiguous_excluded', 0)}); splits: {summary['splits']}"
+    )
     lines.append(f"Mean seconds/case: {_fmt(summary['mean_seconds_per_case'])}")
     for key, heading in (
         ("in_scope", "In scope: all"),
@@ -248,31 +276,42 @@ def _load(dataset: str, root: str | None, split: str) -> list[BenchmarkTask]:
         from datasets.adapters.direct import load_direct_tasks
 
         return load_direct_tasks(root, split=split)
+    if dataset == "sdbench":
+        from datasets.adapters.sdbench import load_sdbench_tasks
+
+        return load_sdbench_tasks(root, split=split)
     raise ValueError(f"Unknown dataset: {dataset}")
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("dataset", choices=["direct"])
+    parser.add_argument("dataset", choices=["direct", "sdbench"])
     parser.add_argument("--root", default=None, help="dataset folder (or set the dataset's env var)")
-    parser.add_argument("--split", default="dev", choices=["dev", "test", "all"])
+    parser.add_argument(
+        "--split",
+        default=None,
+        help="direct: dev|test|all (default dev). sdbench: train|validation|test|published|all (default train)",
+    )
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--empirical-priors", action="store_true", help="use MIMIC-IV-ED complaint-conditioned priors")
     parser.add_argument("--out", default=None, help="output folder (default: gitignored artifacts/evals/credentialed/...)")
     args = parser.parse_args(argv)
 
     logging.disable(logging.INFO)  # the orchestrator logs every gate decision; keep the run readable
+    args.split = args.split or {"direct": "dev", "sdbench": "train"}[args.dataset]
     tasks = _load(args.dataset, args.root, args.split)[: args.limit]
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    out_dir = Path(args.out) if args.out else DEFAULT_OUTPUT_ROOT / args.dataset / f"{stamp}_{args.split}"
+    tag = f"{args.split}{'_empirical' if args.empirical_priors else ''}"
+    out_dir = Path(args.out) if args.out else DEFAULT_OUTPUT_ROOT / args.dataset / f"{stamp}_{tag}"
 
     def progress(done: int, total: int) -> None:
         if done % 25 == 0 or done == total:
             print(f"  {done}/{total}", flush=True)
 
     print(f"Running {len(tasks)} {args.dataset} tasks (split={args.split}) offline...")
-    records = run_tasks(tasks, progress=progress)
+    records = run_tasks(tasks, progress=progress, empirical_priors=args.empirical_priors)
     summary = summarize(records)
-    title = f"PRIORI-X offline diagnostic eval: {args.dataset} ({args.split})"
+    title = f"PRIORI-X offline diagnostic eval: {args.dataset} ({tag})"
     write_outputs(records, summary, out_dir, title)
     print(render_markdown(summary, title))
     print(f"Wrote {out_dir}")

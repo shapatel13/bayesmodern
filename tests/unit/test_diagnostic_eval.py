@@ -84,6 +84,10 @@ def test_metric_definitions():
     assert multiclass_brier([("acs", 1.0)], "acs") == 0.0
     assert multiclass_brier([("pe", 1.0)], "acs") == 2.0  # wrong and certain; truth not considered
     assert math.isclose(multiclass_brier([("acs", 0.5), ("pe", 0.5)], "acs"), 0.5)
+    # explicit unlisted class: truth outside the catalog
+    assert multiclass_brier([("acs", 1.0)], None) == 2.0  # closed world, certain and wrong
+    assert math.isclose(multiclass_brier([("acs", 0.1)], None, unlisted=0.9), 0.02)
+    assert math.isclose(multiclass_brier([("acs", 0.6)], "acs", unlisted=0.4), 0.32)
     assert expected_calibration_error([0.9, 0.9], [True, True]) == pytest.approx(0.1)
     assert expected_calibration_error([], []) is None
 
