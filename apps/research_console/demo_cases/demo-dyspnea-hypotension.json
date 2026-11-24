@@ -1,0 +1,50 @@
+{
+ "notice": "Synthetic, written for demonstration; not derived from any patient record.",
+ "id": "demo-dyspnea-hypotension",
+ "title": "(b) Undifferentiated dyspnea with hypotension",
+ "intended_path": "Bedside ultrasound first (fast, decisive across cardiogenic / obstructive / distributive physiology)",
+ "vignette": "A 68-year-old man presents with shortness of breath.",
+ "history_and_exam": "Chief Complaint: Shortness of breath\n\nHistory of Present Illness: Three days of progressive dyspnea and orthopnea, now short of breath at rest. Prior myocardial infarction. No fever or cough.\n\nPhysical Exam: Vitals: T 36.8 C, HR 118, BP 84/52, RR 28, SpO2 89% on room air. Elevated JVP, bibasilar crackles, 2+ leg edema, cool extremities.",
+ "results": {
+  "bedside_echo": {
+   "text": "Bedside ultrasound: severely reduced LV systolic function, LVEF approximately 20%, plethoric IVC, diffuse B-lines. RV normal size.",
+   "findings": {
+    "reduced_ef": true,
+    "rv_strain": false
+   }
+  },
+  "bnp": {
+   "text": "NT-proBNP 8400 pg/mL (elevated).",
+   "findings": {
+    "bnp_elevated": true
+   }
+  },
+  "hs_troponin": {
+   "text": "Troponin T 0.09 (elevated).",
+   "findings": {
+    "troponin_positive": true
+   }
+  },
+  "cxr": {
+   "text": "Chest radiograph: cardiomegaly, interstitial edema, small bilateral effusions.",
+   "findings": {
+    "cardiomegaly": true,
+    "pleural_effusion": true,
+    "lung_opacity": false
+   }
+  },
+  "cbc": {
+   "text": "Hgb 13.1, WBC 8.9.",
+   "findings": {
+    "low_hemoglobin": false,
+    "leukocytosis": false
+   }
+  },
+  "d_dimer": {
+   "text": "D-dimer 620 ng/mL FEU.",
+   "findings": {
+    "d_dimer_elevated": true
+   }
+  }
+ }
+}

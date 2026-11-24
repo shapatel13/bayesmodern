@@ -1,0 +1,41 @@
+{
+ "notice": "Synthetic, written for demonstration; not derived from any patient record.",
+ "id": "demo-chest-pain-older-man",
+ "title": "(c) Chest pain in an older man: ACS versus alternatives",
+ "intended_path": "ECG and troponin first; avoid reflexive CTPA",
+ "vignette": "A 74-year-old man presents with chest pain.",
+ "history_and_exam": "Chief Complaint: Chest pain\n\nHistory of Present Illness: Forty minutes of substernal chest pressure radiating to the left arm with diaphoresis and nausea, began at rest. Hypertension, type 2 diabetes, former smoker.\n\nPhysical Exam: Vitals: T 36.9 C, HR 96, BP 152/88, RR 18, SpO2 97% RA. Diaphoretic. Lungs clear. No leg edema.",
+ "results": {
+  "ecg": {
+   "text": "ECG: 1.5 mm horizontal ST depression in V4-V6.",
+   "findings": {
+    "ecg_ischemia": true
+   }
+  },
+  "hs_troponin": {
+   "text": "Troponin T 0.38, rising on repeat (elevated).",
+   "findings": {
+    "troponin_positive": true
+   }
+  },
+  "cxr": {
+   "text": "Chest radiograph: no acute process.",
+   "findings": {
+    "lung_opacity": false,
+    "pleural_effusion": false
+   }
+  },
+  "d_dimer": {
+   "text": "D-dimer 380 ng/mL FEU.",
+   "findings": {
+    "d_dimer_elevated": false
+   }
+  },
+  "bedside_echo": {
+   "text": "Bedside echo: inferolateral hypokinesis, LVEF approximately 50%.",
+   "findings": {
+    "reduced_ef": false
+   }
+  }
+ }
+}

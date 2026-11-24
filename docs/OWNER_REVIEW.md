@@ -42,3 +42,7 @@ Format: **[status]** item (file:line) - what to check. Status: OPEN until the ow
 ## Price matching (T4)
 - **[OPEN]** src/evidence/data/test_prices_kpwa.json: all 21 tests priced by hand-assigned CPT, then exact CPT lookup. Ambiguous choices: lumbar_puncture uses 62270 (median of 4 rows including an "ER FEE" variant) plus CSF cell count, protein and glucose; csf_autoimmune_panel = 8 x 86255 (panel size assumed); bedside_echo and plr_lvot_vti priced as limited TTE (93308); type_screen = 86900 + 86901 + 86850; cxr = 2-view (71046).
 - **[OPEN]** Actual-workup pricing: keyword -> CPT rules (src/evidence/pricing.py ACTUAL_TEST_PATTERNS) price 66.9% of SDBench test instances; 30.2% stay unpriced (rare names, reviewable locally), 2.9% are non-billable. Actual-workup cost is reported as a lower bound.
+
+## Synthetic demo cases (T14)
+- **[OPEN]** apps/research_console/demo_cases/*.json: three synthetic cases written from clinical knowledge (no patient record). Please review the wording and results.
+- **[OPEN]** Engine gap shown by demo (b): for hypotensive dyspnea the engine reaches HF ~95% from the history & exam alone and orders BNP/CXR before bedside ultrasound. Standard practice in undifferentiated shock is ultrasound first. Candidate fix after Dec 2: prioritize the shock mechanism clarifier (bedside echo) when hypotension is present.

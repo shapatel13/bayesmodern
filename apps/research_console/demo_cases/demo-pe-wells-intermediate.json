@@ -1,0 +1,41 @@
+{
+ "notice": "Synthetic, written for demonstration; not derived from any patient record.",
+ "id": "demo-pe-wells-intermediate",
+ "title": "(a) Suspected PE, low-to-intermediate Wells score",
+ "intended_path": "D-dimer first (sensitive rule-out at low-intermediate pretest probability), then CTPA",
+ "vignette": "A 46-year-old woman presents with pleuritic chest pain.",
+ "history_and_exam": "Chief Complaint: Pleuritic chest pain\n\nHistory of Present Illness: Two days of sharp right-sided chest pain worse with deep breaths, starting the day after a 9-hour flight. Mild dyspnea on exertion. No cough, no fever, no hemoptysis. Takes an oral contraceptive. No prior VTE.\n\nPhysical Exam: Vitals: T 37.1 C, HR 104, BP 128/78, RR 20, SpO2 95% RA. Lungs clear. No calf swelling or tenderness.",
+ "results": {
+  "d_dimer": {
+   "text": "D-dimer 1450 ng/mL FEU (elevated).",
+   "findings": {
+    "d_dimer_elevated": true
+   }
+  },
+  "cta_pe": {
+   "text": "CTA chest: filling defects in right lower lobe segmental pulmonary arteries consistent with acute pulmonary embolism. No RV strain.",
+   "findings": {
+    "ct_pulmonary_embolism": true
+   }
+  },
+  "ecg": {
+   "text": "ECG: sinus tachycardia, no ischemic changes.",
+   "findings": {
+    "ecg_ischemia": false
+   }
+  },
+  "hs_troponin": {
+   "text": "Troponin T <0.01.",
+   "findings": {
+    "troponin_positive": false
+   }
+  },
+  "cxr": {
+   "text": "Chest radiograph: no consolidation, no effusion.",
+   "findings": {
+    "lung_opacity": false,
+    "pleural_effusion": false
+   }
+  }
+ }
+}
