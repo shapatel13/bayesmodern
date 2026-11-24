@@ -18,7 +18,7 @@ from dataclasses import dataclass
 # Order matters only for ties at the same text position. More specific categories come first.
 COMPLAINT_PATTERNS: tuple[tuple[str, str], ...] = (
     ("gi_bleed", r"\bbrbpr\b|\bgib\b|\bugib\b|\bmelena\b|melanotic|hematemesis|coffee[- ]ground|\bgi ?bleed|gastrointestinal bleed|"
-                 r"bloody stool|black(,)? tarry|blood in (the )?stool|rectal bleed"),
+                 r"bloody stool|black(,)? tarry|(dark|black|maroon|tarry) stools?|blood in (the )?stool|rectal bleed"),
     ("chest_pain", r"\bchest (pain|pressure|discomfort|tightness)|\bcp\b|substernal|angina"),
     ("dyspnea", r"\bdyspnea|\bsob\b|shortness of breath|short of breath|\bdoe\b|respiratory distress|"
                 r"resp(iratory)? distress|difficulty breathing|trouble breathing|\bhypox|breathless|tachypn"),
@@ -67,11 +67,19 @@ _SEX_PATTERNS = (
 _AGE_PATTERN = re.compile(r"\b(\d{1,3})[- ]?(?:year[- ]old|y/?o\b|yo\b)")
 
 
+MAX_COMPLAINTS = 2  # triage chief complaints usually carry one or two items ("abd pain, n/v")
+
+
 @dataclass(frozen=True)
 class Presentation:
     complaint: str
     age_years: int | None
     sex: str | None  # "M" | "F" | None
+    secondary: tuple[str, ...] = ()  # further presenting complaints, in text order
+
+    @property
+    def complaints(self) -> tuple[str, ...]:
+        return (self.complaint, *self.secondary)[:MAX_COMPLAINTS]
 
 
 def classify_complaint(text: str) -> str:
@@ -83,6 +91,17 @@ def classify_complaint(text: str) -> str:
         if match and (best is None or (match.start(), order) < best[:2]):
             best = (match.start(), order, slug)
     return best[2] if best else "other_complaint"
+
+
+def classify_complaints(text: str) -> tuple[str, ...]:
+    """All complaint categories in a complaint string, ordered by first appearance (no duplicates)."""
+    lowered = (text or "").lower()
+    found = []
+    for order, (slug, pattern) in enumerate(_COMPILED):
+        match = pattern.search(lowered)
+        if match:
+            found.append((match.start(), order, slug))
+    return tuple(slug for _, _, slug in sorted(found)) or ("other_complaint",)
 
 
 def _complaint_span(lowered: str) -> str:
@@ -109,8 +128,10 @@ def parse_presentation(text: str) -> Presentation:
     lowered = (text or "").lower()
     age_match = _AGE_PATTERN.search(lowered)
     age = int(age_match.group(1)) if age_match else None
+    complaints = classify_complaints(_complaint_span(lowered))
     return Presentation(
-        complaint=classify_complaint(_complaint_span(lowered)),
+        complaint=complaints[0],
         age_years=age if age is not None and 0 < age <= 120 else None,
         sex=_sex(lowered),
+        secondary=tuple(c for c in complaints[1:] if c != "other_complaint"),
     )

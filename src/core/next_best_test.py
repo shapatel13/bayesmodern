@@ -305,6 +305,44 @@ def _cant_miss_cost_exemptions(
     return exempt
 
 
+CANT_MISS_TEST_THRESHOLD = 0.01  # estimated; anchor: CTPA testing threshold ~1.8% in PE decision analyses (verify)
+
+
+def _cant_miss_rule_out_tests(
+    current_differential: dict[str, float],
+    candidates: list[CandidateTest],
+    context: ClinicalDecisionContext,
+    urgency_weights: dict[str, float],
+    floor: float | None,
+) -> dict[str, float]:
+    """Rule-out band (open-world mode): for each can't-miss diagnosis with floor <= p < CANT_MISS_POSTERIOR,
+    the most sensitive available test (largest 1/LR-) -> priority p x urgency.
+
+    At low pretest probability the job is to rule out, which is what a sensitive test does (e.g. D-dimer for PE);
+    once the disease is plausible (>= CANT_MISS_POSTERIOR) the most discriminating test takes over via
+    _cant_miss_cost_exemptions. ``floor`` None disables the band (closed-world legacy behaviour).
+    """
+    if floor is None:
+        return {}
+    available = [t for t in candidates if not t.already_done and t.slug not in context.completed_tests]
+    chosen: dict[str, float] = {}
+    for diagnosis, posterior in current_differential.items():
+        urgency = urgency_weights.get(diagnosis, 0.0)
+        if urgency < CANT_MISS_URGENCY or not floor <= posterior < CANT_MISS_POSTERIOR:
+            continue
+        best, best_key = None, None
+        for test in available:
+            lr = test.diagnosis_lrs.get(diagnosis)
+            if lr is None or lr.negative_lr >= 1.0:
+                continue
+            key = (1.0 / max(lr.negative_lr, 1e-6), -test.direct_cost, test.slug)
+            if best_key is None or key > best_key:
+                best, best_key = test.slug, key
+        if best is not None:
+            chosen[best] = max(chosen.get(best, 0.0), posterior * urgency)
+    return chosen
+
+
 def _shares_clinical_targets(left: CandidateTest, right: CandidateTest) -> bool:
     return bool(
         set(left.target_diagnoses) & set(right.target_diagnoses)
@@ -431,6 +469,7 @@ class NextBestTestEngine:
         thresholds: DecisionThresholds | None = None,
         policy: ReasoningPolicy | str | None = None,
         urgency_weights: dict[str, float] | None = None,
+        cant_miss_floor: float | None = None,
     ) -> list[TestRecommendation]:
         """Rank candidate tests.
 
@@ -457,6 +496,10 @@ class NextBestTestEngine:
         cost_exempt = _cant_miss_cost_exemptions(
             current_differential, candidates, context, urgency_weights or {}, thresholds
         )
+        rule_out = _cant_miss_rule_out_tests(
+            current_differential, candidates, context, urgency_weights or {}, cant_miss_floor
+        )
+        cost_exempt |= set(rule_out)
         scored_snapshots: list[_TestScoreSnapshot] = []
         for test in candidates:
             note_prefix = f"{test.evidence_note} " if test.evidence_note else ""
@@ -695,5 +738,14 @@ class NextBestTestEngine:
                 )
             )
 
+        # Rule-out tests are guaranteed a recommendation (cost-exempt, "worth it now") but keep their score order:
+        # a can't-miss rule-out must not displace the key test for an already-leading diagnosis (ECG in ACS).
         recommendations.sort(key=lambda item: item.score, reverse=True)
+        if rule_out:
+            recommendations = [
+                item.model_copy(update={"rationale": f"Rule-out test for a can't-miss diagnosis above its testing "
+                                                     f"threshold. {item.rationale}"})
+                if item.slug in rule_out else item
+                for item in recommendations
+            ]
         return recommendations

@@ -3,7 +3,7 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -60,11 +60,16 @@ class Settings(BaseSettings):
     differential_named_display_limit: int = Field(default=5, alias="PRIORI_DIFFERENTIAL_NAMED_DISPLAY_LIMIT")
     differential_low_support_threshold: float = Field(default=0.025, alias="PRIORI_DIFFERENTIAL_LOW_SUPPORT_THRESHOLD")
     mechanism_dag_enabled: bool = Field(default=True, alias="PRIORI_MECHANISM_DAG_ENABLED")
-    # Complaint/age/sex-conditioned priors from MIMIC-IV-ED plus an explicit unlisted-diagnosis class.
-    empirical_priors_enabled: bool = Field(default=False, alias="PRIORI_EMPIRICAL_PRIORS_ENABLED")
-    # T1 ablation: when False, the differential skips the heuristic adjustments stacked on the Bayesian update
-    # (contextual, coverage, contradiction and candidate-weight multipliers, and explaining-away).
-    heuristic_multipliers_enabled: bool = Field(default=True, alias="PRIORI_HEURISTIC_MULTIPLIERS_ENABLED")
+    # Open-world mode (default): complaint/age/sex-conditioned priors from MIMIC-IV-ED plus an explicit
+    # unlisted-diagnosis class. PRIORI_CLOSED_WORLD_LEGACY=true restores the pre-Dec-2 behaviour exactly.
+    empirical_priors_enabled: bool = Field(default=True, alias="PRIORI_EMPIRICAL_PRIORS_ENABLED")
+    closed_world_legacy: bool = Field(default=False, alias="PRIORI_CLOSED_WORLD_LEGACY")
+    # Heuristic adjustments stacked on the Bayesian update (contextual, coverage, contradiction and
+    # candidate-weight multipliers, explaining-away). None = follow the mode: off in open-world mode (T1/T2:
+    # they degrade calibration), on in closed-world mode. An explicit value always wins.
+    heuristic_multipliers_enabled: bool | None = Field(default=None, alias="PRIORI_HEURISTIC_MULTIPLIERS_ENABLED")
+    # T2 within-family damping of correlated findings (0 < alpha <= 1; None/1 = off). Legacy mode forces off.
+    family_damping_alpha: float | None = Field(default=None, alias="PRIORI_FAMILY_DAMPING_ALPHA")
     open_world_reasoning_enabled: bool = Field(default=True, alias="PRIORI_OPEN_WORLD_REASONING_ENABLED")
     open_world_expand_uncertain_only: bool = Field(default=True, alias="PRIORI_OPEN_WORLD_EXPAND_UNCERTAIN_ONLY")
     open_world_max_hypotheses: int = Field(default=6, alias="PRIORI_OPEN_WORLD_MAX_HYPOTHESES")
@@ -85,6 +90,16 @@ class Settings(BaseSettings):
         extra="ignore",
         populate_by_name=True,
     )
+
+    @model_validator(mode="after")
+    def _resolve_reasoning_mode(self) -> "Settings":
+        if self.closed_world_legacy:
+            self.empirical_priors_enabled = False
+            self.heuristic_multipliers_enabled = True
+            self.family_damping_alpha = None
+        elif self.heuristic_multipliers_enabled is None:
+            self.heuristic_multipliers_enabled = not self.empirical_priors_enabled
+        return self
 
     @property
     def live_llm_provider_ready(self) -> bool:

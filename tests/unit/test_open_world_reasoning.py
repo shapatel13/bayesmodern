@@ -62,8 +62,12 @@ def test_open_world_reasoning_can_add_unseen_diagnosis_and_test(monkeypatch) -> 
 
     assert report.context.specialty == "neurology_infectious"
     assert any(finding.key == "neck_stiffness" for finding in report.context.findings)
-    assert report.differential.ranked[0].slug == "bacterial_meningitis"
+    # Open-world default: with honest priors bacterial meningitis is improbable but above its testing threshold,
+    # so the can't-miss rule-out band must put the lumbar puncture first. (Legacy golden: meningitis ranked first.)
+    assert "bacterial_meningitis" in [entry.slug for entry in report.differential.ranked[:2]]
     assert report.next_best_tests[0].slug == "lumbar_puncture"
+    assert report.next_best_tests[0].disposition == "worth_it_now"
+    assert report.triage.urgency in {"expedited", "urgent", "emergent"}
     assert any(action.slug == "perform_lumbar_puncture" for action in report.action_ranking)
     assert report.reasoning_runtime.mode == "hybrid_open_world"
     assert report.reasoning_runtime.open_world_triggered is True
@@ -146,14 +150,17 @@ def test_confident_curated_case_skips_open_world_generation(monkeypatch) -> None
     )
     context = extract_context_from_text(
         case_id="open-world-4",
-        note_text="Pleuritic chest pain with tachycardia and hypoxemia, no fever.",
+        # Open-world default: confidence is absolute, so the curated pass must actually be confident. (The legacy
+        # golden used the PE triad, where open-world mode puts ~75% outside the catalog and rightly consults it.)
+        note_text="65 year old man with crushing substernal chest pressure radiating to the left arm, diaphoresis. "
+        "Troponin 2.3. ECG with ST depression.",
         settings=extraction_settings,
     )
 
     report = orchestrator.analyze_context(context)
 
     assert calls["count"] == 0
-    assert report.differential.ranked[0].slug == "pe"
+    assert report.differential.ranked[0].slug == "acs"
     assert report.reasoning_runtime.mode == "curated_only"
     assert report.reasoning_runtime.open_world_triggered is False
 

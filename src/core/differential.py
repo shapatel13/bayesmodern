@@ -6,7 +6,7 @@ import numpy as np
 
 from core.bayes import bayes_update, normalize_distribution, probability_to_odds, shannon_entropy
 from core.calibration import classify_calibration
-from core.likelihood_ratios import update_probability_from_evidence
+from core.likelihood_ratios import family_damping_weights, lr_for_finding, update_probability_from_evidence
 from core.models import (
     ClinicalDecisionContext,
     DiagnosisHypothesis,
@@ -93,18 +93,25 @@ def _sample_hypothesis_posterior(
     hypothesis: DiagnosisHypothesis,
     rng: np.random.Generator,
     adjustment_factor: float = 1.0,
+    family_damping_alpha: float | None = None,
 ) -> float:
     findings_by_key = {finding.key: finding for finding in context.findings}
     sampled_prior = sample_probability(hypothesis.prior, None, None, rng)
     posterior = sampled_prior
-    for evidence in hypothesis.supporting_findings + hypothesis.contradicting_findings:
-        finding = findings_by_key.get(evidence.finding_key)
-        if finding is None or finding.present is None:
-            continue
+    matched = [
+        (evidence, findings_by_key[evidence.finding_key])
+        for evidence in hypothesis.supporting_findings + hypothesis.contradicting_findings
+        if evidence.finding_key in findings_by_key and findings_by_key[evidence.finding_key].present is not None
+    ]
+    weights = family_damping_weights(
+        [(evidence.finding_key, lr_for_finding(finding, evidence)) for evidence, finding in matched],
+        family_damping_alpha,
+    )
+    for (evidence, finding), weight in zip(matched, weights):
         center = evidence.lr.positive_lr if finding.present else evidence.lr.negative_lr
         low = evidence.lr.positive_lr_low if finding.present else evidence.lr.negative_lr_low
         high = evidence.lr.positive_lr_high if finding.present else evidence.lr.negative_lr_high
-        posterior = bayes_update(posterior, sample_lr(center, low, high, rng))
+        posterior = bayes_update(posterior, sample_lr(center, low, high, rng) ** weight)
     return posterior * adjustment_factor
 
 
@@ -120,6 +127,7 @@ class DifferentialEngine:
         include_unlisted: bool = False,
         prior_source: str | None = None,
         apply_heuristic_multipliers: bool = True,
+        family_damping_alpha: float | None = None,
     ) -> DifferentialResult:
         """Rank hypotheses.
 
@@ -142,6 +150,7 @@ class DifferentialEngine:
                 prior=hypothesis.prior,
                 findings_by_key=findings_by_key,
                 evidence_items=hypothesis.supporting_findings + hypothesis.contradicting_findings,
+                family_damping_alpha=family_damping_alpha,
             )
             coverage = _symptom_coverage(context, hypothesis)
             adjusted_posterior = posterior
@@ -181,6 +190,7 @@ class DifferentialEngine:
                     hypothesis,
                     rng,
                     adjustment_factor=adjustment_factors.get(hypothesis.slug, 1.0),
+                    family_damping_alpha=family_damping_alpha,
                 )
                 for hypothesis in hypotheses
             }

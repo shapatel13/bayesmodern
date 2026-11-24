@@ -25,3 +25,16 @@ Format: **[status]** item (file:line) - what to check. Status: OPEN until the ow
 ## Unverified values
 - **[OPEN]** PIOPED II CTPA LR+ 20.8 / LR- 0.18 (sensitivity 83%, specificity 96%, CTA alone) entered from memory (src/evidence/lr_catalog.py:65). Verify (T6).
 - **[OPEN]** Finding families (10) used for T1/T2 double-counting analysis and damping (src/evidence/finding_families.py:16). Three families were added beyond the plan's seven: myocardial_ischemia, venous_thromboembolism, renal_metabolic.
+- **[OPEN]** Can't-miss rule-out band: for urgency >= 0.9 diagnoses with 1% <= p < 18%, the most sensitive test (largest 1/LR-) is cost-exempt and "worth it now" (src/core/next_best_test.py:308). The 1% threshold is `estimated`, anchored on PE decision analyses putting the CTPA testing threshold near 2%; that citation is not yet verified.
+- **[OPEN]** Open-world triage: emergent if unstable or critical values; urgent if can't-miss probability >= 10%; expedited if >= 1% (src/core/triage.py:49). Thresholds are `estimated`.
+- **[OPEN]** Two-complaint prior mixture: the prior is an equal mixture of the first two presenting complaints' cells (src/evidence/empirical_priors.py:60). Melena phrasings ("dark/black/maroon/tarry stools") added to the gi_bleed complaint.
+- **[OPEN]** Open-world mode retires the heuristic multipliers (T1/T2 evidence) (src/utils/config.py:70).
+- **[OPEN]** Clinical concern: under honest priors, several `estimated` LRs are too weak to move rare can't-miss diagnoses. Most notable is temporal_lobe_mri_pattern (LR+ 2.2-2.6 for HSV / non-HSV encephalitis), where the HSV gold case now ranks autoimmune encephalitis at ~1%. These need sourced values; none were raised without a source.
+
+## Changed test assertions (T3 open-world default)
+- **[OPEN]** tests/unit/test_hsv_encephalitis_regression.py:61 - "CSF autoimmune panel first" became "encephalitis in top 3, no cardiopulmonary test first" (the exact golden is in tests/legacy_closed_world).
+- **[OPEN]** tests/unit/test_open_world_reasoning.py:65 - "meningitis ranked first" became "meningitis in top 2, LP first and worth it now, triage at least expedited".
+- **[OPEN]** tests/unit/test_open_world_reasoning.py:153 - the confident-curated case changed from the PE triad to a classic ACS presentation.
+
+## Engineering findings
+- **[OPEN]** From the repo root, `.env` enables live OpenAI calls. Tests that built default Settings were calling OpenAI with their synthetic vignettes. tests/conftest.py now blocks .env and live-LLM variables for all tests. No credentialed data was affected: every evaluation and prior-building path forces the live LLM off. Never run the app on MIMIC text with this .env.

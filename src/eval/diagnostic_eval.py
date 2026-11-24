@@ -41,7 +41,9 @@ DEFAULT_OUTPUT_ROOT = Path("artifacts/evals/credentialed")
 # ---------------------------------------------------------------------------------------------- engine
 
 
-def build_offline_orchestrator(empirical_priors: bool = False, heuristic_multipliers: bool = True) -> Any:
+def build_offline_orchestrator(
+    empirical_priors: bool = False, heuristic_multipliers: bool | None = None, family_damping_alpha: float | None = None
+) -> Any:
     """An orchestrator that cannot reach any external model, whatever the environment says."""
     from agent.orchestrator import PRIORIXOrchestrator
     from utils.config import Settings
@@ -53,6 +55,7 @@ def build_offline_orchestrator(empirical_priors: bool = False, heuristic_multipl
             default_model_provider="offline",
             empirical_priors_enabled=empirical_priors,
             heuristic_multipliers_enabled=heuristic_multipliers,
+            family_damping_alpha=family_damping_alpha,
         )
     )
 
@@ -101,10 +104,12 @@ def run_tasks(
     orchestrator: Any | None = None,
     progress: Callable[[int, int], None] | None = None,
     empirical_priors: bool = False,
-    heuristic_multipliers: bool = True,
+    heuristic_multipliers: bool | None = None,
+    family_damping_alpha: float | None = None,
 ) -> list[dict[str, Any]]:
     orchestrator = orchestrator or build_offline_orchestrator(
-        empirical_priors=empirical_priors, heuristic_multipliers=heuristic_multipliers
+        empirical_priors=empirical_priors, heuristic_multipliers=heuristic_multipliers,
+        family_damping_alpha=family_damping_alpha,
     )
     records = []
     for index, task in enumerate(tasks, start=1):
@@ -302,7 +307,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--empirical-priors", action="store_true", help="use MIMIC-IV-ED complaint-conditioned priors")
-    parser.add_argument("--no-heuristic-multipliers", action="store_true", help="T1 ablation")
+    parser.add_argument("--heuristic-multipliers", choices=["auto", "on", "off"], default="auto",
+                        help="auto = follow the mode (off in open world, on in closed world)")
+    parser.add_argument("--no-heuristic-multipliers", action="store_true", help="T1 ablation (same as --heuristic-multipliers off)")
+    parser.add_argument("--family-damping-alpha", type=float, default=None, help="T2 within-family damping")
     parser.add_argument("--out", default=None, help="output folder (default: gitignored artifacts/evals/credentialed/...)")
     args = parser.parse_args(argv)
 
@@ -310,7 +318,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     args.split = args.split or {"direct": "dev", "sdbench": "train"}[args.dataset]
     tasks = _load(args.dataset, args.root, args.split)[: args.limit]
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    tag = f"{args.split}{'_empirical' if args.empirical_priors else ''}{'_nomult' if args.no_heuristic_multipliers else ''}"
+    multipliers = None if args.heuristic_multipliers == "auto" else args.heuristic_multipliers == "on"
+    if args.no_heuristic_multipliers:
+        multipliers = False
+    tag = (f"{args.split}{'_empirical' if args.empirical_priors else ''}"
+           f"{'' if multipliers is None else ('_mult' if multipliers else '_nomult')}"
+           f"{f'_alpha{args.family_damping_alpha}' if args.family_damping_alpha else ''}")
     out_dir = Path(args.out) if args.out else DEFAULT_OUTPUT_ROOT / args.dataset / f"{stamp}_{tag}"
 
     def progress(done: int, total: int) -> None:
@@ -319,7 +332,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     print(f"Running {len(tasks)} {args.dataset} tasks (split={args.split}) offline...")
     records = run_tasks(tasks, progress=progress, empirical_priors=args.empirical_priors,
-                        heuristic_multipliers=not args.no_heuristic_multipliers)
+                        heuristic_multipliers=multipliers, family_damping_alpha=args.family_damping_alpha)
     summary = summarize(records)
     title = f"PRIORI-X offline diagnostic eval: {args.dataset} ({tag})"
     write_outputs(records, summary, out_dir, title)

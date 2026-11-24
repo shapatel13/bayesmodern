@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from core.differential import DifferentialEngine
+from core.next_best_test import CANT_MISS_TEST_THRESHOLD
 from core.candidate_generation import generate_candidate_set
 from core.decision_support import DecisionSupportEngine, build_runtime_action_catalog
 from core.graph_explanations import build_graph_reasoning_notes, build_mechanism_explanation, build_ontology_trace
@@ -245,6 +246,7 @@ class PRIORIXOrchestrator:
             {"include_unlisted": True, "prior_source": prior_lookup.describe()} if prior_lookup is not None else {}
         )
         rank_extras["apply_heuristic_multipliers"] = self.settings.heuristic_multipliers_enabled
+        rank_extras["family_damping_alpha"] = self.settings.family_damping_alpha
         base_runtime_ontology = augment_priorix_ontology(
             self.base_ontology,
             context=context,
@@ -344,7 +346,19 @@ class PRIORIXOrchestrator:
             for entry in differential.ranked
             if DISEASE_PROFILES.get(entry.slug, None) and DISEASE_PROFILES[entry.slug].dangerous
         )
-        triage = assess_triage(dangerous_mass, context.hemodynamic_instability, context.critical_values_present)
+        if prior_lookup is not None:
+            from core.next_best_test import CANT_MISS_URGENCY
+            from core.triage import assess_triage_open_world
+
+            cant_miss_probability = sum(
+                entry.posterior for entry in differential.ranked
+                if DISEASE_PROFILES.get(entry.slug) and DISEASE_PROFILES[entry.slug].urgency_weight >= CANT_MISS_URGENCY
+            )
+            triage = assess_triage_open_world(
+                cant_miss_probability, context.hemodynamic_instability, context.critical_values_present
+            )
+        else:
+            triage = assess_triage(dangerous_mass, context.hemodynamic_instability, context.critical_values_present)
         urgency_multiplier = 1.0
         if triage.urgency in {"urgent", "emergent"}:
             urgency_multiplier = policy.thresholds.urgent_multiplier
@@ -381,6 +395,7 @@ class PRIORIXOrchestrator:
             thresholds=thresholds,
             policy=policy,
             urgency_weights={hypothesis.slug: hypothesis.urgency_weight for hypothesis in hypotheses},
+            cant_miss_floor=None if prior_lookup is None else CANT_MISS_TEST_THRESHOLD,
         )[:5]
         threshold_decision = explain_threshold_position(differential.ranked[0].posterior, thresholds)
         threshold_decision = _hsv_threshold_refinement(context, differential, threshold_decision)

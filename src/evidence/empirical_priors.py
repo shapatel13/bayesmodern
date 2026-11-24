@@ -58,6 +58,26 @@ class EmpiricalPriorModel:
         return cls(json.loads(path.read_text(encoding="utf-8")))
 
     def lookup(self, presentation: Presentation) -> PriorLookup:
+        """Prior for the presentation; with two presenting complaints, an equal mixture of the two cells.
+
+        The table was built on each ED stay's primary complaint, so a two-complaint presentation is approximated
+        as belonging to either complaint population: P(dx) = mean over complaints of P(dx | complaint, age, sex).
+        """
+        complaints = presentation.complaints
+        if len(complaints) == 1:
+            return self._lookup_one(presentation)
+        parts = [self._lookup_one(Presentation(c, presentation.age_years, presentation.sex)) for c in complaints]
+        classes = set().union(*(part.probabilities for part in parts))
+        mixed = {slug: sum(part.probabilities.get(slug, 0.0) for part in parts) / len(parts) for slug in classes}
+        return PriorLookup(
+            probabilities=mixed,
+            level="mixture(" + ", ".join(part.level for part in parts) + ")",
+            cell=" + ".join(part.cell for part in parts),
+            n=min(part.n for part in parts),
+            presentation=presentation,
+        )
+
+    def _lookup_one(self, presentation: Presentation) -> PriorLookup:
         band = age_band(presentation.age_years)
         candidates = []
         if band and presentation.sex:
