@@ -47,20 +47,21 @@ def _contextual_test_multiplier(test: CandidateTest, context: ClinicalDecisionCo
     ) or bool(
         medications & {"warfarin", "heparin", "apixaban", "rivaroxaban", "dabigatran", "enoxaparin"}
     )
-    neuroinfectious_context = bool(
-        present_keys
-        & {
-            "altered_mental_status",
-            "temporal_lobe_mri_pattern",
-            "hsv_pcr_negative_timed",
-            "repeat_hsv_pcr_negative_dependent",
-            "no_csf_pleocytosis",
-            "eeg_without_classic_temporal_features",
-            "neck_stiffness",
-            "photophobia",
-            "seizure",
-            "focal_neurologic_finding",
-        }
+    neuro_specific_findings = present_keys & {
+        "temporal_lobe_mri_pattern",
+        "hsv_pcr_negative_timed",
+        "repeat_hsv_pcr_negative_dependent",
+        "no_csf_pleocytosis",
+        "eeg_without_classic_temporal_features",
+        "neck_stiffness",
+        "photophobia",
+        "seizure",
+        "focal_neurologic_finding",
+    }
+    # Altered mental status alone is non-specific (shock, uremia, hyponatremia, hypoxemia all cause it);
+    # it signals CNS infection only alongside fever or a neuro-specific finding.
+    neuroinfectious_context = bool(neuro_specific_findings) or (
+        "altered_mental_status" in present_keys and "fever" in present_keys
     )
     renal_urinary_context = bool(
         present_keys
@@ -115,7 +116,11 @@ def _contextual_test_multiplier(test: CandidateTest, context: ClinicalDecisionCo
             if test.slug == "urinalysis" and present_keys & {"dysuria", "flank_pain", "pyuria", "nitrite_positive"}:
                 return 2.9
             return 1.8
-        if test.slug in {"blood_cultures"} and present_keys & {"fever", "leukocytosis", "hemodynamic_instability"}:
+        # Instability alone is not evidence of urinary infection (hemorrhagic or cardiogenic shock
+        # also trips the renal context via oliguria / rising creatinine); require an infection signal.
+        if test.slug in {"blood_cultures"} and present_keys & {
+            "fever", "leukocytosis", "pyuria", "nitrite_positive", "dysuria", "flank_pain"
+        }:
             return 1.75
     if metabolic_context:
         if test.slug in {"basic_metabolic_panel", "repeat_creatinine"}:

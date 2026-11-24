@@ -170,7 +170,7 @@ COMPLETED_TEST_PATTERNS: dict[str, tuple[str, ...]] = {
     "plr_lvot_vti": ("passive leg raise", "plr", "lvot vti"),
     "repeat_hemoglobin": ("repeat hemoglobin", "repeat hgb", "serial hemoglobin"),
     "brain_mri": ("brain mri", "mri shows", "mri demonstrated", "flair hyperintensity", "mesial temporal"),
-    "lp": ("lp #", "lumbar puncture", "csf"),
+    "lumbar_puncture": ("lp #", "lumbar puncture", "csf"),
     "eeg": ("eeg", "electroencephalogram"),
     "hsv_pcr_csf": ("hsv pcr", "hsv-1/2 pcr", "csf hsv pcr"),
 }

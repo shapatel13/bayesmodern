@@ -141,7 +141,7 @@ def test_keyword_extraction_recognizes_hsv_reassessment_clues() -> None:
         "acyclovir_associated_aki",
     } <= findings
     assert "acyclovir" in context.medications
-    assert {"brain_mri", "lp", "eeg", "hsv_pcr_csf", "repeat_hsv_pcr_csf", "repeat_creatinine"} <= set(context.completed_tests)
+    assert {"brain_mri", "lumbar_puncture", "eeg", "hsv_pcr_csf", "repeat_hsv_pcr_csf", "repeat_creatinine"} <= set(context.completed_tests)
 
 
 def test_extraction_falls_back_when_openai_parse_raises(monkeypatch) -> None:

@@ -49,6 +49,10 @@ def test_pgmpy_dag_refines_mixed_cardiorenal_bleeding_case() -> None:
     assert dag_mechanisms["fluid_intolerance"] > base_mechanisms["fluid_intolerance"] + 0.1
     assert dag_mechanisms["medication_toxicity_effect"] > base_mechanisms["medication_toxicity_effect"] + 0.1
     assert dag_report.next_best_tests[0].slug == "repeat_hemoglobin"
-    assert "bedside_echo" in top_tests
+    # Bleeding workup should lead for an anticoagulated patient with melena and a falling hemoglobin.
+    assert {"pt_inr", "type_screen"} & set(top_tests)
+    # Regression guard: confusion from shock/uremia/hyponatremia must not trigger neuro-infectious testing.
+    top_five = {recommendation.slug for recommendation in dag_report.next_best_tests[:5]}
+    assert not top_five & {"lumbar_puncture", "csf_autoimmune_panel", "blood_cultures"}
     assert "Mixed cardiogenic and congestive physiology" in dag_report.mechanism_states.summary
     assert "pgmpy DAG refinement" in dag_report.mechanism_states.model_note
