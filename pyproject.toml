@@ -43,8 +43,9 @@ causal = [
   "pgmpy>=0.1.25",
 ]
 lightning = [
-  "agentlightning",
+  "agentlightning[apo]>=0.3.0",
   "datasets>=3.0.0",
+  "poml",
 ]
 
 [tool.setuptools]
