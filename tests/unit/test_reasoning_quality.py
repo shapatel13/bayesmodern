@@ -17,6 +17,8 @@ def test_low_signal_case_flags_clinician_review() -> None:
     assert report.decision_quality.needs_clinician_review is True
     assert report.decision_quality.low_signal_case is True
     assert report.decision_quality.reasons
+    assert report.action_ranking
+    assert report.ontology_trace.notes
 
 
 def test_completed_tests_are_not_ranked_as_fresh_recommendations() -> None:

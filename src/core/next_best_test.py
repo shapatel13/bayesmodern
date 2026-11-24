@@ -56,21 +56,74 @@ def _contextual_test_multiplier(test: CandidateTest, context: ClinicalDecisionCo
             "repeat_hsv_pcr_negative_dependent",
             "no_csf_pleocytosis",
             "eeg_without_classic_temporal_features",
+            "neck_stiffness",
+            "photophobia",
+            "seizure",
+            "focal_neurologic_finding",
         }
     )
+    renal_urinary_context = bool(
+        present_keys
+        & {
+            "dysuria",
+            "flank_pain",
+            "pyuria",
+            "nitrite_positive",
+            "suprapubic_fullness",
+            "anuria",
+            "oliguria",
+            "creatinine_elevated",
+        }
+    )
+    metabolic_context = bool(
+        present_keys
+        & {
+            "hyponatremia",
+            "hyperkalemia",
+            "metabolic_acidosis_signal",
+            "hypoosmolar_state",
+            "hyperosmolar_state",
+            "altered_mental_status",
+        }
+    )
+    neuroinfectious_targets = {
+        diagnosis
+        for diagnosis in test.target_diagnoses
+        if any(token in diagnosis for token in ("meningitis", "encephalitis"))
+    }
     if neuroinfectious_context:
-        if test.slug == "csf_autoimmune_panel":
+        if test.slug in {"csf_autoimmune_panel", "lumbar_puncture"} or neuroinfectious_targets:
+            if test.slug == "lumbar_puncture":
+                return 4.25
             if present_keys & {"hsv_pcr_negative_timed", "repeat_hsv_pcr_negative_dependent"}:
-                return 3.25
-            return 2.0
+                return 4.4
+            return 3.1
         if test.slug == "repeat_creatinine":
             return 1.8
         if test.slug == "repeat_hsv_pcr_csf":
             return 1.25
         if not (context.hemodynamic_instability or context.critical_values_present):
-            return 0.1
+            if test.slug in {"bedside_echo", "cta_pe", "cxr", "d_dimer", "ecg", "hs_troponin", "pt_inr", "plr_lvot_vti", "repeat_hemoglobin", "bnp"}:
+                return 0.03
+            return 0.05
         if set(test.target_diagnoses) & {"pe", "pneumonia", "heart_failure", "acs", "upper_gi_bleed"}:
             return 0.2 if not mechanism_clarifier else 0.3
+    if renal_urinary_context:
+        if test.slug in {"urinalysis", "renal_bladder_ultrasound", "repeat_creatinine", "basic_metabolic_panel"}:
+            if test.slug == "renal_bladder_ultrasound" and present_keys & {"suprapubic_fullness", "anuria"}:
+                return 3.4
+            if test.slug == "urinalysis" and present_keys & {"dysuria", "flank_pain", "pyuria", "nitrite_positive"}:
+                return 2.9
+            return 1.8
+        if test.slug in {"blood_cultures"} and present_keys & {"fever", "leukocytosis", "hemodynamic_instability"}:
+            return 1.75
+    if metabolic_context:
+        if test.slug in {"basic_metabolic_panel", "repeat_creatinine"}:
+            return 2.4
+        if test.slug == "lumbar_puncture" and not neuroinfectious_context:
+            return 0.25
+        if not (context.hemodynamic_instability or context.critical_values_present) and test.slug in {"cta_pe", "d_dimer", "bedside_echo"}:
+            return 0.35 if mechanism_clarifier else 0.18
     if test.slug == "repeat_creatinine" and not (
         "acyclovir" in medications or "acyclovir_associated_aki" in present_keys
     ):

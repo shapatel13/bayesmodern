@@ -64,6 +64,7 @@ def test_open_world_reasoning_can_add_unseen_diagnosis_and_test(monkeypatch) -> 
     assert any(finding.key == "neck_stiffness" for finding in report.context.findings)
     assert report.differential.ranked[0].slug == "bacterial_meningitis"
     assert report.next_best_tests[0].slug == "lumbar_puncture"
+    assert any(action.slug == "perform_lumbar_puncture" for action in report.action_ranking)
     assert report.reasoning_runtime.mode == "hybrid_open_world"
     assert report.reasoning_runtime.open_world_triggered is True
     assert report.reasoning_runtime.open_world_hypothesis_count == 1

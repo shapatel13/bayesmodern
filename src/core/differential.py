@@ -14,6 +14,7 @@ from core.models import (
     DifferentialResult,
     ProbabilityInterval,
 )
+from core.ontology import PRIORIXOntology
 from core.policy import ReasoningPolicy, get_reasoning_policy
 from core.uncertainty import normalize_sampled_distributions, sample_lr, sample_probability
 
@@ -115,6 +116,7 @@ class DifferentialEngine:
         samples: int = 500,
         seed: int = 17,
         policy: ReasoningPolicy | str | None = None,
+        knowledge_graph: PRIORIXOntology | None = None,
     ) -> DifferentialResult:
         resolved_policy = get_reasoning_policy(policy) if isinstance(policy, str) or policy is None else policy
         findings_by_key = {finding.key: finding for finding in context.findings}
@@ -183,7 +185,7 @@ class DifferentialEngine:
                     relevance_score=hypothesis.candidate_relevance_score,
                     fit_label=hypothesis.fit_label,
                     why_included=hypothesis.why_included,
-                    explaining_away=self._explanations(hypothesis.slug, normalized, coverages),
+                    explaining_away=self._explanations(hypothesis.slug, normalized, coverages, knowledge_graph=knowledge_graph),
                     calibration_state=classify_calibration(normalized[hypothesis.slug], interval.high - interval.low),
                     provenance_badges=self._provenance_badges(evidence_for[hypothesis.slug], evidence_against[hypothesis.slug]),
                 )
@@ -195,17 +197,30 @@ class DifferentialEngine:
             posterior_mass_top3=sum(entry.posterior for entry in ranked_entries[:3]),
             posterior_entropy=shannon_entropy({entry.slug: entry.posterior for entry in ranked_entries}),
             model_note=(
-                f"Hybrid deterministic Bayesian differential with candidate coherence filtering, Monte Carlo uncertainty, "
-                f"explaining-away, and reasoning policy `{resolved_policy.version}`."
+                f"Hybrid deterministic Bayesian differential with candidate coherence filtering, graph-aware structure, "
+                f"Monte Carlo uncertainty, explaining-away, and reasoning policy `{resolved_policy.version}`."
             ),
         )
 
     @staticmethod
-    def _explanations(slug: str, normalized: Mapping[str, float], coverages: Mapping[str, float]) -> list[str]:
+    def _explanations(
+        slug: str,
+        normalized: Mapping[str, float],
+        coverages: Mapping[str, float],
+        *,
+        knowledge_graph: PRIORIXOntology | None = None,
+    ) -> list[str]:
         top_slug = max(normalized, key=normalized.get)
         if slug == top_slug:
             return []
         overlap = min(coverages.get(slug, 0.0), coverages.get(top_slug, 0.0))
+        if knowledge_graph is not None and slug in knowledge_graph.disease_overlaps(top_slug):
+            shared = knowledge_graph.shared_findings(slug, top_slug)
+            if shared:
+                return [
+                    f"{knowledge_graph.get_node(top_slug).name if knowledge_graph.get_node(top_slug) else top_slug} "
+                    f"overlaps on {', '.join(shared[:2])} and currently explains more of the active pattern."
+                ]
         if overlap > 0.25:
             return [f"{top_slug} covers overlapping findings and suppresses this hypothesis slightly."]
         return []

@@ -9,6 +9,14 @@ SourceType = Literal["hard_coded", "llm_inferred", "user_supplied", "evidence_re
 UrgencyLevel = Literal["routine", "expedited", "urgent", "emergent"]
 CalibrationState = Literal["confident", "moderately_uncertain", "fragile"]
 FitLabel = Literal["strong_fit", "partial_fit", "weak_fit"]
+ActionKind = Literal["supportive_action", "diagnostic_action", "escalation_step"]
+ActionDisposition = Literal[
+    "do_now",
+    "reasonable_next_step",
+    "consider_if_condition_worsens",
+    "low_value_right_now",
+    "potentially_harmful",
+]
 
 
 class ClinicalFinding(BaseModel):
@@ -176,6 +184,78 @@ class TestRecommendation(BaseModel):
     downstream_cost: float = 0.0
     risk_penalty: float = 0.0
     provenance_badges: list[str] = Field(default_factory=list)
+
+
+class ExplanationBlock(BaseModel):
+    title: str = ""
+    summary: str = ""
+    bullets: list[str] = Field(default_factory=list)
+
+
+class CandidateAction(BaseModel):
+    slug: str
+    name: str
+    kind: ActionKind
+    category: str = "general"
+    target_diagnoses: list[str] = Field(default_factory=list)
+    target_states: list[str] = Field(default_factory=list)
+    helps_states: dict[str, float] = Field(default_factory=dict)
+    harms_states: dict[str, float] = Field(default_factory=dict)
+    info_states: dict[str, float] = Field(default_factory=dict)
+    direct_cost: float = Field(default=0.0, ge=0.0)
+    burden: float = Field(default=0.2, ge=0.0, le=1.0)
+    urgency_modifier: float = Field(default=1.0, ge=0.5, le=2.0)
+    escalation: bool = False
+    bedside: bool = False
+    note: str = ""
+    provenance_refs: list[str] = Field(default_factory=list)
+    source_type: SourceType = "hard_coded"
+
+
+class ActionRecommendation(BaseModel):
+    slug: str
+    name: str
+    kind: ActionKind
+    category: str = "general"
+    disposition: ActionDisposition
+    score: float = 0.0
+    expected_benefit: float = 0.0
+    expected_harm: float = 0.0
+    information_value: float = 0.0
+    burden: float = 0.0
+    target_diagnoses: list[str] = Field(default_factory=list)
+    target_states: list[str] = Field(default_factory=list)
+    favored_because: list[str] = Field(default_factory=list)
+    disfavored_because: list[str] = Field(default_factory=list)
+    rationale: str = ""
+    provenance_badges: list[str] = Field(default_factory=list)
+
+
+class ActionTradeoff(BaseModel):
+    slug: str
+    name: str
+    role: str
+    benefit_summary: str
+    harm_summary: str
+
+
+class OntologyTrace(BaseModel):
+    highlighted_nodes: list[str] = Field(default_factory=list)
+    highlighted_edges: list[str] = Field(default_factory=list)
+    notes: list[str] = Field(default_factory=list)
+
+
+class ReassessmentDelta(BaseModel):
+    available: bool = False
+    from_label: str = "T0"
+    to_label: str = "T1"
+    summary: str = "No reassessment delta available."
+    differential_shift: list[str] = Field(default_factory=list)
+    mechanism_shift: list[str] = Field(default_factory=list)
+    decision_shift: list[str] = Field(default_factory=list)
+    action_shift: list[str] = Field(default_factory=list)
+    tests_no_longer_needed: list[str] = Field(default_factory=list)
+    new_tests_now_worthwhile: list[str] = Field(default_factory=list)
 
 
 class ClinicalDecisionContext(BaseModel):

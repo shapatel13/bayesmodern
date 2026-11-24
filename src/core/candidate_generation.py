@@ -6,6 +6,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from core.models import ClinicalDecisionContext, DiagnosisHypothesis, FitLabel
+from core.ontology import PRIORIXOntology
 from utils.config import Settings
 
 
@@ -63,10 +64,10 @@ _CHIEF_COMPLAINT_PATTERNS: dict[str, tuple[str, ...]] = {
     "respiratory": ("dyspnea", "shortness of breath", "hypoxemia", "pleuritic", "cough", "sputum", "hemoptysis"),
     "cardiac": ("chest pain", "chest pressure", "orthopnea", "edema", "palpitations"),
     "infectious": ("fever", "rigor", "infect", "sepsis"),
-    "neurologic": ("altered mental status", "confusion", "seizure", "weakness", "aphasia", "encephal"),
+    "neurologic": ("altered mental status", "confusion", "seizure", "weakness", "aphasia", "encephal", "photophobia", "neck stiffness"),
     "gi_bleed": ("melena", "hematemesis", "blood in stool", "black stool", "gi bleed"),
-    "renal": ("oliguria", "anuria", "kidney injury", "aki", "uremia"),
-    "metabolic": ("hyponatremia", "metabolic", "acidosis", "hyperkalemia"),
+    "renal": ("oliguria", "anuria", "kidney injury", "aki", "uremia", "dysuria", "flank pain", "urinary retention", "suprapubic"),
+    "metabolic": ("hyponatremia", "metabolic", "acidosis", "hyperkalemia", "osmolar"),
     "tox": ("overdose", "ingestion", "toxicity", "poisoning"),
 }
 
@@ -102,11 +103,17 @@ _SYNDROME_FINDING_WEIGHTS: dict[SyndromeName, dict[str, float]] = {
         "leukocytosis": 0.34,
         "altered_mental_status": 0.16,
         "pleural_effusion": 0.12,
+        "dysuria": 0.18,
+        "flank_pain": 0.24,
+        "pyuria": 0.32,
+        "nitrite_positive": 0.24,
     },
     "neurologic": {
         "altered_mental_status": 0.45,
         "seizure": 0.4,
         "focal_neurologic_finding": 0.42,
+        "neck_stiffness": 0.42,
+        "photophobia": 0.3,
         "temporal_lobe_mri_pattern": 0.5,
         "no_csf_pleocytosis": 0.12,
         "eeg_without_classic_temporal_features": 0.08,
@@ -124,15 +131,31 @@ _SYNDROME_FINDING_WEIGHTS: dict[SyndromeName, dict[str, float]] = {
     "renal": {
         "creatinine_elevated": 0.5,
         "oliguria": 0.32,
+        "anuria": 0.42,
         "bun_elevated": 0.28,
+        "dysuria": 0.18,
+        "flank_pain": 0.26,
+        "suprapubic_fullness": 0.34,
+        "pyuria": 0.36,
+        "nitrite_positive": 0.24,
     },
     "metabolic": {
         "hyponatremia": 0.36,
         "elevated_lactate": 0.28,
+        "hyperkalemia": 0.34,
+        "metabolic_acidosis_signal": 0.34,
+        "hypoosmolar_state": 0.26,
+        "hyperosmolar_state": 0.28,
+        "altered_mental_status": 0.18,
     },
     "tox": {
         "acyclovir_associated_aki": 0.42,
         "anticoagulated": 0.18,
+        "nephrotoxin_exposure": 0.3,
+        "ace_inhibitor_exposure": 0.2,
+        "diuretic_escalation": 0.24,
+        "hyperkalemia": 0.16,
+        "creatinine_elevated": 0.2,
     },
     "multisystem": {
         "hemodynamic_instability": 0.3,
@@ -162,7 +185,7 @@ _DIAGNOSIS_RULES: dict[str, _DiagnosisRule] = {
     "upper_gi_bleed": _DiagnosisRule(
         syndrome_families=["gi_bleed", "renal"],
         explanatory_keys={"active_gi_bleeding", "melena", "symptomatic_anemia", "low_hemoglobin", "severe_anemia", "bun_elevated", "hemodynamic_instability", "anticoagulated"},
-        required_any={"active_gi_bleeding", "melena", "symptomatic_anemia", "low_hemoglobin", "severe_anemia", "bun_elevated", "anticoagulated"},
+        required_any={"active_gi_bleeding", "melena", "symptomatic_anemia", "low_hemoglobin", "severe_anemia", "anticoagulated"},
         hard_exclude_without_trigger=True,
     ),
     "hsv_encephalitis": _DiagnosisRule(
@@ -175,6 +198,36 @@ _DIAGNOSIS_RULES: dict[str, _DiagnosisRule] = {
         syndrome_families=["neurologic", "infectious"],
         explanatory_keys={"altered_mental_status", "seizure", "focal_neurologic_finding", "temporal_lobe_mri_pattern", "hsv_pcr_negative_timed", "repeat_hsv_pcr_negative_dependent", "no_csf_pleocytosis", "eeg_without_classic_temporal_features"},
         required_any={"seizure", "focal_neurologic_finding", "temporal_lobe_mri_pattern", "hsv_pcr_negative_timed", "repeat_hsv_pcr_negative_dependent"},
+        hard_exclude_without_trigger=True,
+    ),
+    "bacterial_meningitis": _DiagnosisRule(
+        syndrome_families=["neurologic", "infectious"],
+        explanatory_keys={"altered_mental_status", "fever", "neck_stiffness", "photophobia", "seizure", "focal_neurologic_finding", "leukocytosis", "no_csf_pleocytosis"},
+        required_any={"neck_stiffness", "photophobia", "seizure", "focal_neurologic_finding"},
+        hard_exclude_without_trigger=True,
+    ),
+    "pyelonephritis_urosepsis": _DiagnosisRule(
+        syndrome_families=["infectious", "renal"],
+        explanatory_keys={"fever", "leukocytosis", "dysuria", "flank_pain", "pyuria", "nitrite_positive", "creatinine_elevated", "hemodynamic_instability", "oliguria"},
+        required_any={"dysuria", "flank_pain", "pyuria", "nitrite_positive", "suprapubic_fullness"},
+        hard_exclude_without_trigger=True,
+    ),
+    "urinary_obstruction": _DiagnosisRule(
+        syndrome_families=["renal"],
+        explanatory_keys={"anuria", "oliguria", "suprapubic_fullness", "creatinine_elevated"},
+        required_any={"anuria", "suprapubic_fullness"},
+        hard_exclude_without_trigger=False,
+    ),
+    "metabolic_encephalopathy": _DiagnosisRule(
+        syndrome_families=["metabolic", "neurologic", "renal"],
+        explanatory_keys={"altered_mental_status", "hyponatremia", "hyperkalemia", "metabolic_acidosis_signal", "hypoosmolar_state", "hyperosmolar_state", "creatinine_elevated"},
+        required_any={"altered_mental_status", "hyponatremia", "hyperkalemia", "metabolic_acidosis_signal", "hypoosmolar_state", "hyperosmolar_state"},
+        hard_exclude_without_trigger=False,
+    ),
+    "iatrogenic_medication_toxicity": _DiagnosisRule(
+        syndrome_families=["tox", "renal", "metabolic"],
+        explanatory_keys={"nephrotoxin_exposure", "ace_inhibitor_exposure", "diuretic_escalation", "creatinine_elevated", "hyperkalemia", "acyclovir_associated_aki"},
+        required_any={"nephrotoxin_exposure", "ace_inhibitor_exposure", "diuretic_escalation", "acyclovir_associated_aki"},
         hard_exclude_without_trigger=True,
     ),
 }
@@ -224,6 +277,10 @@ _LAB_KEYS = {
     "leukocytosis",
     "d_dimer_elevated",
     "bun_elevated",
+    "hyperkalemia",
+    "metabolic_acidosis_signal",
+    "hypoosmolar_state",
+    "hyperosmolar_state",
 }
 _IMAGING_KEYS = {"lung_opacity", "pleural_effusion", "cardiomegaly", "reduced_ef", "rv_strain", "temporal_lobe_mri_pattern"}
 _EXAM_KEYS = {
@@ -236,6 +293,12 @@ _EXAM_KEYS = {
     "oliguria",
     "hemoptysis",
     "unilateral_calf_symptoms",
+    "neck_stiffness",
+    "photophobia",
+    "focal_neurologic_finding",
+    "dysuria",
+    "flank_pain",
+    "suprapubic_fullness",
 }
 _CHIEF_COMPLAINT_KEYS = {"dyspnea", "pleuritic_chest_pain", "pressure_chest_pain", "altered_mental_status", "active_gi_bleeding", "melena"}
 
@@ -352,14 +415,22 @@ def _syndrome_families_from_category(category: str) -> list[SyndromeName]:
     return families
 
 
-def _rule_for_hypothesis(hypothesis: DiagnosisHypothesis) -> _DiagnosisRule:
+def _rule_for_hypothesis(
+    hypothesis: DiagnosisHypothesis,
+    knowledge_graph: PRIORIXOntology | None = None,
+) -> _DiagnosisRule:
     if hypothesis.slug in _DIAGNOSIS_RULES:
         return _DIAGNOSIS_RULES[hypothesis.slug]
     category_lower = hypothesis.category.lower()
     for token, rule in _CATEGORY_RULES:
         if token in category_lower:
             return rule
-    return _DiagnosisRule(syndrome_families=_syndrome_families_from_category(hypothesis.category))
+    graph_families = knowledge_graph.syndrome_families_for(hypothesis.slug) if knowledge_graph is not None else []
+    graph_findings = knowledge_graph.related_findings(hypothesis.slug) if knowledge_graph is not None else set()
+    return _DiagnosisRule(
+        syndrome_families=graph_families or _syndrome_families_from_category(hypothesis.category),
+        explanatory_keys=graph_findings,
+    )
 
 
 def _fit_label(score: float) -> FitLabel:
@@ -401,6 +472,7 @@ def generate_candidate_set(
     hypotheses: list[DiagnosisHypothesis],
     *,
     settings: Settings,
+    knowledge_graph: PRIORIXOntology | None = None,
 ) -> CandidateGenerationResult:
     if not settings.candidate_generation_enabled:
         return CandidateGenerationResult(
@@ -440,7 +512,7 @@ def generate_candidate_set(
     pruned_assessments: list[CandidateAssessment] = []
 
     for hypothesis in hypotheses:
-        rule = _rule_for_hypothesis(hypothesis)
+        rule = _rule_for_hypothesis(hypothesis, knowledge_graph)
         support_keys = {item.finding_key for item in hypothesis.supporting_findings if item.finding_key in present}
         support_labels = [item.label for item in hypothesis.supporting_findings if item.finding_key in support_keys]
         candidate_keys = set(rule.explanatory_keys) | {item.finding_key for item in hypothesis.supporting_findings}
