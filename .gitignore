@@ -33,4 +33,4 @@ artifacts/reviewed_cases/*
 artifacts/evals/credentialed/
 
 # Third-party price list (public CMS price-transparency file); downloaded locally, not redistributed.
-artifacts/costing/
+data/external/

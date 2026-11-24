@@ -62,6 +62,9 @@ class Settings(BaseSettings):
     mechanism_dag_enabled: bool = Field(default=True, alias="PRIORI_MECHANISM_DAG_ENABLED")
     # Complaint/age/sex-conditioned priors from MIMIC-IV-ED plus an explicit unlisted-diagnosis class.
     empirical_priors_enabled: bool = Field(default=False, alias="PRIORI_EMPIRICAL_PRIORS_ENABLED")
+    # T1 ablation: when False, the differential skips the heuristic adjustments stacked on the Bayesian update
+    # (contextual, coverage, contradiction and candidate-weight multipliers, and explaining-away).
+    heuristic_multipliers_enabled: bool = Field(default=True, alias="PRIORI_HEURISTIC_MULTIPLIERS_ENABLED")
     open_world_reasoning_enabled: bool = Field(default=True, alias="PRIORI_OPEN_WORLD_REASONING_ENABLED")
     open_world_expand_uncertain_only: bool = Field(default=True, alias="PRIORI_OPEN_WORLD_EXPAND_UNCERTAIN_ONLY")
     open_world_max_hypotheses: int = Field(default=6, alias="PRIORI_OPEN_WORLD_MAX_HYPOTHESES")

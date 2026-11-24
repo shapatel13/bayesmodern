@@ -244,6 +244,7 @@ class PRIORIXOrchestrator:
         rank_extras = (
             {"include_unlisted": True, "prior_source": prior_lookup.describe()} if prior_lookup is not None else {}
         )
+        rank_extras["apply_heuristic_multipliers"] = self.settings.heuristic_multipliers_enabled
         base_runtime_ontology = augment_priorix_ontology(
             self.base_ontology,
             context=context,

@@ -119,6 +119,7 @@ class DifferentialEngine:
         knowledge_graph: PRIORIXOntology | None = None,
         include_unlisted: bool = False,
         prior_source: str | None = None,
+        apply_heuristic_multipliers: bool = True,
     ) -> DifferentialResult:
         """Rank hypotheses.
 
@@ -144,10 +145,11 @@ class DifferentialEngine:
             )
             coverage = _symptom_coverage(context, hypothesis)
             adjusted_posterior = posterior
-            adjusted_posterior *= _contextual_prior_multiplier(context, hypothesis, resolved_policy)
-            adjusted_posterior *= _coverage_multiplier(coverage, resolved_policy)
-            adjusted_posterior *= _contradiction_multiplier(_contradiction_load(support), resolved_policy)
-            adjusted_posterior *= max(hypothesis.candidate_weight_multiplier, 0.0)
+            if apply_heuristic_multipliers:
+                adjusted_posterior *= _contextual_prior_multiplier(context, hypothesis, resolved_policy)
+                adjusted_posterior *= _coverage_multiplier(coverage, resolved_policy)
+                adjusted_posterior *= _contradiction_multiplier(_contradiction_load(support), resolved_policy)
+                adjusted_posterior *= max(hypothesis.candidate_weight_multiplier, 0.0)
             raw_posteriors[hypothesis.slug] = adjusted_posterior
             adjustment_factors[hypothesis.slug] = adjusted_posterior / max(posterior, 1e-9)
             evidence_for[hypothesis.slug] = [item for item in support if item.direction == "for"]
@@ -165,7 +167,9 @@ class DifferentialEngine:
             named_total = sum(scores.values())
             unlisted_mass = unlisted_prior / max(unlisted_prior + named_total, 1e-12)
             raw_posteriors = scores
-        normalized = _apply_explaining_away(normalize_distribution(raw_posteriors), coverages, resolved_policy)
+        normalized = normalize_distribution(raw_posteriors)
+        if apply_heuristic_multipliers:
+            normalized = _apply_explaining_away(normalized, coverages, resolved_policy)
         named_share = 1.0 - unlisted_mass if unlisted_mass is not None else 1.0
         if named_share != 1.0:
             normalized = {slug: value * named_share for slug, value in normalized.items()}

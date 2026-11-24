@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from evidence.pricing import SNAPSHOT_PATH, all_cpts  # noqa: E402
 
-DEFAULT_XLSX = ROOT / "artifacts" / "costing" / "910511770-central-hospital-standard-charges-wa-en.xlsx"
+DEFAULT_XLSX = ROOT / "data" / "external" / "910511770-central-hospital-standard-charges-wa-en.xlsx"
 SOURCE_URL = (
     "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/health-plan-documents/"
     "coverage-information/910511770-central-hospital-standard-charges-wa-en.xlsx"

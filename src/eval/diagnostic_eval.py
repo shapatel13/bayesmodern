@@ -41,7 +41,7 @@ DEFAULT_OUTPUT_ROOT = Path("artifacts/evals/credentialed")
 # ---------------------------------------------------------------------------------------------- engine
 
 
-def build_offline_orchestrator(empirical_priors: bool = False) -> Any:
+def build_offline_orchestrator(empirical_priors: bool = False, heuristic_multipliers: bool = True) -> Any:
     """An orchestrator that cannot reach any external model, whatever the environment says."""
     from agent.orchestrator import PRIORIXOrchestrator
     from utils.config import Settings
@@ -52,6 +52,7 @@ def build_offline_orchestrator(empirical_priors: bool = False) -> Any:
             allow_live_llm=False,
             default_model_provider="offline",
             empirical_priors_enabled=empirical_priors,
+            heuristic_multipliers_enabled=heuristic_multipliers,
         )
     )
 
@@ -75,7 +76,11 @@ def run_case(orchestrator: Any, task: BenchmarkTask) -> dict[str, Any]:
         record.update(error=f"{type(error).__name__}: {error}"[:300], seconds=time.perf_counter() - started)
         return record
     ranked = [(entry.slug, float(entry.posterior)) for entry in report.differential.ranked]
+    from evidence.finding_families import family_counts, max_family_count
+
     record.update(
+        max_family_count=max_family_count(report.context.findings),
+        family_counts=dict(family_counts(report.context.findings)),
         unlisted_mass=report.differential.unlisted_mass,
         prior_cell=report.differential.prior_source,
         ranked=ranked,
@@ -96,8 +101,11 @@ def run_tasks(
     orchestrator: Any | None = None,
     progress: Callable[[int, int], None] | None = None,
     empirical_priors: bool = False,
+    heuristic_multipliers: bool = True,
 ) -> list[dict[str, Any]]:
-    orchestrator = orchestrator or build_offline_orchestrator(empirical_priors=empirical_priors)
+    orchestrator = orchestrator or build_offline_orchestrator(
+        empirical_priors=empirical_priors, heuristic_multipliers=heuristic_multipliers
+    )
     records = []
     for index, task in enumerate(tasks, start=1):
         records.append(run_case(orchestrator, task))
@@ -294,6 +302,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--empirical-priors", action="store_true", help="use MIMIC-IV-ED complaint-conditioned priors")
+    parser.add_argument("--no-heuristic-multipliers", action="store_true", help="T1 ablation")
     parser.add_argument("--out", default=None, help="output folder (default: gitignored artifacts/evals/credentialed/...)")
     args = parser.parse_args(argv)
 
@@ -301,7 +310,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args.split = args.split or {"direct": "dev", "sdbench": "train"}[args.dataset]
     tasks = _load(args.dataset, args.root, args.split)[: args.limit]
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    tag = f"{args.split}{'_empirical' if args.empirical_priors else ''}"
+    tag = f"{args.split}{'_empirical' if args.empirical_priors else ''}{'_nomult' if args.no_heuristic_multipliers else ''}"
     out_dir = Path(args.out) if args.out else DEFAULT_OUTPUT_ROOT / args.dataset / f"{stamp}_{tag}"
 
     def progress(done: int, total: int) -> None:
@@ -309,7 +318,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(f"  {done}/{total}", flush=True)
 
     print(f"Running {len(tasks)} {args.dataset} tasks (split={args.split}) offline...")
-    records = run_tasks(tasks, progress=progress, empirical_priors=args.empirical_priors)
+    records = run_tasks(tasks, progress=progress, empirical_priors=args.empirical_priors,
+                        heuristic_multipliers=not args.no_heuristic_multipliers)
     summary = summarize(records)
     title = f"PRIORI-X offline diagnostic eval: {args.dataset} ({tag})"
     write_outputs(records, summary, out_dir, title)

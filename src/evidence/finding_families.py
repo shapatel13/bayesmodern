@@ -1,0 +1,51 @@
+"""Physiological families of findings (T1 overconfidence diagnosis, T2 family damping).
+
+Findings in one family read out a shared physiological state (e.g. JVD, edema, crackles and BNP all read out
+venous congestion). Multiplying their likelihood ratios as if they were conditionally independent given the
+disease double-counts that state. Each catalog finding belongs to exactly one family here. The mapping is a
+clinical judgment call, logged in docs/OWNER_REVIEW.md.
+"""
+
+from __future__ import annotations
+
+from collections import Counter
+from collections.abc import Iterable
+
+FAMILIES: dict[str, tuple[str, ...]] = {
+    "congestion": ("elevated_jvp", "leg_edema", "crackles", "orthopnea", "bnp_elevated", "pleural_effusion",
+                   "cardiomegaly", "venous_congestion_signal", "fluid_intolerance_signal"),
+    "low_forward_flow": ("hemodynamic_instability", "tachycardia", "reduced_ef", "oliguria", "anuria",
+                         "elevated_lactate", "cool_extremities", "low_preload_signal"),
+    "infection_inflammation": ("fever", "leukocytosis", "purulent_sputum", "lung_opacity", "pyuria",
+                               "nitrite_positive", "dysuria", "flank_pain", "neck_stiffness", "photophobia",
+                               "warm_extremities"),
+    "hemorrhage": ("active_gi_bleeding", "melena", "low_hemoglobin", "severe_anemia", "symptomatic_anemia",
+                   "supratherapeutic_inr", "anticoagulated"),
+    "hypoxemia": ("hypoxemia", "dyspnea"),
+    "encephalopathy": ("altered_mental_status", "seizure", "focal_neurologic_finding", "temporal_lobe_mri_pattern",
+                       "hsv_pcr_negative_timed", "repeat_hsv_pcr_negative_dependent", "no_csf_pleocytosis",
+                       "eeg_without_classic_temporal_features"),
+    "myocardial_ischemia": ("troponin_positive", "ecg_ischemia", "pressure_chest_pain", "pain_radiation",
+                            "diaphoresis"),
+    "venous_thromboembolism": ("ct_pulmonary_embolism", "d_dimer_elevated", "rv_strain", "unilateral_calf_symptoms",
+                               "pleuritic_chest_pain", "hemoptysis"),
+    "renal_metabolic": ("creatinine_elevated", "hyperkalemia", "hyponatremia", "metabolic_acidosis_signal",
+                        "hyperosmolar_state", "hypoosmolar_state", "acyclovir_associated_aki", "suprapubic_fullness"),
+    "exposure": ("nephrotoxin_exposure", "ace_inhibitor_exposure", "diuretic_exposure", "diuretic_escalation"),
+}
+
+FAMILY_OF: dict[str, str] = {finding: family for family, findings in FAMILIES.items() for finding in findings}
+
+
+def family_of(finding_key: str) -> str:
+    return FAMILY_OF.get(finding_key, "other")
+
+
+def family_counts(findings: Iterable) -> Counter:
+    """Count applied findings (present or explicitly absent) per family."""
+    return Counter(family_of(f.key) for f in findings if getattr(f, "present", None) is not None)
+
+
+def max_family_count(findings: Iterable, exclude: tuple[str, ...] = ("other", "exposure")) -> int:
+    counts = family_counts(findings)
+    return max((n for family, n in counts.items() if family not in exclude), default=0)
