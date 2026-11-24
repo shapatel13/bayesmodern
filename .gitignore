@@ -28,3 +28,6 @@ artifacts/evals/experiments/*
 artifacts/reviewed_cases/*
 !artifacts/reviewed_cases/.gitkeep
 !artifacts/reviewed_cases/reviewed_cases.template.jsonl
+
+# Outputs from credentialed (MIMIC-derived) datasets: task ids are MIMIC-derived; never commit.
+artifacts/evals/credentialed/
