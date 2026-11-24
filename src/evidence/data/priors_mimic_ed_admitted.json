@@ -1,0 +1,5045 @@
+{
+ "description": "P(principal dx | presenting complaint, age band, sex) among adult MIMIC-IV-ED stays admitted to hospital. 'other' = any diagnosis outside the PRIORI-X catalog.",
+ "source": "MIMIC-IV-ED 2.2 + MIMIC-IV 3.1 hosp (PhysioNet, credentialed), via BigQuery physionet-data",
+ "built_at": "2026-11-24T17:58:48+00:00",
+ "population": "adult ED stays with disposition ADMITTED; principal diagnosis = diagnoses_icd seq_num 1 (sepsis resolved to the first infection source in seq_num 2-4)",
+ "excluded_benchmark_subjects": 933,
+ "min_cell_n": 30,
+ "smoothing_k": 20.0,
+ "backoff_order": [
+  "complaint_age_sex",
+  "complaint_sex",
+  "complaint",
+  "overall"
+ ],
+ "classes": [
+  "acs",
+  "pe",
+  "heart_failure",
+  "pneumonia",
+  "upper_gi_bleed",
+  "bacterial_meningitis",
+  "hsv_encephalitis",
+  "non_hsv_temporal_encephalitis",
+  "pyelonephritis_urosepsis",
+  "urinary_obstruction",
+  "metabolic_encephalopathy",
+  "iatrogenic_medication_toxicity",
+  "other"
+ ],
+ "complaint_categories": [
+  "gi_bleed",
+  "chest_pain",
+  "dyspnea",
+  "focal_neuro",
+  "seizure",
+  "syncope",
+  "altered_mental_status",
+  "headache",
+  "dizziness",
+  "palpitations_arrhythmia",
+  "hypotension_shock",
+  "abdominal_pain",
+  "urinary",
+  "cough_respiratory",
+  "fever",
+  "leg_pain_swelling",
+  "back_pain",
+  "msk_pain",
+  "nausea_vomiting_diarrhea",
+  "fall_trauma",
+  "weakness_fatigue",
+  "psych_tox",
+  "abnormal_labs_imaging",
+  "skin_wound",
+  "other_complaint"
+ ],
+ "age_bands": [
+  "18-39",
+  "40-64",
+  "65-79",
+  "80+"
+ ],
+ "table": {
+  "overall": {
+   "*": {
+    "n": 155539,
+    "p": {
+     "acs": 0.01809,
+     "pe": 0.00894,
+     "heart_failure": 0.03829,
+     "pneumonia": 0.04013,
+     "upper_gi_bleed": 0.01294,
+     "bacterial_meningitis": 0.00028,
+     "hsv_encephalitis": 0.00015,
+     "non_hsv_temporal_encephalitis": 0.00039,
+     "pyelonephritis_urosepsis": 0.02416,
+     "urinary_obstruction": 0.00217,
+     "metabolic_encephalopathy": 0.00786,
+     "iatrogenic_medication_toxicity": 0.00015,
+     "other": 0.84644
+    }
+   }
+  },
+  "complaint": {
+   "abdominal_pain": {
+    "n": 21407,
+    "p": {
+     "acs": 0.00314,
+     "pe": 0.00216,
+     "heart_failure": 0.00671,
+     "pneumonia": 0.00844,
+     "upper_gi_bleed": 0.01061,
+     "bacterial_meningitis": 5e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01799,
+     "urinary_obstruction": 0.00374,
+     "metabolic_encephalopathy": 0.00113,
+     "iatrogenic_medication_toxicity": 0.00014,
+     "other": 0.94591
+    }
+   },
+   "psych_tox": {
+    "n": 4769,
+    "p": {
+     "acs": 0.0007,
+     "pe": 0.00066,
+     "heart_failure": 0.00183,
+     "pneumonia": 0.01249,
+     "upper_gi_bleed": 0.00319,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00021,
+     "pyelonephritis_urosepsis": 0.00511,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.00734,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.96845
+    }
+   },
+   "fall_trauma": {
+    "n": 10942,
+    "p": {
+     "acs": 0.00286,
+     "pe": 0.00111,
+     "heart_failure": 0.00782,
+     "pneumonia": 0.01239,
+     "upper_gi_bleed": 0.00176,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00027,
+     "pyelonephritis_urosepsis": 0.01811,
+     "urinary_obstruction": 0.00037,
+     "metabolic_encephalopathy": 0.00403,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.95128
+    }
+   },
+   "gi_bleed": {
+    "n": 4121,
+    "p": {
+     "acs": 0.00129,
+     "pe": 0.00149,
+     "heart_failure": 0.00381,
+     "pneumonia": 0.00792,
+     "upper_gi_bleed": 0.23527,
+     "bacterial_meningitis": 0.00024,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00374,
+     "urinary_obstruction": 0.00049,
+     "metabolic_encephalopathy": 0.00173,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.74401
+    }
+   },
+   "back_pain": {
+    "n": 2882,
+    "p": {
+     "acs": 0.00874,
+     "pe": 0.00971,
+     "heart_failure": 0.00991,
+     "pneumonia": 0.01854,
+     "upper_gi_bleed": 0.00354,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00069,
+     "pyelonephritis_urosepsis": 0.02842,
+     "urinary_obstruction": 0.00587,
+     "metabolic_encephalopathy": 0.0035,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.91107
+    }
+   },
+   "other_complaint": {
+    "n": 18028,
+    "p": {
+     "acs": 0.0259,
+     "pe": 0.01597,
+     "heart_failure": 0.01761,
+     "pneumonia": 0.03057,
+     "upper_gi_bleed": 0.00533,
+     "bacterial_meningitis": 0.00033,
+     "hsv_encephalitis": 0.00022,
+     "non_hsv_temporal_encephalitis": 0.00044,
+     "pyelonephritis_urosepsis": 0.01393,
+     "urinary_obstruction": 0.00128,
+     "metabolic_encephalopathy": 0.00644,
+     "iatrogenic_medication_toxicity": 0.00022,
+     "other": 0.88176
+    }
+   },
+   "abnormal_labs_imaging": {
+    "n": 7986,
+    "p": {
+     "acs": 0.02353,
+     "pe": 0.00614,
+     "heart_failure": 0.02508,
+     "pneumonia": 0.01884,
+     "upper_gi_bleed": 0.02364,
+     "bacterial_meningitis": 0.00013,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01318,
+     "urinary_obstruction": 0.002,
+     "metabolic_encephalopathy": 0.00402,
+     "iatrogenic_medication_toxicity": 0.00025,
+     "other": 0.8832
+    }
+   },
+   "headache": {
+    "n": 2126,
+    "p": {
+     "acs": 0.00157,
+     "pe": 0.00195,
+     "heart_failure": 0.00595,
+     "pneumonia": 0.01482,
+     "upper_gi_bleed": 0.00152,
+     "bacterial_meningitis": 0.00233,
+     "hsv_encephalitis": 0.00093,
+     "non_hsv_temporal_encephalitis": 0.0014,
+     "pyelonephritis_urosepsis": 0.01048,
+     "urinary_obstruction": 0.00049,
+     "metabolic_encephalopathy": 0.00287,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.9557
+    }
+   },
+   "fever": {
+    "n": 6713,
+    "p": {
+     "acs": 0.00124,
+     "pe": 0.00329,
+     "heart_failure": 0.00546,
+     "pneumonia": 0.13216,
+     "upper_gi_bleed": 0.00108,
+     "bacterial_meningitis": 0.00104,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0003,
+     "pyelonephritis_urosepsis": 0.0874,
+     "urinary_obstruction": 0.0009,
+     "metabolic_encephalopathy": 0.00151,
+     "iatrogenic_medication_toxicity": 0.00015,
+     "other": 0.76547
+    }
+   },
+   "cough_respiratory": {
+    "n": 3357,
+    "p": {
+     "acs": 0.00455,
+     "pe": 0.00746,
+     "heart_failure": 0.06449,
+     "pneumonia": 0.24572,
+     "upper_gi_bleed": 0.00304,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01288,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.00271,
+     "iatrogenic_medication_toxicity": 0.0003,
+     "other": 0.65885
+    }
+   },
+   "chest_pain": {
+    "n": 9726,
+    "p": {
+     "acs": 0.14841,
+     "pe": 0.02793,
+     "heart_failure": 0.06995,
+     "pneumonia": 0.03384,
+     "upper_gi_bleed": 0.00495,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00672,
+     "urinary_obstruction": 0.00011,
+     "metabolic_encephalopathy": 0.00073,
+     "iatrogenic_medication_toxicity": 0.0001,
+     "other": 0.70726
+    }
+   },
+   "dyspnea": {
+    "n": 13364,
+    "p": {
+     "acs": 0.01953,
+     "pe": 0.03132,
+     "heart_failure": 0.2399,
+     "pneumonia": 0.12342,
+     "upper_gi_bleed": 0.00458,
+     "bacterial_meningitis": 8e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 8e-05,
+     "pyelonephritis_urosepsis": 0.00676,
+     "urinary_obstruction": 0.0003,
+     "metabolic_encephalopathy": 0.00128,
+     "iatrogenic_medication_toxicity": 7e-05,
+     "other": 0.57269
+    }
+   },
+   "focal_neuro": {
+    "n": 6272,
+    "p": {
+     "acs": 0.00196,
+     "pe": 0.00035,
+     "heart_failure": 0.00187,
+     "pneumonia": 0.00617,
+     "upper_gi_bleed": 0.00036,
+     "bacterial_meningitis": 0.00032,
+     "hsv_encephalitis": 0.00016,
+     "non_hsv_temporal_encephalitis": 0.00207,
+     "pyelonephritis_urosepsis": 0.00739,
+     "urinary_obstruction": 0.00032,
+     "metabolic_encephalopathy": 0.00591,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.97313
+    }
+   },
+   "urinary": {
+    "n": 2813,
+    "p": {
+     "acs": 0.00083,
+     "pe": 0.00677,
+     "heart_failure": 0.00945,
+     "pneumonia": 0.01617,
+     "upper_gi_bleed": 0.0015,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.22149,
+     "urinary_obstruction": 0.05332,
+     "metabolic_encephalopathy": 0.00359,
+     "iatrogenic_medication_toxicity": 0.00035,
+     "other": 0.68653
+    }
+   },
+   "altered_mental_status": {
+    "n": 7361,
+    "p": {
+     "acs": 0.00411,
+     "pe": 0.0026,
+     "heart_failure": 0.01663,
+     "pneumonia": 0.06771,
+     "upper_gi_bleed": 0.00424,
+     "bacterial_meningitis": 0.00122,
+     "hsv_encephalitis": 0.00136,
+     "non_hsv_temporal_encephalitis": 0.00136,
+     "pyelonephritis_urosepsis": 0.06713,
+     "urinary_obstruction": 0.00068,
+     "metabolic_encephalopathy": 0.09391,
+     "iatrogenic_medication_toxicity": 0.00068,
+     "other": 0.73837
+    }
+   },
+   "palpitations_arrhythmia": {
+    "n": 2110,
+    "p": {
+     "acs": 0.01942,
+     "pe": 0.01182,
+     "heart_failure": 0.04919,
+     "pneumonia": 0.02526,
+     "upper_gi_bleed": 0.00294,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.0068,
+     "urinary_obstruction": 2e-05,
+     "metabolic_encephalopathy": 0.00242,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.88213
+    }
+   },
+   "leg_pain_swelling": {
+    "n": 2848,
+    "p": {
+     "acs": 0.00292,
+     "pe": 0.01122,
+     "heart_failure": 0.10208,
+     "pneumonia": 0.0076,
+     "upper_gi_bleed": 0.00114,
+     "bacterial_meningitis": 0.00035,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00035,
+     "pyelonephritis_urosepsis": 0.00714,
+     "urinary_obstruction": 0.00106,
+     "metabolic_encephalopathy": 0.00354,
+     "iatrogenic_medication_toxicity": 0.00035,
+     "other": 0.86225
+    }
+   },
+   "dizziness": {
+    "n": 3075,
+    "p": {
+     "acs": 0.00723,
+     "pe": 0.00426,
+     "heart_failure": 0.02125,
+     "pneumonia": 0.01351,
+     "upper_gi_bleed": 0.01979,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.02245,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.00425,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.90725
+    }
+   },
+   "msk_pain": {
+    "n": 4843,
+    "p": {
+     "acs": 0.00439,
+     "pe": 0.00518,
+     "heart_failure": 0.01106,
+     "pneumonia": 0.0125,
+     "upper_gi_bleed": 0.00129,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01182,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.00085,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.9529
+    }
+   },
+   "nausea_vomiting_diarrhea": {
+    "n": 5908,
+    "p": {
+     "acs": 0.00546,
+     "pe": 0.00256,
+     "heart_failure": 0.01177,
+     "pneumonia": 0.02561,
+     "upper_gi_bleed": 0.02265,
+     "bacterial_meningitis": 0.00051,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.02943,
+     "urinary_obstruction": 0.00254,
+     "metabolic_encephalopathy": 0.00374,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.89574
+    }
+   },
+   "weakness_fatigue": {
+    "n": 4895,
+    "p": {
+     "acs": 0.00719,
+     "pe": 0.00329,
+     "heart_failure": 0.03535,
+     "pneumonia": 0.0492,
+     "upper_gi_bleed": 0.00941,
+     "bacterial_meningitis": 0.00041,
+     "hsv_encephalitis": 0.0002,
+     "non_hsv_temporal_encephalitis": 0.00265,
+     "pyelonephritis_urosepsis": 0.0532,
+     "urinary_obstruction": 0.00042,
+     "metabolic_encephalopathy": 0.01712,
+     "iatrogenic_medication_toxicity": 0.00041,
+     "other": 0.82115
+    }
+   },
+   "seizure": {
+    "n": 1963,
+    "p": {
+     "acs": 0.0027,
+     "pe": 0.0011,
+     "heart_failure": 0.00039,
+     "pneumonia": 0.01604,
+     "upper_gi_bleed": 0.00164,
+     "bacterial_meningitis": 0.00101,
+     "hsv_encephalitis": 0.00252,
+     "non_hsv_temporal_encephalitis": 0.00101,
+     "pyelonephritis_urosepsis": 0.01184,
+     "urinary_obstruction": 0.00053,
+     "metabolic_encephalopathy": 0.00613,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.95508
+    }
+   },
+   "skin_wound": {
+    "n": 4150,
+    "p": {
+     "acs": 0.00057,
+     "pe": 0.00028,
+     "heart_failure": 0.00426,
+     "pneumonia": 0.00259,
+     "upper_gi_bleed": 0.0015,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00024,
+     "pyelonephritis_urosepsis": 0.00491,
+     "urinary_obstruction": 0.00025,
+     "metabolic_encephalopathy": 0.00076,
+     "iatrogenic_medication_toxicity": 0.00024,
+     "other": 0.9844
+    }
+   },
+   "syncope": {
+    "n": 2024,
+    "p": {
+     "acs": 0.0129,
+     "pe": 0.01476,
+     "heart_failure": 0.01212,
+     "pneumonia": 0.01947,
+     "upper_gi_bleed": 0.01236,
+     "bacterial_meningitis": 0.00098,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01834,
+     "urinary_obstruction": 0.00051,
+     "metabolic_encephalopathy": 0.00252,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.90603
+    }
+   },
+   "hypotension_shock": {
+    "n": 1856,
+    "p": {
+     "acs": 0.03111,
+     "pe": 0.00916,
+     "heart_failure": 0.02599,
+     "pneumonia": 0.06599,
+     "upper_gi_bleed": 0.01453,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.02531,
+     "urinary_obstruction": 0.00109,
+     "metabolic_encephalopathy": 0.00382,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.82299
+    }
+   }
+  },
+  "complaint_sex": {
+   "abdominal_pain|M": {
+    "n": 9014,
+    "p": {
+     "acs": 0.00355,
+     "pe": 0.00233,
+     "heart_failure": 0.00976,
+     "pneumonia": 0.00954,
+     "upper_gi_bleed": 0.01309,
+     "bacterial_meningitis": 0.00011,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00978,
+     "urinary_obstruction": 0.00477,
+     "metabolic_encephalopathy": 0.00122,
+     "iatrogenic_medication_toxicity": 0.00022,
+     "other": 0.94564
+    }
+   },
+   "psych_tox|M": {
+    "n": 2554,
+    "p": {
+     "acs": 0.00039,
+     "pe": 0.00078,
+     "heart_failure": 0.00196,
+     "pneumonia": 0.01797,
+     "upper_gi_bleed": 0.00585,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00039,
+     "pyelonephritis_urosepsis": 0.00276,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00627,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.96362
+    }
+   },
+   "fall_trauma|F": {
+    "n": 5659,
+    "p": {
+     "acs": 0.00248,
+     "pe": 0.00159,
+     "heart_failure": 0.0083,
+     "pneumonia": 0.01043,
+     "upper_gi_bleed": 0.00177,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.02524,
+     "urinary_obstruction": 0.00018,
+     "metabolic_encephalopathy": 0.00424,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.94577
+    }
+   },
+   "gi_bleed|M": {
+    "n": 2234,
+    "p": {
+     "acs": 0.0009,
+     "pe": 0.00134,
+     "heart_failure": 0.00181,
+     "pneumonia": 0.00761,
+     "upper_gi_bleed": 0.24344,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00181,
+     "urinary_obstruction": 0.00045,
+     "metabolic_encephalopathy": 0.00135,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.7413
+    }
+   },
+   "back_pain|M": {
+    "n": 1297,
+    "p": {
+     "acs": 0.01152,
+     "pe": 0.01002,
+     "heart_failure": 0.00547,
+     "pneumonia": 0.0223,
+     "upper_gi_bleed": 0.00613,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00153,
+     "pyelonephritis_urosepsis": 0.02093,
+     "urinary_obstruction": 0.00616,
+     "metabolic_encephalopathy": 0.00461,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.91133
+    }
+   },
+   "other_complaint|F": {
+    "n": 8677,
+    "p": {
+     "acs": 0.02064,
+     "pe": 0.01625,
+     "heart_failure": 0.01775,
+     "pneumonia": 0.02617,
+     "upper_gi_bleed": 0.00461,
+     "bacterial_meningitis": 0.00023,
+     "hsv_encephalitis": 0.00023,
+     "non_hsv_temporal_encephalitis": 0.00046,
+     "pyelonephritis_urosepsis": 0.019,
+     "urinary_obstruction": 0.00138,
+     "metabolic_encephalopathy": 0.00622,
+     "iatrogenic_medication_toxicity": 0.00046,
+     "other": 0.88659
+    }
+   },
+   "abnormal_labs_imaging|F": {
+    "n": 3862,
+    "p": {
+     "acs": 0.02331,
+     "pe": 0.00699,
+     "heart_failure": 0.02203,
+     "pneumonia": 0.01375,
+     "upper_gi_bleed": 0.02459,
+     "bacterial_meningitis": 0.00026,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01681,
+     "urinary_obstruction": 0.00104,
+     "metabolic_encephalopathy": 0.00285,
+     "iatrogenic_medication_toxicity": 0.00026,
+     "other": 0.88812
+    }
+   },
+   "psych_tox|F": {
+    "n": 2215,
+    "p": {
+     "acs": 0.0009,
+     "pe": 0.00045,
+     "heart_failure": 0.00136,
+     "pneumonia": 0.00593,
+     "upper_gi_bleed": 3e-05,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00765,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00857,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.97511
+    }
+   },
+   "headache|F": {
+    "n": 1363,
+    "p": {
+     "acs": 0.00219,
+     "pe": 3e-05,
+     "heart_failure": 0.00587,
+     "pneumonia": 0.01323,
+     "upper_gi_bleed": 0.00075,
+     "bacterial_meningitis": 0.0022,
+     "hsv_encephalitis": 0.00074,
+     "non_hsv_temporal_encephalitis": 0.00147,
+     "pyelonephritis_urosepsis": 0.01461,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.00366,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.95525
+    }
+   },
+   "fever|F": {
+    "n": 3003,
+    "p": {
+     "acs": 0.00034,
+     "pe": 0.003,
+     "heart_failure": 0.00467,
+     "pneumonia": 0.11467,
+     "upper_gi_bleed": 0.001,
+     "bacterial_meningitis": 0.00133,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.11338,
+     "urinary_obstruction": 0.00067,
+     "metabolic_encephalopathy": 0.00199,
+     "iatrogenic_medication_toxicity": 0.00033,
+     "other": 0.75862
+    }
+   },
+   "cough_respiratory|F": {
+    "n": 1816,
+    "p": {
+     "acs": 0.00114,
+     "pe": 0.00553,
+     "heart_failure": 0.06497,
+     "pneumonia": 0.23143,
+     "upper_gi_bleed": 0.00167,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01539,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00221,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.67766
+    }
+   },
+   "chest_pain|F": {
+    "n": 4230,
+    "p": {
+     "acs": 0.11011,
+     "pe": 0.02884,
+     "heart_failure": 0.07398,
+     "pneumonia": 0.03569,
+     "upper_gi_bleed": 0.00191,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00944,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00118,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.73886
+    }
+   },
+   "dyspnea|M": {
+    "n": 6258,
+    "p": {
+     "acs": 0.02268,
+     "pe": 0.0275,
+     "heart_failure": 0.24654,
+     "pneumonia": 0.14343,
+     "upper_gi_bleed": 0.00623,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00016,
+     "pyelonephritis_urosepsis": 0.00321,
+     "urinary_obstruction": 0.00048,
+     "metabolic_encephalopathy": 0.00096,
+     "iatrogenic_medication_toxicity": 0.00016,
+     "other": 0.54865
+    }
+   },
+   "abdominal_pain|F": {
+    "n": 12393,
+    "p": {
+     "acs": 0.00282,
+     "pe": 0.00202,
+     "heart_failure": 0.00444,
+     "pneumonia": 0.00759,
+     "upper_gi_bleed": 0.0088,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.02396,
+     "urinary_obstruction": 0.00299,
+     "metabolic_encephalopathy": 0.00105,
+     "iatrogenic_medication_toxicity": 8e-05,
+     "other": 0.94626
+    }
+   },
+   "gi_bleed|F": {
+    "n": 1887,
+    "p": {
+     "acs": 0.00159,
+     "pe": 0.00159,
+     "heart_failure": 0.00581,
+     "pneumonia": 0.00795,
+     "upper_gi_bleed": 0.22795,
+     "bacterial_meningitis": 0.00053,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00581,
+     "urinary_obstruction": 0.00053,
+     "metabolic_encephalopathy": 0.00212,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.74614
+    }
+   },
+   "focal_neuro|M": {
+    "n": 3029,
+    "p": {
+     "acs": 0.00198,
+     "pe": 0.00033,
+     "heart_failure": 0.00132,
+     "pneumonia": 0.0066,
+     "upper_gi_bleed": 0.0,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00067,
+     "pyelonephritis_urosepsis": 0.00497,
+     "urinary_obstruction": 0.00033,
+     "metabolic_encephalopathy": 0.00561,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.97818
+    }
+   },
+   "urinary|M": {
+    "n": 1581,
+    "p": {
+     "acs": 0.00126,
+     "pe": 0.00571,
+     "heart_failure": 0.00949,
+     "pneumonia": 0.01582,
+     "upper_gi_bleed": 0.00127,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.16829,
+     "urinary_obstruction": 0.05376,
+     "metabolic_encephalopathy": 0.00442,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.73999
+    }
+   },
+   "fever|M": {
+    "n": 3710,
+    "p": {
+     "acs": 0.00188,
+     "pe": 0.0035,
+     "heart_failure": 0.00593,
+     "pneumonia": 0.14682,
+     "upper_gi_bleed": 0.00108,
+     "bacterial_meningitis": 0.00081,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00054,
+     "pyelonephritis_urosepsis": 0.06669,
+     "urinary_obstruction": 0.00108,
+     "metabolic_encephalopathy": 0.00108,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.77059
+    }
+   },
+   "focal_neuro|F": {
+    "n": 3243,
+    "p": {
+     "acs": 0.00185,
+     "pe": 0.00031,
+     "heart_failure": 0.00216,
+     "pneumonia": 0.00555,
+     "upper_gi_bleed": 0.00062,
+     "bacterial_meningitis": 0.00061,
+     "hsv_encephalitis": 0.00031,
+     "non_hsv_temporal_encephalitis": 0.00338,
+     "pyelonephritis_urosepsis": 0.00955,
+     "urinary_obstruction": 0.00031,
+     "metabolic_encephalopathy": 0.00617,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.96919
+    }
+   },
+   "fall_trauma|M": {
+    "n": 5283,
+    "p": {
+     "acs": 0.00322,
+     "pe": 0.00057,
+     "heart_failure": 0.0072,
+     "pneumonia": 0.01438,
+     "upper_gi_bleed": 0.0017,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00057,
+     "pyelonephritis_urosepsis": 0.01044,
+     "urinary_obstruction": 0.00057,
+     "metabolic_encephalopathy": 0.00379,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.95758
+    }
+   },
+   "other_complaint|M": {
+    "n": 9351,
+    "p": {
+     "acs": 0.03079,
+     "pe": 0.01572,
+     "heart_failure": 0.01743,
+     "pneumonia": 0.03464,
+     "upper_gi_bleed": 0.00599,
+     "bacterial_meningitis": 0.00043,
+     "hsv_encephalitis": 0.00021,
+     "non_hsv_temporal_encephalitis": 0.00043,
+     "pyelonephritis_urosepsis": 0.00921,
+     "urinary_obstruction": 0.00118,
+     "metabolic_encephalopathy": 0.00663,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.87735
+    }
+   },
+   "altered_mental_status|M": {
+    "n": 3650,
+    "p": {
+     "acs": 0.00547,
+     "pe": 0.00301,
+     "heart_failure": 0.02053,
+     "pneumonia": 0.0783,
+     "upper_gi_bleed": 0.00547,
+     "bacterial_meningitis": 0.00164,
+     "hsv_encephalitis": 0.00082,
+     "non_hsv_temporal_encephalitis": 0.00082,
+     "pyelonephritis_urosepsis": 0.04069,
+     "urinary_obstruction": 0.00055,
+     "metabolic_encephalopathy": 0.09452,
+     "iatrogenic_medication_toxicity": 0.00055,
+     "other": 0.74762
+    }
+   },
+   "headache|M": {
+    "n": 763,
+    "p": {
+     "acs": 4e-05,
+     "pe": 0.00516,
+     "heart_failure": 0.00526,
+     "pneumonia": 0.01698,
+     "upper_gi_bleed": 0.00259,
+     "bacterial_meningitis": 0.00261,
+     "hsv_encephalitis": 0.0013,
+     "non_hsv_temporal_encephalitis": 0.00131,
+     "pyelonephritis_urosepsis": 0.00282,
+     "urinary_obstruction": 0.00129,
+     "metabolic_encephalopathy": 0.00135,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.95928
+    }
+   },
+   "palpitations_arrhythmia|M": {
+    "n": 1027,
+    "p": {
+     "acs": 0.01756,
+     "pe": 0.01169,
+     "heart_failure": 0.03819,
+     "pneumonia": 0.02723,
+     "upper_gi_bleed": 0.00197,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00204,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.001,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.90033
+    }
+   },
+   "abnormal_labs_imaging|M": {
+    "n": 4124,
+    "p": {
+     "acs": 0.02376,
+     "pe": 0.00534,
+     "heart_failure": 0.02787,
+     "pneumonia": 0.0235,
+     "upper_gi_bleed": 0.0228,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00972,
+     "urinary_obstruction": 0.00291,
+     "metabolic_encephalopathy": 0.00509,
+     "iatrogenic_medication_toxicity": 0.00024,
+     "other": 0.87878
+    }
+   },
+   "leg_pain_swelling|M": {
+    "n": 1452,
+    "p": {
+     "acs": 0.00276,
+     "pe": 0.00627,
+     "heart_failure": 0.10125,
+     "pneumonia": 0.0069,
+     "upper_gi_bleed": 0.00137,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00485,
+     "urinary_obstruction": 0.00137,
+     "metabolic_encephalopathy": 0.00548,
+     "iatrogenic_medication_toxicity": 0.00068,
+     "other": 0.86905
+    }
+   },
+   "dizziness|M": {
+    "n": 1428,
+    "p": {
+     "acs": 0.0077,
+     "pe": 0.00351,
+     "heart_failure": 0.02101,
+     "pneumonia": 0.01538,
+     "upper_gi_bleed": 0.03066,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.0155,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00558,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.90065
+    }
+   },
+   "dyspnea|F": {
+    "n": 7106,
+    "p": {
+     "acs": 0.01675,
+     "pe": 0.03475,
+     "heart_failure": 0.23461,
+     "pneumonia": 0.10602,
+     "upper_gi_bleed": 0.0031,
+     "bacterial_meningitis": 0.00014,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00984,
+     "urinary_obstruction": 0.00014,
+     "metabolic_encephalopathy": 0.00155,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.5931
+    }
+   },
+   "back_pain|F": {
+    "n": 1585,
+    "p": {
+     "acs": 0.00634,
+     "pe": 0.00947,
+     "heart_failure": 0.01321,
+     "pneumonia": 0.01518,
+     "upper_gi_bleed": 0.00129,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 1e-05,
+     "pyelonephritis_urosepsis": 0.03462,
+     "urinary_obstruction": 0.00568,
+     "metabolic_encephalopathy": 0.00254,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.91166
+    }
+   },
+   "altered_mental_status|F": {
+    "n": 3711,
+    "p": {
+     "acs": 0.0027,
+     "pe": 0.00216,
+     "heart_failure": 0.01269,
+     "pneumonia": 0.05745,
+     "upper_gi_bleed": 0.00297,
+     "bacterial_meningitis": 0.00081,
+     "hsv_encephalitis": 0.00188,
+     "non_hsv_temporal_encephalitis": 0.00188,
+     "pyelonephritis_urosepsis": 0.09336,
+     "urinary_obstruction": 0.00081,
+     "metabolic_encephalopathy": 0.09378,
+     "iatrogenic_medication_toxicity": 0.00081,
+     "other": 0.7287
+    }
+   },
+   "msk_pain|F": {
+    "n": 2465,
+    "p": {
+     "acs": 0.00527,
+     "pe": 0.00809,
+     "heart_failure": 0.01136,
+     "pneumonia": 0.01016,
+     "upper_gi_bleed": 0.00082,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.0178,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00121,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.94529
+    }
+   },
+   "nausea_vomiting_diarrhea|F": {
+    "n": 3547,
+    "p": {
+     "acs": 0.00508,
+     "pe": 0.0031,
+     "heart_failure": 0.01156,
+     "pneumonia": 0.02173,
+     "upper_gi_bleed": 0.01274,
+     "bacterial_meningitis": 0.00056,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.03549,
+     "urinary_obstruction": 0.00226,
+     "metabolic_encephalopathy": 0.00254,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.90494
+    }
+   },
+   "urinary|F": {
+    "n": 1232,
+    "p": {
+     "acs": 1e-05,
+     "pe": 0.0081,
+     "heart_failure": 0.00894,
+     "pneumonia": 0.01623,
+     "upper_gi_bleed": 0.00162,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.29268,
+     "urinary_obstruction": 0.05357,
+     "metabolic_encephalopathy": 0.00245,
+     "iatrogenic_medication_toxicity": 0.0008,
+     "other": 0.6156
+    }
+   },
+   "dizziness|F": {
+    "n": 1647,
+    "p": {
+     "acs": 0.00669,
+     "pe": 0.00485,
+     "heart_failure": 0.02125,
+     "pneumonia": 0.01156,
+     "upper_gi_bleed": 0.01044,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.02846,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00305,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.9137
+    }
+   },
+   "weakness_fatigue|F": {
+    "n": 2458,
+    "p": {
+     "acs": 0.0045,
+     "pe": 0.00406,
+     "heart_failure": 0.03297,
+     "pneumonia": 0.03308,
+     "upper_gi_bleed": 0.00895,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00285,
+     "pyelonephritis_urosepsis": 0.0658,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.01789,
+     "iatrogenic_medication_toxicity": 0.00041,
+     "other": 0.82947
+    }
+   },
+   "msk_pain|M": {
+    "n": 2378,
+    "p": {
+     "acs": 0.00337,
+     "pe": 0.00213,
+     "heart_failure": 0.01052,
+     "pneumonia": 0.0147,
+     "upper_gi_bleed": 0.00168,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00552,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00042,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.96166
+    }
+   },
+   "seizure|M": {
+    "n": 971,
+    "p": {
+     "acs": 0.00308,
+     "pe": 0.00204,
+     "heart_failure": 1e-05,
+     "pneumonia": 0.02051,
+     "upper_gi_bleed": 0.00104,
+     "bacterial_meningitis": 2e-05,
+     "hsv_encephalitis": 0.00207,
+     "non_hsv_temporal_encephalitis": 0.00103,
+     "pyelonephritis_urosepsis": 0.00932,
+     "urinary_obstruction": 0.00102,
+     "metabolic_encephalopathy": 0.00315,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.95671
+    }
+   },
+   "skin_wound|M": {
+    "n": 2225,
+    "p": {
+     "acs": 0.0009,
+     "pe": 0.0,
+     "heart_failure": 0.00449,
+     "pneumonia": 0.0027,
+     "upper_gi_bleed": 0.00135,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00272,
+     "urinary_obstruction": 0.00045,
+     "metabolic_encephalopathy": 0.00134,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.98605
+    }
+   },
+   "nausea_vomiting_diarrhea|M": {
+    "n": 2361,
+    "p": {
+     "acs": 0.00593,
+     "pe": 0.0017,
+     "heart_failure": 0.01186,
+     "pneumonia": 0.03129,
+     "upper_gi_bleed": 0.03757,
+     "bacterial_meningitis": 0.00042,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.02041,
+     "urinary_obstruction": 0.00296,
+     "metabolic_encephalopathy": 0.00549,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.88237
+    }
+   },
+   "skin_wound|F": {
+    "n": 1925,
+    "p": {
+     "acs": 1e-05,
+     "pe": 0.00052,
+     "heart_failure": 0.00364,
+     "pneumonia": 0.00208,
+     "upper_gi_bleed": 0.00156,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00052,
+     "pyelonephritis_urosepsis": 0.00725,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 1e-05,
+     "iatrogenic_medication_toxicity": 0.00052,
+     "other": 0.9839
+    }
+   },
+   "chest_pain|M": {
+    "n": 5496,
+    "p": {
+     "acs": 0.17838,
+     "pe": 0.02729,
+     "heart_failure": 0.06697,
+     "pneumonia": 0.03239,
+     "upper_gi_bleed": 0.00727,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00456,
+     "urinary_obstruction": 0.00018,
+     "metabolic_encephalopathy": 0.00037,
+     "iatrogenic_medication_toxicity": 0.00018,
+     "other": 0.6824
+    }
+   },
+   "weakness_fatigue|M": {
+    "n": 2437,
+    "p": {
+     "acs": 0.00983,
+     "pe": 0.00247,
+     "heart_failure": 0.03773,
+     "pneumonia": 0.06552,
+     "upper_gi_bleed": 0.00984,
+     "bacterial_meningitis": 0.00082,
+     "hsv_encephalitis": 0.00041,
+     "non_hsv_temporal_encephalitis": 0.00246,
+     "pyelonephritis_urosepsis": 0.04073,
+     "urinary_obstruction": 0.00082,
+     "metabolic_encephalopathy": 0.01642,
+     "iatrogenic_medication_toxicity": 0.00041,
+     "other": 0.81254
+    }
+   },
+   "syncope|F": {
+    "n": 981,
+    "p": {
+     "acs": 0.01125,
+     "pe": 0.01628,
+     "heart_failure": 0.01423,
+     "pneumonia": 0.01537,
+     "upper_gi_bleed": 0.00624,
+     "bacterial_meningitis": 2e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.02234,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.00405,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.91021
+    }
+   },
+   "syncope|M": {
+    "n": 1043,
+    "p": {
+     "acs": 0.01435,
+     "pe": 0.01345,
+     "heart_failure": 0.00964,
+     "pneumonia": 0.02294,
+     "upper_gi_bleed": 0.01811,
+     "bacterial_meningitis": 0.0019,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01446,
+     "urinary_obstruction": 0.00095,
+     "metabolic_encephalopathy": 0.00099,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.90322
+    }
+   },
+   "palpitations_arrhythmia|F": {
+    "n": 1083,
+    "p": {
+     "acs": 0.0212,
+     "pe": 0.012,
+     "heart_failure": 0.05982,
+     "pneumonia": 0.02312,
+     "upper_gi_bleed": 0.00368,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.011,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00367,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.8655
+    }
+   },
+   "leg_pain_swelling|F": {
+    "n": 1396,
+    "p": {
+     "acs": 0.00287,
+     "pe": 0.0164,
+     "heart_failure": 0.10384,
+     "pneumonia": 0.00788,
+     "upper_gi_bleed": 0.00072,
+     "bacterial_meningitis": 0.00071,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00071,
+     "pyelonephritis_urosepsis": 0.00928,
+     "urinary_obstruction": 0.00072,
+     "metabolic_encephalopathy": 0.00146,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.8554
+    }
+   },
+   "seizure|F": {
+    "n": 992,
+    "p": {
+     "acs": 0.00203,
+     "pe": 2e-05,
+     "heart_failure": 1e-05,
+     "pneumonia": 0.01119,
+     "upper_gi_bleed": 0.00201,
+     "bacterial_meningitis": 0.002,
+     "hsv_encephalitis": 0.00301,
+     "non_hsv_temporal_encephalitis": 0.00101,
+     "pyelonephritis_urosepsis": 0.01407,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.00901,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.95563
+    }
+   },
+   "hypotension_shock|M": {
+    "n": 1048,
+    "p": {
+     "acs": 0.03523,
+     "pe": 0.00673,
+     "heart_failure": 0.02764,
+     "pneumonia": 0.06959,
+     "upper_gi_bleed": 0.01994,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.02014,
+     "urinary_obstruction": 0.00189,
+     "metabolic_encephalopathy": 0.00382,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.81504
+    }
+   },
+   "hypotension_shock|F": {
+    "n": 808,
+    "p": {
+     "acs": 0.02611,
+     "pe": 0.0123,
+     "heart_failure": 0.02357,
+     "pneumonia": 0.06198,
+     "upper_gi_bleed": 0.0076,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.03201,
+     "urinary_obstruction": 3e-05,
+     "metabolic_encephalopathy": 0.00372,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.83268
+    }
+   },
+   "cough_respiratory|M": {
+    "n": 1541,
+    "p": {
+     "acs": 0.00839,
+     "pe": 0.0097,
+     "heart_failure": 0.06425,
+     "pneumonia": 0.26516,
+     "upper_gi_bleed": 0.00452,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00977,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00324,
+     "iatrogenic_medication_toxicity": 0.00064,
+     "other": 0.63432
+    }
+   }
+  },
+  "complaint_age_sex": {
+   "abdominal_pain|18-39|M": {
+    "n": 1668,
+    "p": {
+     "acs": 0.00063,
+     "pe": 0.00062,
+     "heart_failure": 0.00482,
+     "pneumonia": 0.00365,
+     "upper_gi_bleed": 0.0102,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00318,
+     "urinary_obstruction": 0.00419,
+     "metabolic_encephalopathy": 1e-05,
+     "iatrogenic_medication_toxicity": 0.00059,
+     "other": 0.97211
+    }
+   },
+   "psych_tox|18-39|M": {
+    "n": 1178,
+    "p": {
+     "acs": 1e-05,
+     "pe": 1e-05,
+     "heart_failure": 0.00087,
+     "pneumonia": 0.00438,
+     "upper_gi_bleed": 0.00506,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 9e-05,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00096,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.98862
+    }
+   },
+   "fall_trauma|18-39|F": {
+    "n": 492,
+    "p": {
+     "acs": 0.00011,
+     "pe": 0.002,
+     "heart_failure": 0.00031,
+     "pneumonia": 0.00048,
+     "upper_gi_bleed": 0.00202,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 1e-05,
+     "pyelonephritis_urosepsis": 0.00071,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.00016,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.99419
+    }
+   },
+   "gi_bleed|18-39|M": {
+    "n": 171,
+    "p": {
+     "acs": 0.00014,
+     "pe": 0.00016,
+     "heart_failure": 0.0004,
+     "pneumonia": 0.00607,
+     "upper_gi_bleed": 0.28642,
+     "bacterial_meningitis": 3e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00039,
+     "urinary_obstruction": 5e-05,
+     "metabolic_encephalopathy": 0.00018,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.70618
+    }
+   },
+   "back_pain|18-39|M": {
+    "n": 182,
+    "p": {
+     "acs": 0.00087,
+     "pe": 0.00591,
+     "heart_failure": 0.00593,
+     "pneumonia": 0.01174,
+     "upper_gi_bleed": 0.00035,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 7e-05,
+     "pyelonephritis_urosepsis": 0.01272,
+     "urinary_obstruction": 0.00058,
+     "metabolic_encephalopathy": 0.00035,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.96149
+    }
+   },
+   "other_complaint|18-39|F": {
+    "n": 1665,
+    "p": {
+     "acs": 0.00031,
+     "pe": 0.01147,
+     "heart_failure": 0.00258,
+     "pneumonia": 0.01401,
+     "upper_gi_bleed": 0.00362,
+     "bacterial_meningitis": 0.0006,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0006,
+     "pyelonephritis_urosepsis": 0.00788,
+     "urinary_obstruction": 0.0012,
+     "metabolic_encephalopathy": 0.00126,
+     "iatrogenic_medication_toxicity": 0.0006,
+     "other": 0.95587
+    }
+   },
+   "abnormal_labs_imaging|18-39|F": {
+    "n": 417,
+    "p": {
+     "acs": 0.00108,
+     "pe": 0.00486,
+     "heart_failure": 0.00344,
+     "pneumonia": 0.00773,
+     "upper_gi_bleed": 0.00337,
+     "bacterial_meningitis": 1e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00747,
+     "urinary_obstruction": 9e-05,
+     "metabolic_encephalopathy": 0.00247,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.96948
+    }
+   },
+   "psych_tox|18-39|F": {
+    "n": 1176,
+    "p": {
+     "acs": 1e-05,
+     "pe": 0.00085,
+     "heart_failure": 3e-05,
+     "pneumonia": 0.00104,
+     "upper_gi_bleed": 5e-05,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 9e-05,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00263,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.99529
+    }
+   },
+   "headache|18-39|F": {
+    "n": 360,
+    "p": {
+     "acs": 8e-05,
+     "pe": 0.0001,
+     "heart_failure": 0.00031,
+     "pneumonia": 0.00341,
+     "upper_gi_bleed": 8e-05,
+     "bacterial_meningitis": 0.00275,
+     "hsv_encephalitis": 5e-05,
+     "non_hsv_temporal_encephalitis": 7e-05,
+     "pyelonephritis_urosepsis": 0.01634,
+     "urinary_obstruction": 3e-05,
+     "metabolic_encephalopathy": 0.00015,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.97662
+    }
+   },
+   "fever|18-39|F": {
+    "n": 508,
+    "p": {
+     "acs": 5e-05,
+     "pe": 0.00012,
+     "heart_failure": 0.00021,
+     "pneumonia": 0.04667,
+     "upper_gi_bleed": 0.00383,
+     "bacterial_meningitis": 0.00383,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 1e-05,
+     "pyelonephritis_urosepsis": 0.0999,
+     "urinary_obstruction": 0.00193,
+     "metabolic_encephalopathy": 6e-05,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.84339
+    }
+   },
+   "cough_respiratory|18-39|F": {
+    "n": 234,
+    "p": {
+     "acs": 0.00036,
+     "pe": 0.00452,
+     "heart_failure": 0.01689,
+     "pneumonia": 0.16108,
+     "upper_gi_bleed": 0.00024,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00889,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00021,
+     "iatrogenic_medication_toxicity": 2e-05,
+     "other": 0.80778
+    }
+   },
+   "chest_pain|18-39|F": {
+    "n": 348,
+    "p": {
+     "acs": 0.01894,
+     "pe": 0.10478,
+     "heart_failure": 0.01195,
+     "pneumonia": 0.0263,
+     "upper_gi_bleed": 0.00027,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00852,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 4e-05,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.8292
+    }
+   },
+   "dyspnea|18-39|M": {
+    "n": 258,
+    "p": {
+     "acs": 0.0014,
+     "pe": 0.04182,
+     "heart_failure": 0.16834,
+     "pneumonia": 0.106,
+     "upper_gi_bleed": 0.00393,
+     "bacterial_meningitis": 1e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 1e-05,
+     "pyelonephritis_urosepsis": 0.00049,
+     "urinary_obstruction": 2e-05,
+     "metabolic_encephalopathy": 9e-05,
+     "iatrogenic_medication_toxicity": 0.0036,
+     "other": 0.67429
+    }
+   },
+   "abdominal_pain|18-39|F": {
+    "n": 2940,
+    "p": {
+     "acs": 0.00036,
+     "pe": 0.00069,
+     "heart_failure": 0.00072,
+     "pneumonia": 0.00411,
+     "upper_gi_bleed": 0.01021,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01634,
+     "urinary_obstruction": 0.00138,
+     "metabolic_encephalopathy": 1e-05,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.96619
+    }
+   },
+   "gi_bleed|18-39|F": {
+    "n": 138,
+    "p": {
+     "acs": 0.00016,
+     "pe": 0.00019,
+     "heart_failure": 0.00048,
+     "pneumonia": 0.01366,
+     "upper_gi_bleed": 0.25763,
+     "bacterial_meningitis": 3e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.0068,
+     "urinary_obstruction": 6e-05,
+     "metabolic_encephalopathy": 0.00022,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.72076
+    }
+   },
+   "focal_neuro|18-39|M": {
+    "n": 197,
+    "p": {
+     "acs": 0.00018,
+     "pe": 3e-05,
+     "heart_failure": 0.00017,
+     "pneumonia": 0.00057,
+     "upper_gi_bleed": 3e-05,
+     "bacterial_meningitis": 3e-05,
+     "hsv_encephalitis": 1e-05,
+     "non_hsv_temporal_encephalitis": 0.00019,
+     "pyelonephritis_urosepsis": 0.00068,
+     "urinary_obstruction": 3e-05,
+     "metabolic_encephalopathy": 0.00054,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.99752
+    }
+   },
+   "urinary|18-39|M": {
+    "n": 120,
+    "p": {
+     "acs": 0.00012,
+     "pe": 0.01525,
+     "heart_failure": 0.00135,
+     "pneumonia": 0.02374,
+     "upper_gi_bleed": 0.00021,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.16021,
+     "urinary_obstruction": 0.09333,
+     "metabolic_encephalopathy": 0.00051,
+     "iatrogenic_medication_toxicity": 5e-05,
+     "other": 0.70522
+    }
+   },
+   "fever|18-39|M": {
+    "n": 426,
+    "p": {
+     "acs": 6e-05,
+     "pe": 0.00463,
+     "heart_failure": 0.00249,
+     "pneumonia": 0.10234,
+     "upper_gi_bleed": 5e-05,
+     "bacterial_meningitis": 5e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00226,
+     "pyelonephritis_urosepsis": 0.0241,
+     "urinary_obstruction": 0.00452,
+     "metabolic_encephalopathy": 7e-05,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.85944
+    }
+   },
+   "focal_neuro|18-39|F": {
+    "n": 244,
+    "p": {
+     "acs": 0.00015,
+     "pe": 3e-05,
+     "heart_failure": 0.00014,
+     "pneumonia": 0.00047,
+     "upper_gi_bleed": 3e-05,
+     "bacterial_meningitis": 2e-05,
+     "hsv_encephalitis": 1e-05,
+     "non_hsv_temporal_encephalitis": 0.01531,
+     "pyelonephritis_urosepsis": 0.00056,
+     "urinary_obstruction": 0.00381,
+     "metabolic_encephalopathy": 0.00045,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.97902
+    }
+   },
+   "fall_trauma|18-39|M": {
+    "n": 1123,
+    "p": {
+     "acs": 5e-05,
+     "pe": 2e-05,
+     "heart_failure": 0.00014,
+     "pneumonia": 0.00109,
+     "upper_gi_bleed": 0.00091,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00088,
+     "pyelonephritis_urosepsis": 0.00032,
+     "urinary_obstruction": 0.00088,
+     "metabolic_encephalopathy": 7e-05,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.99565
+    }
+   },
+   "other_complaint|18-39|M": {
+    "n": 1696,
+    "p": {
+     "acs": 0.00438,
+     "pe": 0.0066,
+     "heart_failure": 0.00603,
+     "pneumonia": 0.00793,
+     "upper_gi_bleed": 0.00181,
+     "bacterial_meningitis": 0.00175,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00175,
+     "pyelonephritis_urosepsis": 0.00366,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.00182,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.96424
+    }
+   },
+   "altered_mental_status|18-39|M": {
+    "n": 282,
+    "p": {
+     "acs": 0.00027,
+     "pe": 0.00017,
+     "heart_failure": 0.0011,
+     "pneumonia": 0.02766,
+     "upper_gi_bleed": 0.01021,
+     "bacterial_meningitis": 0.00339,
+     "hsv_encephalitis": 9e-05,
+     "non_hsv_temporal_encephalitis": 9e-05,
+     "pyelonephritis_urosepsis": 0.00445,
+     "urinary_obstruction": 5e-05,
+     "metabolic_encephalopathy": 0.03271,
+     "iatrogenic_medication_toxicity": 0.00336,
+     "other": 0.91645
+    }
+   },
+   "headache|18-39|M": {
+    "n": 177,
+    "p": {
+     "acs": 0.00016,
+     "pe": 0.0002,
+     "heart_failure": 0.0006,
+     "pneumonia": 0.01166,
+     "upper_gi_bleed": 0.00015,
+     "bacterial_meningitis": 0.00024,
+     "hsv_encephalitis": 0.00517,
+     "non_hsv_temporal_encephalitis": 0.00522,
+     "pyelonephritis_urosepsis": 0.00106,
+     "urinary_obstruction": 5e-05,
+     "metabolic_encephalopathy": 0.00029,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.9752
+    }
+   },
+   "palpitations_arrhythmia|18-39|M": {
+    "n": 60,
+    "p": {
+     "acs": 0.00485,
+     "pe": 0.00296,
+     "heart_failure": 0.0123,
+     "pneumonia": 0.01881,
+     "upper_gi_bleed": 0.00073,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.0017,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.00061,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.95803
+    }
+   },
+   "abnormal_labs_imaging|18-39|M": {
+    "n": 373,
+    "p": {
+     "acs": 0.00374,
+     "pe": 0.00795,
+     "heart_failure": 0.00382,
+     "pneumonia": 0.00859,
+     "upper_gi_bleed": 0.00884,
+     "bacterial_meningitis": 1e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00576,
+     "urinary_obstruction": 0.00265,
+     "metabolic_encephalopathy": 0.00275,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.95589
+    }
+   },
+   "leg_pain_swelling|18-39|M": {
+    "n": 110,
+    "p": {
+     "acs": 0.00045,
+     "pe": 0.00173,
+     "heart_failure": 0.05417,
+     "pneumonia": 0.00886,
+     "upper_gi_bleed": 0.00017,
+     "bacterial_meningitis": 5e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 5e-05,
+     "pyelonephritis_urosepsis": 0.0011,
+     "urinary_obstruction": 0.00016,
+     "metabolic_encephalopathy": 0.00054,
+     "iatrogenic_medication_toxicity": 5e-05,
+     "other": 0.93265
+    }
+   },
+   "dizziness|18-39|M": {
+    "n": 78,
+    "p": {
+     "acs": 0.00147,
+     "pe": 0.01107,
+     "heart_failure": 0.02474,
+     "pneumonia": 0.00276,
+     "upper_gi_bleed": 0.03465,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00458,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00087,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.91985
+    }
+   },
+   "dyspnea|18-39|F": {
+    "n": 362,
+    "p": {
+     "acs": 0.00102,
+     "pe": 0.0697,
+     "heart_failure": 0.05444,
+     "pneumonia": 0.085,
+     "upper_gi_bleed": 0.00548,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00559,
+     "urinary_obstruction": 2e-05,
+     "metabolic_encephalopathy": 7e-05,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.77868
+    }
+   },
+   "back_pain|18-39|F": {
+    "n": 237,
+    "p": {
+     "acs": 0.00068,
+     "pe": 0.02021,
+     "heart_failure": 0.00077,
+     "pneumonia": 0.00144,
+     "upper_gi_bleed": 0.00028,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 5e-05,
+     "pyelonephritis_urosepsis": 0.04112,
+     "urinary_obstruction": 0.01213,
+     "metabolic_encephalopathy": 0.00027,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.92304
+    }
+   },
+   "altered_mental_status|18-39|F": {
+    "n": 177,
+    "p": {
+     "acs": 0.00042,
+     "pe": 0.00026,
+     "heart_failure": 0.00169,
+     "pneumonia": 0.04748,
+     "upper_gi_bleed": 0.00043,
+     "bacterial_meningitis": 0.00012,
+     "hsv_encephalitis": 0.00521,
+     "non_hsv_temporal_encephalitis": 0.00521,
+     "pyelonephritis_urosepsis": 0.00682,
+     "urinary_obstruction": 7e-05,
+     "metabolic_encephalopathy": 0.05014,
+     "iatrogenic_medication_toxicity": 7e-05,
+     "other": 0.88207
+    }
+   },
+   "msk_pain|18-39|F": {
+    "n": 321,
+    "p": {
+     "acs": 0.00026,
+     "pe": 0.0179,
+     "heart_failure": 0.00065,
+     "pneumonia": 0.0066,
+     "upper_gi_bleed": 8e-05,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01536,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 5e-05,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.95911
+    }
+   },
+   "nausea_vomiting_diarrhea|18-39|F": {
+    "n": 662,
+    "p": {
+     "acs": 0.00016,
+     "pe": 8e-05,
+     "heart_failure": 0.00035,
+     "pneumonia": 0.01541,
+     "upper_gi_bleed": 0.00506,
+     "bacterial_meningitis": 0.00148,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.02726,
+     "urinary_obstruction": 7e-05,
+     "metabolic_encephalopathy": 0.00011,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.95002
+    }
+   },
+   "urinary|18-39|F": {
+    "n": 218,
+    "p": {
+     "acs": 7e-05,
+     "pe": 0.00897,
+     "heart_failure": 0.005,
+     "pneumonia": 0.01396,
+     "upper_gi_bleed": 0.00013,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.24971,
+     "urinary_obstruction": 0.0633,
+     "metabolic_encephalopathy": 0.0003,
+     "iatrogenic_medication_toxicity": 3e-05,
+     "other": 0.65853
+    }
+   },
+   "dizziness|18-39|F": {
+    "n": 146,
+    "p": {
+     "acs": 0.00087,
+     "pe": 0.00051,
+     "heart_failure": 0.00256,
+     "pneumonia": 0.00765,
+     "upper_gi_bleed": 0.00238,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00873,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00051,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.97678
+    }
+   },
+   "weakness_fatigue|18-39|F": {
+    "n": 149,
+    "p": {
+     "acs": 0.00085,
+     "pe": 0.00039,
+     "heart_failure": 0.00418,
+     "pneumonia": 0.01174,
+     "upper_gi_bleed": 0.00703,
+     "bacterial_meningitis": 5e-05,
+     "hsv_encephalitis": 2e-05,
+     "non_hsv_temporal_encephalitis": 0.00031,
+     "pyelonephritis_urosepsis": 0.02405,
+     "urinary_obstruction": 5e-05,
+     "metabolic_encephalopathy": 0.00203,
+     "iatrogenic_medication_toxicity": 5e-05,
+     "other": 0.94925
+    }
+   },
+   "msk_pain|18-39|M": {
+    "n": 363,
+    "p": {
+     "acs": 0.00023,
+     "pe": 0.00549,
+     "heart_failure": 0.00319,
+     "pneumonia": 0.00326,
+     "upper_gi_bleed": 7e-05,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00584,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 4e-05,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.98187
+    }
+   },
+   "seizure|18-39|M": {
+    "n": 278,
+    "p": {
+     "acs": 0.00018,
+     "pe": 7e-05,
+     "heart_failure": 3e-05,
+     "pneumonia": 0.00443,
+     "upper_gi_bleed": 0.00011,
+     "bacterial_meningitis": 7e-05,
+     "hsv_encephalitis": 0.00017,
+     "non_hsv_temporal_encephalitis": 7e-05,
+     "pyelonephritis_urosepsis": 0.01086,
+     "urinary_obstruction": 4e-05,
+     "metabolic_encephalopathy": 0.00041,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.98356
+    }
+   },
+   "skin_wound|18-39|M": {
+    "n": 431,
+    "p": {
+     "acs": 3e-05,
+     "pe": 1e-05,
+     "heart_failure": 0.00019,
+     "pneumonia": 0.00011,
+     "upper_gi_bleed": 7e-05,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 1e-05,
+     "pyelonephritis_urosepsis": 0.00244,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.00225,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.99487
+    }
+   },
+   "nausea_vomiting_diarrhea|18-39|M": {
+    "n": 421,
+    "p": {
+     "acs": 0.00252,
+     "pe": 0.00012,
+     "heart_failure": 0.00734,
+     "pneumonia": 0.0057,
+     "upper_gi_bleed": 0.04411,
+     "bacterial_meningitis": 2e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00587,
+     "urinary_obstruction": 0.00012,
+     "metabolic_encephalopathy": 0.00017,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.93405
+    }
+   },
+   "skin_wound|18-39|F": {
+    "n": 334,
+    "p": {
+     "acs": 3e-05,
+     "pe": 2e-05,
+     "heart_failure": 0.00024,
+     "pneumonia": 0.00015,
+     "upper_gi_bleed": 8e-05,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 1e-05,
+     "pyelonephritis_urosepsis": 0.01158,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 4e-05,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.98782
+    }
+   },
+   "chest_pain|18-39|M": {
+    "n": 392,
+    "p": {
+     "acs": 0.05575,
+     "pe": 0.04262,
+     "heart_failure": 0.05437,
+     "pneumonia": 0.02106,
+     "upper_gi_bleed": 0.00267,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00275,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.00246,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.81831
+    }
+   },
+   "weakness_fatigue|18-39|M": {
+    "n": 101,
+    "p": {
+     "acs": 0.00945,
+     "pe": 0.00054,
+     "heart_failure": 0.00584,
+     "pneumonia": 0.0164,
+     "upper_gi_bleed": 0.02635,
+     "bacterial_meningitis": 7e-05,
+     "hsv_encephalitis": 3e-05,
+     "non_hsv_temporal_encephalitis": 0.01697,
+     "pyelonephritis_urosepsis": 0.02532,
+     "urinary_obstruction": 7e-05,
+     "metabolic_encephalopathy": 0.00283,
+     "iatrogenic_medication_toxicity": 7e-05,
+     "other": 0.89606
+    }
+   },
+   "syncope|18-39|F": {
+    "n": 115,
+    "p": {
+     "acs": 0.00191,
+     "pe": 0.00959,
+     "heart_failure": 0.0018,
+     "pneumonia": 0.00288,
+     "upper_gi_bleed": 0.00183,
+     "bacterial_meningitis": 0.00015,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00272,
+     "urinary_obstruction": 8e-05,
+     "metabolic_encephalopathy": 0.00037,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.97867
+    }
+   },
+   "syncope|18-39|M": {
+    "n": 57,
+    "p": {
+     "acs": 0.00335,
+     "pe": 0.01682,
+     "heart_failure": 0.01613,
+     "pneumonia": 0.01804,
+     "upper_gi_bleed": 0.02918,
+     "bacterial_meningitis": 0.01324,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00476,
+     "urinary_obstruction": 0.00013,
+     "metabolic_encephalopathy": 0.00066,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.89767
+    }
+   },
+   "palpitations_arrhythmia|18-39|F": {
+    "n": 103,
+    "p": {
+     "acs": 0.00316,
+     "pe": 0.01005,
+     "heart_failure": 0.008,
+     "pneumonia": 0.0285,
+     "upper_gi_bleed": 0.00861,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01737,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00039,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.92392
+    }
+   },
+   "leg_pain_swelling|18-39|F": {
+    "n": 104,
+    "p": {
+     "acs": 0.00047,
+     "pe": 0.026,
+     "heart_failure": 0.01646,
+     "pneumonia": 0.00929,
+     "upper_gi_bleed": 0.00018,
+     "bacterial_meningitis": 6e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 6e-05,
+     "pyelonephritis_urosepsis": 0.00115,
+     "urinary_obstruction": 0.00017,
+     "metabolic_encephalopathy": 0.00057,
+     "iatrogenic_medication_toxicity": 6e-05,
+     "other": 0.94552
+    }
+   },
+   "seizure|18-39|F": {
+    "n": 296,
+    "p": {
+     "acs": 0.00017,
+     "pe": 7e-05,
+     "heart_failure": 2e-05,
+     "pneumonia": 0.00418,
+     "upper_gi_bleed": 0.0001,
+     "bacterial_meningitis": 6e-05,
+     "hsv_encephalitis": 0.00016,
+     "non_hsv_temporal_encephalitis": 6e-05,
+     "pyelonephritis_urosepsis": 0.00075,
+     "urinary_obstruction": 3e-05,
+     "metabolic_encephalopathy": 0.00672,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.98766
+    }
+   },
+   "hypotension_shock|18-39|M": {
+    "n": 48,
+    "p": {
+     "acs": 0.03856,
+     "pe": 0.00269,
+     "heart_failure": 0.06647,
+     "pneumonia": 0.01941,
+     "upper_gi_bleed": 0.00427,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00744,
+     "urinary_obstruction": 0.00032,
+     "metabolic_encephalopathy": 0.00112,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.8597
+    }
+   },
+   "hypotension_shock|18-39|F": {
+    "n": 53,
+    "p": {
+     "acs": 0.00852,
+     "pe": 0.00251,
+     "heart_failure": 0.00712,
+     "pneumonia": 0.07287,
+     "upper_gi_bleed": 0.00398,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.03433,
+     "urinary_obstruction": 0.0003,
+     "metabolic_encephalopathy": 0.00105,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.86931
+    }
+   },
+   "cough_respiratory|18-39|M": {
+    "n": 133,
+    "p": {
+     "acs": 0.00059,
+     "pe": 0.01405,
+     "heart_failure": 0.0215,
+     "pneumonia": 0.24781,
+     "upper_gi_bleed": 0.0004,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00822,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00689,
+     "iatrogenic_medication_toxicity": 4e-05,
+     "other": 0.7005
+    }
+   },
+   "abdominal_pain|40-64|F": {
+    "n": 5360,
+    "p": {
+     "acs": 0.00206,
+     "pe": 0.00168,
+     "heart_failure": 0.0017,
+     "pneumonia": 0.00654,
+     "upper_gi_bleed": 0.00636,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.0233,
+     "urinary_obstruction": 0.00243,
+     "metabolic_encephalopathy": 0.00131,
+     "iatrogenic_medication_toxicity": 0.00019,
+     "other": 0.95445
+    }
+   },
+   "dyspnea|40-64|M": {
+    "n": 1964,
+    "p": {
+     "acs": 0.0128,
+     "pe": 0.03761,
+     "heart_failure": 0.18488,
+     "pneumonia": 0.1338,
+     "upper_gi_bleed": 0.00811,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00208,
+     "urinary_obstruction": 0.00051,
+     "metabolic_encephalopathy": 0.00052,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.61968
+    }
+   },
+   "fall_trauma|40-64|M": {
+    "n": 1678,
+    "p": {
+     "acs": 0.00062,
+     "pe": 1e-05,
+     "heart_failure": 0.00304,
+     "pneumonia": 0.00898,
+     "upper_gi_bleed": 0.00179,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00059,
+     "pyelonephritis_urosepsis": 0.00198,
+     "urinary_obstruction": 0.00118,
+     "metabolic_encephalopathy": 0.00358,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.97822
+    }
+   },
+   "other_complaint|40-64|M": {
+    "n": 3798,
+    "p": {
+     "acs": 0.03209,
+     "pe": 0.01763,
+     "heart_failure": 0.01057,
+     "pneumonia": 0.02688,
+     "upper_gi_bleed": 0.005,
+     "bacterial_meningitis": 0.00026,
+     "hsv_encephalitis": 0.00026,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00557,
+     "urinary_obstruction": 0.00079,
+     "metabolic_encephalopathy": 0.00789,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.89304
+    }
+   },
+   "urinary|40-64|M": {
+    "n": 486,
+    "p": {
+     "acs": 0.00201,
+     "pe": 0.00817,
+     "heart_failure": 0.00235,
+     "pneumonia": 0.01447,
+     "upper_gi_bleed": 0.00204,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.16883,
+     "urinary_obstruction": 0.06337,
+     "metabolic_encephalopathy": 0.00212,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.73662
+    }
+   },
+   "abnormal_labs_imaging|40-64|F": {
+    "n": 1320,
+    "p": {
+     "acs": 0.00931,
+     "pe": 0.00606,
+     "heart_failure": 0.00933,
+     "pneumonia": 0.00849,
+     "upper_gi_bleed": 0.01602,
+     "bacterial_meningitis": 0.00075,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01064,
+     "urinary_obstruction": 0.00152,
+     "metabolic_encephalopathy": 0.0023,
+     "iatrogenic_medication_toxicity": 0.00075,
+     "other": 0.93482
+    }
+   },
+   "weakness_fatigue|40-64|F": {
+    "n": 656,
+    "p": {
+     "acs": 0.00021,
+     "pe": 0.00158,
+     "heart_failure": 0.0114,
+     "pneumonia": 0.01921,
+     "upper_gi_bleed": 0.00915,
+     "bacterial_meningitis": 1e-05,
+     "hsv_encephalitis": 1e-05,
+     "non_hsv_temporal_encephalitis": 0.00747,
+     "pyelonephritis_urosepsis": 0.04004,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.01826,
+     "iatrogenic_medication_toxicity": 0.00149,
+     "other": 0.89116
+    }
+   },
+   "abdominal_pain|40-64|M": {
+    "n": 4284,
+    "p": {
+     "acs": 0.00211,
+     "pe": 0.0014,
+     "heart_failure": 0.00723,
+     "pneumonia": 0.00817,
+     "upper_gi_bleed": 0.01515,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00705,
+     "urinary_obstruction": 0.00373,
+     "metabolic_encephalopathy": 0.0021,
+     "iatrogenic_medication_toxicity": 0.00023,
+     "other": 0.95282
+    }
+   },
+   "dyspnea|40-64|F": {
+    "n": 1890,
+    "p": {
+     "acs": 0.00649,
+     "pe": 0.03488,
+     "heart_failure": 0.13131,
+     "pneumonia": 0.0992,
+     "upper_gi_bleed": 0.00319,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00792,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00054,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.71647
+    }
+   },
+   "fall_trauma|40-64|F": {
+    "n": 1165,
+    "p": {
+     "acs": 0.00089,
+     "pe": 0.00424,
+     "heart_failure": 0.00098,
+     "pneumonia": 0.00274,
+     "upper_gi_bleed": 3e-05,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01043,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.00344,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.97724
+    }
+   },
+   "focal_neuro|40-64|M": {
+    "n": 1078,
+    "p": {
+     "acs": 0.00095,
+     "pe": 0.00092,
+     "heart_failure": 0.00094,
+     "pneumonia": 0.00467,
+     "upper_gi_bleed": 1e-05,
+     "bacterial_meningitis": 1e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00095,
+     "pyelonephritis_urosepsis": 0.00196,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.00375,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.98585
+    }
+   },
+   "abnormal_labs_imaging|40-64|M": {
+    "n": 1685,
+    "p": {
+     "acs": 0.01787,
+     "pe": 0.00652,
+     "heart_failure": 0.01965,
+     "pneumonia": 0.02075,
+     "upper_gi_bleed": 0.01905,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00543,
+     "urinary_obstruction": 0.00237,
+     "metabolic_encephalopathy": 0.00591,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.90244
+    }
+   },
+   "chest_pain|40-64|F": {
+    "n": 1564,
+    "p": {
+     "acs": 0.09026,
+     "pe": 0.02624,
+     "heart_failure": 0.04192,
+     "pneumonia": 0.03704,
+     "upper_gi_bleed": 0.00069,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.0064,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.0019,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.79555
+    }
+   },
+   "back_pain|40-64|F": {
+    "n": 608,
+    "p": {
+     "acs": 0.00028,
+     "pe": 0.00509,
+     "heart_failure": 0.00509,
+     "pneumonia": 0.0197,
+     "upper_gi_bleed": 0.0033,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 2e-05,
+     "pyelonephritis_urosepsis": 0.02161,
+     "urinary_obstruction": 0.00337,
+     "metabolic_encephalopathy": 0.00648,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.93507
+    }
+   },
+   "focal_neuro|40-64|F": {
+    "n": 1031,
+    "p": {
+     "acs": 4e-05,
+     "pe": 1e-05,
+     "heart_failure": 0.00289,
+     "pneumonia": 0.00107,
+     "upper_gi_bleed": 1e-05,
+     "bacterial_meningitis": 0.00096,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00575,
+     "pyelonephritis_urosepsis": 0.00204,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.00772,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.97951
+    }
+   },
+   "leg_pain_swelling|40-64|M": {
+    "n": 669,
+    "p": {
+     "acs": 0.00299,
+     "pe": 0.00613,
+     "heart_failure": 0.06682,
+     "pneumonia": 0.00167,
+     "upper_gi_bleed": 0.00148,
+     "bacterial_meningitis": 1e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 1e-05,
+     "pyelonephritis_urosepsis": 0.00601,
+     "urinary_obstruction": 3e-05,
+     "metabolic_encephalopathy": 0.00301,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.91182
+    }
+   },
+   "nausea_vomiting_diarrhea|40-64|F": {
+    "n": 1230,
+    "p": {
+     "acs": 0.00249,
+     "pe": 0.00164,
+     "heart_failure": 0.00579,
+     "pneumonia": 0.01881,
+     "upper_gi_bleed": 0.01396,
+     "bacterial_meningitis": 1e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.03807,
+     "urinary_obstruction": 0.00164,
+     "metabolic_encephalopathy": 0.00486,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.91273
+    }
+   },
+   "other_complaint|40-64|F": {
+    "n": 3113,
+    "p": {
+     "acs": 0.01325,
+     "pe": 0.01638,
+     "heart_failure": 0.00937,
+     "pneumonia": 0.02158,
+     "upper_gi_bleed": 0.00323,
+     "bacterial_meningitis": 0.00032,
+     "hsv_encephalitis": 0.00064,
+     "non_hsv_temporal_encephalitis": 0.00096,
+     "pyelonephritis_urosepsis": 0.01381,
+     "urinary_obstruction": 0.00128,
+     "metabolic_encephalopathy": 0.00674,
+     "iatrogenic_medication_toxicity": 0.00032,
+     "other": 0.91211
+    }
+   },
+   "fever|40-64|F": {
+    "n": 1222,
+    "p": {
+     "acs": 2e-05,
+     "pe": 0.00166,
+     "heart_failure": 0.0017,
+     "pneumonia": 0.11002,
+     "upper_gi_bleed": 2e-05,
+     "bacterial_meningitis": 0.00163,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.09883,
+     "urinary_obstruction": 0.00082,
+     "metabolic_encephalopathy": 0.00163,
+     "iatrogenic_medication_toxicity": 0.00081,
+     "other": 0.78286
+    }
+   },
+   "fever|40-64|M": {
+    "n": 1572,
+    "p": {
+     "acs": 0.00064,
+     "pe": 0.00381,
+     "heart_failure": 0.00258,
+     "pneumonia": 0.12729,
+     "upper_gi_bleed": 0.0019,
+     "bacterial_meningitis": 0.00127,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.05135,
+     "urinary_obstruction": 0.00127,
+     "metabolic_encephalopathy": 0.00128,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.80861
+    }
+   },
+   "skin_wound|40-64|F": {
+    "n": 779,
+    "p": {
+     "acs": 1e-05,
+     "pe": 1e-05,
+     "heart_failure": 0.00261,
+     "pneumonia": 0.00132,
+     "upper_gi_bleed": 0.00254,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00126,
+     "pyelonephritis_urosepsis": 0.00263,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 2e-05,
+     "iatrogenic_medication_toxicity": 0.00126,
+     "other": 0.98835
+    }
+   },
+   "hypotension_shock|40-64|F": {
+    "n": 285,
+    "p": {
+     "acs": 0.02171,
+     "pe": 0.01044,
+     "heart_failure": 0.02138,
+     "pneumonia": 0.05351,
+     "upper_gi_bleed": 0.00423,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.02789,
+     "urinary_obstruction": 7e-05,
+     "metabolic_encephalopathy": 0.00353,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.85725
+    }
+   },
+   "psych_tox|40-64|M": {
+    "n": 1173,
+    "p": {
+     "acs": 0.00085,
+     "pe": 0.00085,
+     "heart_failure": 0.00087,
+     "pneumonia": 0.02703,
+     "upper_gi_bleed": 0.00592,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00176,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00767,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.95505
+    }
+   },
+   "back_pain|40-64|M": {
+    "n": 604,
+    "p": {
+     "acs": 0.0099,
+     "pe": 0.00191,
+     "heart_failure": 0.00032,
+     "pneumonia": 0.01502,
+     "upper_gi_bleed": 0.00652,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00323,
+     "pyelonephritis_urosepsis": 0.00892,
+     "urinary_obstruction": 0.0066,
+     "metabolic_encephalopathy": 0.00652,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.94106
+    }
+   },
+   "weakness_fatigue|40-64|M": {
+    "n": 711,
+    "p": {
+     "acs": 0.00567,
+     "pe": 0.00419,
+     "heart_failure": 0.01465,
+     "pneumonia": 0.02871,
+     "upper_gi_bleed": 0.00436,
+     "bacterial_meningitis": 1e-05,
+     "hsv_encephalitis": 1e-05,
+     "non_hsv_temporal_encephalitis": 0.00418,
+     "pyelonephritis_urosepsis": 0.02471,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.01552,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.89798
+    }
+   },
+   "altered_mental_status|40-64|F": {
+    "n": 896,
+    "p": {
+     "acs": 9e-05,
+     "pe": 0.00224,
+     "heart_failure": 0.00582,
+     "pneumonia": 0.04078,
+     "upper_gi_bleed": 0.00337,
+     "bacterial_meningitis": 0.00112,
+     "hsv_encephalitis": 0.00112,
+     "non_hsv_temporal_encephalitis": 3e-05,
+     "pyelonephritis_urosepsis": 0.0495,
+     "urinary_obstruction": 0.0022,
+     "metabolic_encephalopathy": 0.10576,
+     "iatrogenic_medication_toxicity": 0.00111,
+     "other": 0.78686
+    }
+   },
+   "altered_mental_status|40-64|M": {
+    "n": 1211,
+    "p": {
+     "acs": 0.00169,
+     "pe": 0.00735,
+     "heart_failure": 0.00921,
+     "pneumonia": 0.04984,
+     "upper_gi_bleed": 0.00819,
+     "bacterial_meningitis": 0.00083,
+     "hsv_encephalitis": 0.00246,
+     "non_hsv_temporal_encephalitis": 0.00083,
+     "pyelonephritis_urosepsis": 0.01815,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.10713,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.79429
+    }
+   },
+   "headache|40-64|M": {
+    "n": 377,
+    "p": {
+     "acs": 8e-05,
+     "pe": 0.00514,
+     "heart_failure": 0.00786,
+     "pneumonia": 0.01334,
+     "upper_gi_bleed": 0.0026,
+     "bacterial_meningitis": 0.00264,
+     "hsv_encephalitis": 5e-05,
+     "non_hsv_temporal_encephalitis": 7e-05,
+     "pyelonephritis_urosepsis": 0.00305,
+     "urinary_obstruction": 0.00254,
+     "metabolic_encephalopathy": 0.00014,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.9625
+    }
+   },
+   "urinary|40-64|F": {
+    "n": 488,
+    "p": {
+     "acs": 3e-05,
+     "pe": 0.00617,
+     "heart_failure": 0.00628,
+     "pneumonia": 0.01638,
+     "upper_gi_bleed": 6e-05,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.30203,
+     "urinary_obstruction": 0.071,
+     "metabolic_encephalopathy": 0.00014,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.59789
+    }
+   },
+   "dizziness|40-64|M": {
+    "n": 523,
+    "p": {
+     "acs": 0.00947,
+     "pe": 0.00384,
+     "heart_failure": 0.01552,
+     "pneumonia": 0.00971,
+     "upper_gi_bleed": 0.04124,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00451,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00752,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.90819
+    }
+   },
+   "msk_pain|40-64|F": {
+    "n": 877,
+    "p": {
+     "acs": 0.00456,
+     "pe": 0.00569,
+     "heart_failure": 0.00471,
+     "pneumonia": 0.01254,
+     "upper_gi_bleed": 3e-05,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01364,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00113,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.9577
+    }
+   },
+   "chest_pain|40-64|M": {
+    "n": 2418,
+    "p": {
+     "acs": 0.16734,
+     "pe": 0.03099,
+     "heart_failure": 0.06046,
+     "pneumonia": 0.02858,
+     "upper_gi_bleed": 0.00578,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00375,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00042,
+     "iatrogenic_medication_toxicity": 0.00041,
+     "other": 0.70227
+    }
+   },
+   "gi_bleed|40-64|F": {
+    "n": 566,
+    "p": {
+     "acs": 4e-05,
+     "pe": 5e-05,
+     "heart_failure": 0.00184,
+     "pneumonia": 0.0071,
+     "upper_gi_bleed": 0.21622,
+     "bacterial_meningitis": 1e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00354,
+     "urinary_obstruction": 2e-05,
+     "metabolic_encephalopathy": 0.00347,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.76771
+    }
+   },
+   "cough_respiratory|40-64|M": {
+    "n": 604,
+    "p": {
+     "acs": 0.00495,
+     "pe": 0.01146,
+     "heart_failure": 0.04534,
+     "pneumonia": 0.22262,
+     "upper_gi_bleed": 0.0033,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00843,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00489,
+     "iatrogenic_medication_toxicity": 0.00161,
+     "other": 0.6974
+    }
+   },
+   "skin_wound|40-64|M": {
+    "n": 1028,
+    "p": {
+     "acs": 1e-05,
+     "pe": 1e-05,
+     "heart_failure": 0.00294,
+     "pneumonia": 0.00196,
+     "upper_gi_bleed": 0.00194,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00391,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00097,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.98825
+    }
+   },
+   "hypotension_shock|40-64|M": {
+    "n": 352,
+    "p": {
+     "acs": 0.03393,
+     "pe": 0.00587,
+     "heart_failure": 0.01753,
+     "pneumonia": 0.06538,
+     "upper_gi_bleed": 0.02497,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01211,
+     "urinary_obstruction": 0.00275,
+     "metabolic_encephalopathy": 0.00289,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.83457
+    }
+   },
+   "psych_tox|40-64|F": {
+    "n": 825,
+    "p": {
+     "acs": 0.0012,
+     "pe": 2e-05,
+     "heart_failure": 0.00123,
+     "pneumonia": 0.01331,
+     "upper_gi_bleed": 8e-05,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00959,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.01082,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.96375
+    }
+   },
+   "cough_respiratory|40-64|F": {
+    "n": 616,
+    "p": {
+     "acs": 0.00172,
+     "pe": 0.00181,
+     "heart_failure": 0.02719,
+     "pneumonia": 0.2027,
+     "upper_gi_bleed": 0.00324,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01613,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 9e-05,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.74713
+    }
+   },
+   "headache|40-64|F": {
+    "n": 618,
+    "p": {
+     "acs": 5e-05,
+     "pe": 6e-05,
+     "heart_failure": 0.00489,
+     "pneumonia": 0.01457,
+     "upper_gi_bleed": 0.00162,
+     "bacterial_meningitis": 0.00321,
+     "hsv_encephalitis": 0.0016,
+     "non_hsv_temporal_encephalitis": 4e-05,
+     "pyelonephritis_urosepsis": 0.00973,
+     "urinary_obstruction": 2e-05,
+     "metabolic_encephalopathy": 0.00479,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.95943
+    }
+   },
+   "dizziness|40-64|F": {
+    "n": 519,
+    "p": {
+     "acs": 0.00027,
+     "pe": 0.00387,
+     "heart_failure": 0.01192,
+     "pneumonia": 0.01349,
+     "upper_gi_bleed": 0.01372,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.02124,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00201,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.93348
+    }
+   },
+   "syncope|40-64|M": {
+    "n": 321,
+    "p": {
+     "acs": 0.00662,
+     "pe": 0.01553,
+     "heart_failure": 0.01537,
+     "pneumonia": 0.0334,
+     "upper_gi_bleed": 0.02712,
+     "bacterial_meningitis": 0.00299,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00108,
+     "urinary_obstruction": 3e-05,
+     "metabolic_encephalopathy": 0.00015,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.89771
+    }
+   },
+   "gi_bleed|40-64|M": {
+    "n": 843,
+    "p": {
+     "acs": 3e-05,
+     "pe": 0.00119,
+     "heart_failure": 9e-05,
+     "pneumonia": 0.00945,
+     "upper_gi_bleed": 0.2372,
+     "bacterial_meningitis": 1e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 9e-05,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.0012,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.75073
+    }
+   },
+   "leg_pain_swelling|40-64|F": {
+    "n": 475,
+    "p": {
+     "acs": 0.00012,
+     "pe": 0.01864,
+     "heart_failure": 0.06271,
+     "pneumonia": 0.00233,
+     "upper_gi_bleed": 5e-05,
+     "bacterial_meningitis": 0.00203,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00203,
+     "pyelonephritis_urosepsis": 0.00433,
+     "urinary_obstruction": 4e-05,
+     "metabolic_encephalopathy": 0.00216,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.90555
+    }
+   },
+   "palpitations_arrhythmia|40-64|M": {
+    "n": 341,
+    "p": {
+     "acs": 0.0177,
+     "pe": 0.01451,
+     "heart_failure": 0.04151,
+     "pneumonia": 0.02356,
+     "upper_gi_bleed": 0.00016,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00315,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00013,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.89929
+    }
+   },
+   "nausea_vomiting_diarrhea|40-64|M": {
+    "n": 1000,
+    "p": {
+     "acs": 0.00599,
+     "pe": 0.00103,
+     "heart_failure": 0.00513,
+     "pneumonia": 0.03187,
+     "upper_gi_bleed": 0.03868,
+     "bacterial_meningitis": 1e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01038,
+     "urinary_obstruction": 0.00201,
+     "metabolic_encephalopathy": 0.00399,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.9009
+    }
+   },
+   "msk_pain|40-64|M": {
+    "n": 1084,
+    "p": {
+     "acs": 0.0028,
+     "pe": 9e-05,
+     "heart_failure": 0.00654,
+     "pneumonia": 0.01291,
+     "upper_gi_bleed": 0.00093,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00474,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 2e-05,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.97197
+    }
+   },
+   "seizure|40-64|M": {
+    "n": 476,
+    "p": {
+     "acs": 0.00414,
+     "pe": 0.00206,
+     "heart_failure": 2e-05,
+     "pneumonia": 0.02282,
+     "upper_gi_bleed": 0.00208,
+     "bacterial_meningitis": 4e-05,
+     "hsv_encephalitis": 0.00212,
+     "non_hsv_temporal_encephalitis": 0.00206,
+     "pyelonephritis_urosepsis": 0.00451,
+     "urinary_obstruction": 2e-05,
+     "metabolic_encephalopathy": 0.00428,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.95585
+    }
+   },
+   "syncope|40-64|F": {
+    "n": 248,
+    "p": {
+     "acs": 0.00843,
+     "pe": 0.03095,
+     "heart_failure": 0.01583,
+     "pneumonia": 0.01638,
+     "upper_gi_bleed": 0.01212,
+     "bacterial_meningitis": 7e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01256,
+     "urinary_obstruction": 4e-05,
+     "metabolic_encephalopathy": 0.00392,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.8997
+    }
+   },
+   "seizure|40-64|F": {
+    "n": 399,
+    "p": {
+     "acs": 0.00013,
+     "pe": 5e-05,
+     "heart_failure": 2e-05,
+     "pneumonia": 0.00793,
+     "upper_gi_bleed": 0.00247,
+     "bacterial_meningitis": 5e-05,
+     "hsv_encephalitis": 0.00251,
+     "non_hsv_temporal_encephalitis": 0.00243,
+     "pyelonephritis_urosepsis": 0.0125,
+     "urinary_obstruction": 3e-05,
+     "metabolic_encephalopathy": 0.00507,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.96683
+    }
+   },
+   "palpitations_arrhythmia|40-64|F": {
+    "n": 230,
+    "p": {
+     "acs": 0.00555,
+     "pe": 0.01695,
+     "heart_failure": 0.03193,
+     "pneumonia": 0.02602,
+     "upper_gi_bleed": 0.00424,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00054,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00019,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.91457
+    }
+   },
+   "fall_trauma|65-79|F": {
+    "n": 1481,
+    "p": {
+     "acs": 0.00204,
+     "pe": 0.00135,
+     "heart_failure": 0.00743,
+     "pneumonia": 0.00949,
+     "upper_gi_bleed": 0.00069,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.02023,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00871,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.95005
+    }
+   },
+   "chest_pain|65-79|M": {
+    "n": 1846,
+    "p": {
+     "acs": 0.19344,
+     "pe": 0.02495,
+     "heart_failure": 0.06667,
+     "pneumonia": 0.0293,
+     "upper_gi_bleed": 0.00809,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00436,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 1e-05,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.67318
+    }
+   },
+   "palpitations_arrhythmia|65-79|M": {
+    "n": 356,
+    "p": {
+     "acs": 0.02763,
+     "pe": 0.00861,
+     "heart_failure": 0.02921,
+     "pneumonia": 0.02262,
+     "upper_gi_bleed": 0.00016,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00302,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00279,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.90596
+    }
+   },
+   "abnormal_labs_imaging|65-79|M": {
+    "n": 1368,
+    "p": {
+     "acs": 0.03132,
+     "pe": 0.00441,
+     "heart_failure": 0.0371,
+     "pneumonia": 0.02477,
+     "upper_gi_bleed": 0.02556,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00523,
+     "urinary_obstruction": 0.00363,
+     "metabolic_encephalopathy": 0.00582,
+     "iatrogenic_medication_toxicity": 0.00072,
+     "other": 0.86143
+    }
+   },
+   "cough_respiratory|65-79|M": {
+    "n": 465,
+    "p": {
+     "acs": 0.00637,
+     "pe": 0.00855,
+     "heart_failure": 0.09544,
+     "pneumonia": 0.25756,
+     "upper_gi_bleed": 0.01043,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00672,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00217,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.61274
+    }
+   },
+   "other_complaint|65-79|F": {
+    "n": 2164,
+    "p": {
+     "acs": 0.02817,
+     "pe": 0.01983,
+     "heart_failure": 0.02122,
+     "pneumonia": 0.02913,
+     "upper_gi_bleed": 0.00783,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.02348,
+     "urinary_obstruction": 0.00139,
+     "metabolic_encephalopathy": 0.00738,
+     "iatrogenic_medication_toxicity": 0.00092,
+     "other": 0.86064
+    }
+   },
+   "abdominal_pain|65-79|F": {
+    "n": 2581,
+    "p": {
+     "acs": 0.00502,
+     "pe": 0.00348,
+     "heart_failure": 0.00736,
+     "pneumonia": 0.00737,
+     "upper_gi_bleed": 0.00854,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.0209,
+     "urinary_obstruction": 0.00349,
+     "metabolic_encephalopathy": 0.00116,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.94268
+    }
+   },
+   "nausea_vomiting_diarrhea|65-79|M": {
+    "n": 617,
+    "p": {
+     "acs": 0.00645,
+     "pe": 0.00322,
+     "heart_failure": 0.01607,
+     "pneumonia": 0.03691,
+     "upper_gi_bleed": 0.03368,
+     "bacterial_meningitis": 0.00159,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.04174,
+     "urinary_obstruction": 0.00636,
+     "metabolic_encephalopathy": 0.00954,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.84445
+    }
+   },
+   "other_complaint|65-79|M": {
+    "n": 2448,
+    "p": {
+     "acs": 0.04194,
+     "pe": 0.02282,
+     "heart_failure": 0.02243,
+     "pneumonia": 0.04765,
+     "upper_gi_bleed": 0.00774,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00041,
+     "pyelonephritis_urosepsis": 0.01227,
+     "urinary_obstruction": 0.00285,
+     "metabolic_encephalopathy": 0.00816,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.83373
+    }
+   },
+   "syncope|65-79|F": {
+    "n": 305,
+    "p": {
+     "acs": 0.00695,
+     "pe": 0.01014,
+     "heart_failure": 0.01613,
+     "pneumonia": 0.01658,
+     "upper_gi_bleed": 0.00691,
+     "bacterial_meningitis": 6e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01651,
+     "urinary_obstruction": 3e-05,
+     "metabolic_encephalopathy": 0.00323,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.92345
+    }
+   },
+   "gi_bleed|65-79|F": {
+    "n": 621,
+    "p": {
+     "acs": 0.0016,
+     "pe": 0.00317,
+     "heart_failure": 0.00636,
+     "pneumonia": 0.00805,
+     "upper_gi_bleed": 0.23979,
+     "bacterial_meningitis": 0.00157,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00636,
+     "urinary_obstruction": 0.00158,
+     "metabolic_encephalopathy": 0.00161,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.72992
+    }
+   },
+   "dizziness|65-79|M": {
+    "n": 520,
+    "p": {
+     "acs": 0.00212,
+     "pe": 0.00201,
+     "heart_failure": 0.02486,
+     "pneumonia": 0.01717,
+     "upper_gi_bleed": 0.02481,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01565,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00386,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.90953
+    }
+   },
+   "dyspnea|65-79|M": {
+    "n": 2404,
+    "p": {
+     "acs": 0.02533,
+     "pe": 0.02831,
+     "heart_failure": 0.24497,
+     "pneumonia": 0.13592,
+     "upper_gi_bleed": 0.00664,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00041,
+     "pyelonephritis_urosepsis": 0.00336,
+     "urinary_obstruction": 0.00042,
+     "metabolic_encephalopathy": 0.00084,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.55382
+    }
+   },
+   "altered_mental_status|65-79|M": {
+    "n": 1259,
+    "p": {
+     "acs": 0.00945,
+     "pe": 0.00082,
+     "heart_failure": 0.02137,
+     "pneumonia": 0.07846,
+     "upper_gi_bleed": 0.00398,
+     "bacterial_meningitis": 0.00158,
+     "hsv_encephalitis": 2e-05,
+     "non_hsv_temporal_encephalitis": 0.00158,
+     "pyelonephritis_urosepsis": 0.04562,
+     "urinary_obstruction": 0.00157,
+     "metabolic_encephalopathy": 0.11484,
+     "iatrogenic_medication_toxicity": 0.00079,
+     "other": 0.71991
+    }
+   },
+   "weakness_fatigue|65-79|M": {
+    "n": 891,
+    "p": {
+     "acs": 0.00674,
+     "pe": 0.00227,
+     "heart_failure": 0.037,
+     "pneumonia": 0.05267,
+     "upper_gi_bleed": 0.0057,
+     "bacterial_meningitis": 0.00111,
+     "hsv_encephalitis": 0.0011,
+     "non_hsv_temporal_encephalitis": 0.00116,
+     "pyelonephritis_urosepsis": 0.04837,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.01684,
+     "iatrogenic_medication_toxicity": 0.00111,
+     "other": 0.82593
+    }
+   },
+   "altered_mental_status|65-79|F": {
+    "n": 1260,
+    "p": {
+     "acs": 0.00397,
+     "pe": 0.00317,
+     "heart_failure": 0.00651,
+     "pneumonia": 0.0495,
+     "upper_gi_bleed": 0.00241,
+     "bacterial_meningitis": 0.00158,
+     "hsv_encephalitis": 0.00158,
+     "non_hsv_temporal_encephalitis": 0.00236,
+     "pyelonephritis_urosepsis": 0.09714,
+     "urinary_obstruction": 0.00079,
+     "metabolic_encephalopathy": 0.10459,
+     "iatrogenic_medication_toxicity": 0.00157,
+     "other": 0.72482
+    }
+   },
+   "skin_wound|65-79|F": {
+    "n": 549,
+    "p": {
+     "acs": 2e-05,
+     "pe": 1e-05,
+     "heart_failure": 0.00542,
+     "pneumonia": 0.00361,
+     "upper_gi_bleed": 0.00181,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 1e-05,
+     "pyelonephritis_urosepsis": 0.00896,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 3e-05,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.98012
+    }
+   },
+   "fever|65-79|F": {
+    "n": 821,
+    "p": {
+     "acs": 0.00122,
+     "pe": 0.00721,
+     "heart_failure": 0.00608,
+     "pneumonia": 0.12799,
+     "upper_gi_bleed": 0.00121,
+     "bacterial_meningitis": 2e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 1e-05,
+     "pyelonephritis_urosepsis": 0.11742,
+     "urinary_obstruction": 2e-05,
+     "metabolic_encephalopathy": 0.00241,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.7364
+    }
+   },
+   "hypotension_shock|65-79|F": {
+    "n": 269,
+    "p": {
+     "acs": 0.02291,
+     "pe": 0.01447,
+     "heart_failure": 0.0191,
+     "pneumonia": 0.05993,
+     "upper_gi_bleed": 0.00793,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.04327,
+     "urinary_obstruction": 8e-05,
+     "metabolic_encephalopathy": 0.00372,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.82858
+    }
+   },
+   "leg_pain_swelling|65-79|F": {
+    "n": 433,
+    "p": {
+     "acs": 0.00013,
+     "pe": 0.01816,
+     "heart_failure": 0.10164,
+     "pneumonia": 0.01137,
+     "upper_gi_bleed": 5e-05,
+     "bacterial_meningitis": 2e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 2e-05,
+     "pyelonephritis_urosepsis": 0.01135,
+     "urinary_obstruction": 5e-05,
+     "metabolic_encephalopathy": 0.00016,
+     "iatrogenic_medication_toxicity": 2e-05,
+     "other": 0.85705
+    }
+   },
+   "dizziness|65-79|F": {
+    "n": 585,
+    "p": {
+     "acs": 0.01346,
+     "pe": 0.0051,
+     "heart_failure": 0.02054,
+     "pneumonia": 0.01202,
+     "upper_gi_bleed": 0.01057,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.02223,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00014,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.91594
+    }
+   },
+   "focal_neuro|65-79|F": {
+    "n": 961,
+    "p": {
+     "acs": 0.00106,
+     "pe": 1e-05,
+     "heart_failure": 4e-05,
+     "pneumonia": 0.00726,
+     "upper_gi_bleed": 0.00103,
+     "bacterial_meningitis": 0.00103,
+     "hsv_encephalitis": 0.00102,
+     "non_hsv_temporal_encephalitis": 0.00106,
+     "pyelonephritis_urosepsis": 0.00627,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.00216,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.97906
+    }
+   },
+   "skin_wound|65-79|M": {
+    "n": 550,
+    "p": {
+     "acs": 0.00353,
+     "pe": 1e-05,
+     "heart_failure": 0.00717,
+     "pneumonia": 0.00711,
+     "upper_gi_bleed": 0.00181,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 1e-05,
+     "pyelonephritis_urosepsis": 0.00193,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 3e-05,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.9784
+    }
+   },
+   "abdominal_pain|65-79|M": {
+    "n": 2169,
+    "p": {
+     "acs": 0.00734,
+     "pe": 0.00504,
+     "heart_failure": 0.0092,
+     "pneumonia": 0.00921,
+     "upper_gi_bleed": 0.01197,
+     "bacterial_meningitis": 0.00046,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01478,
+     "urinary_obstruction": 0.0078,
+     "metabolic_encephalopathy": 0.00092,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.93327
+    }
+   },
+   "focal_neuro|65-79|M": {
+    "n": 1012,
+    "p": {
+     "acs": 0.00295,
+     "pe": 1e-05,
+     "heart_failure": 0.00197,
+     "pneumonia": 0.004,
+     "upper_gi_bleed": 1e-05,
+     "bacterial_meningitis": 1e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00101,
+     "pyelonephritis_urosepsis": 0.00596,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.0069,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.97719
+    }
+   },
+   "gi_bleed|65-79|M": {
+    "n": 750,
+    "p": {
+     "acs": 0.00133,
+     "pe": 0.00264,
+     "heart_failure": 0.0027,
+     "pneumonia": 0.0054,
+     "upper_gi_bleed": 0.25157,
+     "bacterial_meningitis": 1e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.0001,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.00134,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.73491
+    }
+   },
+   "fever|65-79|M": {
+    "n": 1214,
+    "p": {
+     "acs": 0.00164,
+     "pe": 0.00329,
+     "heart_failure": 0.00657,
+     "pneumonia": 0.15206,
+     "upper_gi_bleed": 0.00083,
+     "bacterial_meningitis": 0.00083,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00082,
+     "pyelonephritis_urosepsis": 0.09299,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.00083,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.74012
+    }
+   },
+   "back_pain|65-79|M": {
+    "n": 351,
+    "p": {
+     "acs": 0.01664,
+     "pe": 0.02748,
+     "heart_failure": 0.00323,
+     "pneumonia": 0.03065,
+     "upper_gi_bleed": 0.00558,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 4e-05,
+     "pyelonephritis_urosepsis": 0.03927,
+     "urinary_obstruction": 0.0084,
+     "metabolic_encephalopathy": 0.00288,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.86583
+    }
+   },
+   "dyspnea|65-79|F": {
+    "n": 2544,
+    "p": {
+     "acs": 0.02082,
+     "pe": 0.03652,
+     "heart_failure": 0.22301,
+     "pneumonia": 0.10198,
+     "upper_gi_bleed": 0.00316,
+     "bacterial_meningitis": 0.00039,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00668,
+     "urinary_obstruction": 0.00039,
+     "metabolic_encephalopathy": 0.0004,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.60665
+    }
+   },
+   "syncope|65-79|M": {
+    "n": 392,
+    "p": {
+     "acs": 0.01519,
+     "pe": 0.01285,
+     "heart_failure": 0.00787,
+     "pneumonia": 0.01794,
+     "upper_gi_bleed": 0.01274,
+     "bacterial_meningitis": 5e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.02031,
+     "urinary_obstruction": 0.00245,
+     "metabolic_encephalopathy": 0.00255,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.90806
+    }
+   },
+   "msk_pain|65-79|F": {
+    "n": 636,
+    "p": {
+     "acs": 0.00928,
+     "pe": 0.00778,
+     "heart_failure": 0.00796,
+     "pneumonia": 0.008,
+     "upper_gi_bleed": 0.00309,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01256,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 3e-05,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.95131
+    }
+   },
+   "chest_pain|65-79|F": {
+    "n": 1301,
+    "p": {
+     "acs": 0.14381,
+     "pe": 0.02465,
+     "heart_failure": 0.07903,
+     "pneumonia": 0.04215,
+     "upper_gi_bleed": 0.00235,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00994,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 1e-05,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.69807
+    }
+   },
+   "urinary|65-79|F": {
+    "n": 307,
+    "p": {
+     "acs": 5e-05,
+     "pe": 0.00041,
+     "heart_failure": 0.00975,
+     "pneumonia": 0.01322,
+     "upper_gi_bleed": 9e-05,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.27654,
+     "urinary_obstruction": 0.0369,
+     "metabolic_encephalopathy": 0.00634,
+     "iatrogenic_medication_toxicity": 2e-05,
+     "other": 0.65667
+    }
+   },
+   "hypotension_shock|65-79|M": {
+    "n": 408,
+    "p": {
+     "acs": 0.04585,
+     "pe": 0.00744,
+     "heart_failure": 0.03159,
+     "pneumonia": 0.05916,
+     "upper_gi_bleed": 0.01703,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.02221,
+     "urinary_obstruction": 0.00239,
+     "metabolic_encephalopathy": 0.00719,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.80715
+    }
+   },
+   "fall_trauma|65-79|M": {
+    "n": 1191,
+    "p": {
+     "acs": 0.005,
+     "pe": 0.00084,
+     "heart_failure": 0.00921,
+     "pneumonia": 0.01589,
+     "upper_gi_bleed": 0.00168,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00083,
+     "pyelonephritis_urosepsis": 0.01269,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.00667,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.94717
+    }
+   },
+   "psych_tox|65-79|F": {
+    "n": 165,
+    "p": {
+     "acs": 8e-05,
+     "pe": 7e-05,
+     "heart_failure": 0.01101,
+     "pneumonia": 0.00676,
+     "upper_gi_bleed": 0.00034,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 2e-05,
+     "pyelonephritis_urosepsis": 0.03299,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.02242,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.92632
+    }
+   },
+   "msk_pain|65-79|M": {
+    "n": 611,
+    "p": {
+     "acs": 0.00489,
+     "pe": 0.00175,
+     "heart_failure": 0.01144,
+     "pneumonia": 0.01783,
+     "upper_gi_bleed": 0.00321,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00671,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 3e-05,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.95413
+    }
+   },
+   "abnormal_labs_imaging|65-79|F": {
+    "n": 1272,
+    "p": {
+     "acs": 0.02978,
+     "pe": 0.01016,
+     "heart_failure": 0.02748,
+     "pneumonia": 0.0119,
+     "upper_gi_bleed": 0.02978,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.02342,
+     "urinary_obstruction": 0.00081,
+     "metabolic_encephalopathy": 0.00238,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.86429
+    }
+   },
+   "weakness_fatigue|65-79|F": {
+    "n": 774,
+    "p": {
+     "acs": 0.00522,
+     "pe": 0.00764,
+     "heart_failure": 0.03364,
+     "pneumonia": 0.03147,
+     "upper_gi_bleed": 0.00653,
+     "bacterial_meningitis": 1e-05,
+     "hsv_encephalitis": 1e-05,
+     "non_hsv_temporal_encephalitis": 0.00259,
+     "pyelonephritis_urosepsis": 0.07439,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.0168,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.82169
+    }
+   },
+   "back_pain|65-79|F": {
+    "n": 422,
+    "p": {
+     "acs": 0.00718,
+     "pe": 0.00723,
+     "heart_failure": 0.01402,
+     "pneumonia": 0.01441,
+     "upper_gi_bleed": 0.00016,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 3e-05,
+     "pyelonephritis_urosepsis": 0.03749,
+     "urinary_obstruction": 0.00932,
+     "metabolic_encephalopathy": 0.00016,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.91
+    }
+   },
+   "headache|65-79|F": {
+    "n": 257,
+    "p": {
+     "acs": 0.00372,
+     "pe": 0.00014,
+     "heart_failure": 0.01126,
+     "pneumonia": 0.0119,
+     "upper_gi_bleed": 0.00011,
+     "bacterial_meningitis": 0.00017,
+     "hsv_encephalitis": 7e-05,
+     "non_hsv_temporal_encephalitis": 0.00732,
+     "pyelonephritis_urosepsis": 0.01159,
+     "urinary_obstruction": 4e-05,
+     "metabolic_encephalopathy": 0.00382,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.94987
+    }
+   },
+   "cough_respiratory|65-79|F": {
+    "n": 540,
+    "p": {
+     "acs": 0.00195,
+     "pe": 0.01098,
+     "heart_failure": 0.08623,
+     "pneumonia": 0.23378,
+     "upper_gi_bleed": 0.00011,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.0076,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00367,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.65567
+    }
+   },
+   "urinary|65-79|M": {
+    "n": 569,
+    "p": {
+     "acs": 0.00173,
+     "pe": 0.00363,
+     "heart_failure": 0.0139,
+     "pneumonia": 0.01583,
+     "upper_gi_bleed": 0.00175,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.19428,
+     "urinary_obstruction": 0.06123,
+     "metabolic_encephalopathy": 0.00691,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.70073
+    }
+   },
+   "palpitations_arrhythmia|65-79|F": {
+    "n": 380,
+    "p": {
+     "acs": 0.03597,
+     "pe": 0.00809,
+     "heart_failure": 0.05746,
+     "pneumonia": 0.01876,
+     "upper_gi_bleed": 0.00515,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01284,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00512,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.85661
+    }
+   },
+   "psych_tox|65-79|M": {
+    "n": 162,
+    "p": {
+     "acs": 8e-05,
+     "pe": 0.00557,
+     "heart_failure": 0.01668,
+     "pneumonia": 0.04533,
+     "upper_gi_bleed": 0.00584,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.00552,
+     "pyelonephritis_urosepsis": 0.00606,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.01729,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.89763
+    }
+   },
+   "leg_pain_swelling|65-79|M": {
+    "n": 444,
+    "p": {
+     "acs": 0.00228,
+     "pe": 0.01126,
+     "heart_failure": 0.11431,
+     "pneumonia": 0.00679,
+     "upper_gi_bleed": 5e-05,
+     "bacterial_meningitis": 2e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 2e-05,
+     "pyelonephritis_urosepsis": 0.00677,
+     "urinary_obstruction": 0.00436,
+     "metabolic_encephalopathy": 0.01093,
+     "iatrogenic_medication_toxicity": 0.00217,
+     "other": 0.84105
+    }
+   },
+   "nausea_vomiting_diarrhea|65-79|F": {
+    "n": 952,
+    "p": {
+     "acs": 0.00731,
+     "pe": 0.00725,
+     "heart_failure": 0.01156,
+     "pneumonia": 0.02007,
+     "upper_gi_bleed": 0.0087,
+     "bacterial_meningitis": 0.00104,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.02941,
+     "urinary_obstruction": 0.00314,
+     "metabolic_encephalopathy": 8e-05,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.91143
+    }
+   },
+   "seizure|65-79|F": {
+    "n": 184,
+    "p": {
+     "acs": 0.00517,
+     "pe": 0.00011,
+     "heart_failure": 4e-05,
+     "pneumonia": 0.01138,
+     "upper_gi_bleed": 0.00016,
+     "bacterial_meningitis": 0.0001,
+     "hsv_encephalitis": 0.00515,
+     "non_hsv_temporal_encephalitis": 0.0001,
+     "pyelonephritis_urosepsis": 0.02567,
+     "urinary_obstruction": 5e-05,
+     "metabolic_encephalopathy": 0.01531,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.93677
+    }
+   },
+   "headache|65-79|M": {
+    "n": 158,
+    "p": {
+     "acs": 0.00018,
+     "pe": 0.00584,
+     "heart_failure": 0.00067,
+     "pneumonia": 0.02414,
+     "upper_gi_bleed": 0.00579,
+     "bacterial_meningitis": 0.00588,
+     "hsv_encephalitis": 0.0001,
+     "non_hsv_temporal_encephalitis": 0.00016,
+     "pyelonephritis_urosepsis": 0.00118,
+     "urinary_obstruction": 5e-05,
+     "metabolic_encephalopathy": 0.00594,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.95008
+    }
+   },
+   "seizure|65-79|M": {
+    "n": 157,
+    "p": {
+     "acs": 0.00596,
+     "pe": 0.00012,
+     "heart_failure": 4e-05,
+     "pneumonia": 0.04136,
+     "upper_gi_bleed": 0.00019,
+     "bacterial_meningitis": 0.00011,
+     "hsv_encephalitis": 0.00593,
+     "non_hsv_temporal_encephalitis": 0.00011,
+     "pyelonephritis_urosepsis": 0.01264,
+     "urinary_obstruction": 0.00571,
+     "metabolic_encephalopathy": 0.00069,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.92713
+    }
+   },
+   "dyspnea|80+|F": {
+    "n": 2310,
+    "p": {
+     "acs": 0.02334,
+     "pe": 0.02688,
+     "heart_failure": 0.36172,
+     "pneumonia": 0.11994,
+     "upper_gi_bleed": 0.00261,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01551,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00387,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.44612
+    }
+   },
+   "palpitations_arrhythmia|80+|F": {
+    "n": 370,
+    "p": {
+     "acs": 0.02151,
+     "pe": 0.01343,
+     "heart_failure": 0.09483,
+     "pneumonia": 0.02437,
+     "upper_gi_bleed": 0.00015,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01317,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00525,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.82729
+    }
+   },
+   "altered_mental_status|80+|F": {
+    "n": 1378,
+    "p": {
+     "acs": 0.00364,
+     "pe": 0.00147,
+     "heart_failure": 0.02456,
+     "pneumonia": 0.07751,
+     "upper_gi_bleed": 0.00364,
+     "bacterial_meningitis": 2e-05,
+     "hsv_encephalitis": 0.00217,
+     "non_hsv_temporal_encephalitis": 0.00217,
+     "pyelonephritis_urosepsis": 0.12972,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.08217,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.67294
+    }
+   },
+   "abnormal_labs_imaging|80+|M": {
+    "n": 698,
+    "p": {
+     "acs": 0.03408,
+     "pe": 0.00296,
+     "heart_failure": 0.04248,
+     "pneumonia": 0.03534,
+     "upper_gi_bleed": 0.03408,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.03101,
+     "urinary_obstruction": 0.00284,
+     "metabolic_encephalopathy": 0.0029,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.8143
+    }
+   },
+   "fall_trauma|80+|F": {
+    "n": 2521,
+    "p": {
+     "acs": 0.00396,
+     "pe": 0.0004,
+     "heart_failure": 0.01384,
+     "pneumonia": 0.01663,
+     "upper_gi_bleed": 0.00316,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.03989,
+     "urinary_obstruction": 0.0004,
+     "metabolic_encephalopathy": 0.00279,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.91894
+    }
+   },
+   "chest_pain|80+|F": {
+    "n": 1017,
+    "p": {
+     "acs": 0.13208,
+     "pe": 0.01115,
+     "heart_failure": 0.13828,
+     "pneumonia": 0.02862,
+     "upper_gi_bleed": 0.00395,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01363,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00194,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.67034
+    }
+   },
+   "focal_neuro|80+|F": {
+    "n": 1007,
+    "p": {
+     "acs": 0.00491,
+     "pe": 0.00098,
+     "heart_failure": 0.00393,
+     "pneumonia": 0.00986,
+     "upper_gi_bleed": 0.00098,
+     "bacterial_meningitis": 1e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 4e-05,
+     "pyelonephritis_urosepsis": 0.02254,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.00985,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.9469
+    }
+   },
+   "dyspnea|80+|M": {
+    "n": 1632,
+    "p": {
+     "acs": 0.03413,
+     "pe": 0.01188,
+     "heart_failure": 0.33583,
+     "pneumonia": 0.17159,
+     "upper_gi_bleed": 0.00369,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00492,
+     "urinary_obstruction": 0.00061,
+     "metabolic_encephalopathy": 0.00183,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.4355
+    }
+   },
+   "other_complaint|80+|F": {
+    "n": 1735,
+    "p": {
+     "acs": 0.04417,
+     "pe": 0.01614,
+     "heart_failure": 0.04294,
+     "pneumonia": 0.04251,
+     "upper_gi_bleed": 0.00405,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 1e-05,
+     "pyelonephritis_urosepsis": 0.03321,
+     "urinary_obstruction": 0.00172,
+     "metabolic_encephalopathy": 0.00862,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.80663
+    }
+   },
+   "fever|80+|F": {
+    "n": 452,
+    "p": {
+     "acs": 5e-05,
+     "pe": 0.00226,
+     "heart_failure": 0.01506,
+     "pneumonia": 0.18145,
+     "upper_gi_bleed": 5e-05,
+     "bacterial_meningitis": 4e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 1e-05,
+     "pyelonephritis_urosepsis": 0.15625,
+     "urinary_obstruction": 4e-05,
+     "metabolic_encephalopathy": 0.0043,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.64049
+    }
+   },
+   "abdominal_pain|80+|F": {
+    "n": 1512,
+    "p": {
+     "acs": 0.00657,
+     "pe": 0.00329,
+     "heart_failure": 0.01641,
+     "pneumonia": 0.01839,
+     "upper_gi_bleed": 0.01515,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.04593,
+     "urinary_obstruction": 0.00723,
+     "metabolic_encephalopathy": 0.00197,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.88506
+    }
+   },
+   "headache|80+|F": {
+    "n": 128,
+    "p": {
+     "acs": 0.01373,
+     "pe": 0.00026,
+     "heart_failure": 0.01432,
+     "pneumonia": 0.03579,
+     "upper_gi_bleed": 0.00021,
+     "bacterial_meningitis": 0.00032,
+     "hsv_encephalitis": 0.00013,
+     "non_hsv_temporal_encephalitis": 0.00019,
+     "pyelonephritis_urosepsis": 0.0352,
+     "urinary_obstruction": 7e-05,
+     "metabolic_encephalopathy": 0.00714,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.89266
+    }
+   },
+   "nausea_vomiting_diarrhea|80+|M": {
+    "n": 323,
+    "p": {
+     "acs": 0.00906,
+     "pe": 0.00306,
+     "heart_failure": 0.02984,
+     "pneumonia": 0.05106,
+     "upper_gi_bleed": 0.03048,
+     "bacterial_meningitis": 3e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.03087,
+     "urinary_obstruction": 0.00306,
+     "metabolic_encephalopathy": 0.00896,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.83357
+    }
+   },
+   "seizure|80+|F": {
+    "n": 113,
+    "p": {
+     "acs": 0.00793,
+     "pe": 0.00017,
+     "heart_failure": 6e-05,
+     "pneumonia": 0.04001,
+     "upper_gi_bleed": 0.00777,
+     "bacterial_meningitis": 0.01519,
+     "hsv_encephalitis": 0.0079,
+     "non_hsv_temporal_encephalitis": 0.00015,
+     "pyelonephritis_urosepsis": 0.03186,
+     "urinary_obstruction": 8e-05,
+     "metabolic_encephalopathy": 0.01596,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.87294
+    }
+   },
+   "gi_bleed|80+|F": {
+    "n": 562,
+    "p": {
+     "acs": 0.00348,
+     "pe": 0.00177,
+     "heart_failure": 0.01044,
+     "pneumonia": 0.00715,
+     "upper_gi_bleed": 0.21943,
+     "bacterial_meningitis": 1e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.007,
+     "urinary_obstruction": 2e-05,
+     "metabolic_encephalopathy": 0.00178,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.74893
+    }
+   },
+   "dizziness|80+|F": {
+    "n": 397,
+    "p": {
+     "acs": 0.00754,
+     "pe": 0.0074,
+     "heart_failure": 0.04179,
+     "pneumonia": 0.01024,
+     "upper_gi_bleed": 0.01054,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.05383,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.0098,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.85886
+    }
+   },
+   "msk_pain|80+|F": {
+    "n": 631,
+    "p": {
+     "acs": 0.00474,
+     "pe": 0.0063,
+     "heart_failure": 0.02953,
+     "pneumonia": 0.01114,
+     "upper_gi_bleed": 4e-05,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.02955,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.0031,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.9156
+    }
+   },
+   "other_complaint|80+|M": {
+    "n": 1409,
+    "p": {
+     "acs": 0.03955,
+     "pe": 0.00932,
+     "heart_failure": 0.04083,
+     "pneumonia": 0.06481,
+     "upper_gi_bleed": 0.01057,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0007,
+     "non_hsv_temporal_encephalitis": 1e-05,
+     "pyelonephritis_urosepsis": 0.02049,
+     "urinary_obstruction": 0.00072,
+     "metabolic_encephalopathy": 0.00639,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.8066
+    }
+   },
+   "fall_trauma|80+|M": {
+    "n": 1291,
+    "p": {
+     "acs": 0.00767,
+     "pe": 0.00154,
+     "heart_failure": 0.0169,
+     "pneumonia": 0.03146,
+     "upper_gi_bleed": 0.00232,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.0285,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.00464,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.90696
+    }
+   },
+   "altered_mental_status|80+|M": {
+    "n": 898,
+    "p": {
+     "acs": 0.00663,
+     "pe": 0.00115,
+     "heart_failure": 0.04067,
+     "pneumonia": 0.13219,
+     "upper_gi_bleed": 0.00227,
+     "bacterial_meningitis": 0.00221,
+     "hsv_encephalitis": 3e-05,
+     "non_hsv_temporal_encephalitis": 3e-05,
+     "pyelonephritis_urosepsis": 0.07772,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.06958,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.6675
+    }
+   },
+   "syncope|80+|F": {
+    "n": 313,
+    "p": {
+     "acs": 0.0218,
+     "pe": 0.0129,
+     "heart_failure": 0.01574,
+     "pneumonia": 0.01919,
+     "upper_gi_bleed": 0.00375,
+     "bacterial_meningitis": 6e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.04314,
+     "urinary_obstruction": 3e-05,
+     "metabolic_encephalopathy": 0.00616,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.87724
+    }
+   },
+   "abnormal_labs_imaging|80+|F": {
+    "n": 853,
+    "p": {
+     "acs": 0.04636,
+     "pe": 0.00472,
+     "heart_failure": 0.04296,
+     "pneumonia": 0.02792,
+     "upper_gi_bleed": 0.04063,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.02092,
+     "urinary_obstruction": 0.00119,
+     "metabolic_encephalopathy": 0.00467,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.81061
+    }
+   },
+   "chest_pain|80+|M": {
+    "n": 840,
+    "p": {
+     "acs": 0.23368,
+     "pe": 0.0146,
+     "heart_failure": 0.09232,
+     "pneumonia": 0.05544,
+     "upper_gi_bleed": 0.01174,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.0083,
+     "urinary_obstruction": 0.00117,
+     "metabolic_encephalopathy": 2e-05,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.58273
+    }
+   },
+   "abdominal_pain|80+|M": {
+    "n": 893,
+    "p": {
+     "acs": 0.00664,
+     "pe": 0.00333,
+     "heart_failure": 0.03191,
+     "pneumonia": 0.02757,
+     "upper_gi_bleed": 0.01119,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.0234,
+     "urinary_obstruction": 0.00337,
+     "metabolic_encephalopathy": 2e-05,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.89257
+    }
+   },
+   "syncope|80+|M": {
+    "n": 273,
+    "p": {
+     "acs": 0.02477,
+     "pe": 0.01125,
+     "heart_failure": 0.00424,
+     "pneumonia": 0.01839,
+     "upper_gi_bleed": 0.01108,
+     "bacterial_meningitis": 7e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.02514,
+     "urinary_obstruction": 3e-05,
+     "metabolic_encephalopathy": 0.00017,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.90485
+    }
+   },
+   "weakness_fatigue|80+|F": {
+    "n": 879,
+    "p": {
+     "acs": 0.00795,
+     "pe": 0.00341,
+     "heart_failure": 0.05418,
+     "pneumonia": 0.05004,
+     "upper_gi_bleed": 0.01133,
+     "bacterial_meningitis": 1e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 6e-05,
+     "pyelonephritis_urosepsis": 0.08461,
+     "urinary_obstruction": 1e-05,
+     "metabolic_encephalopathy": 0.02152,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.76688
+    }
+   },
+   "dizziness|80+|M": {
+    "n": 307,
+    "p": {
+     "acs": 0.01573,
+     "pe": 0.00332,
+     "heart_failure": 0.02271,
+     "pneumonia": 0.02529,
+     "upper_gi_bleed": 0.01956,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.03807,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00638,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.86894
+    }
+   },
+   "back_pain|80+|F": {
+    "n": 318,
+    "p": {
+     "acs": 0.02123,
+     "pe": 0.01241,
+     "heart_failure": 0.03609,
+     "pneumonia": 0.01885,
+     "upper_gi_bleed": 0.00021,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 4e-05,
+     "pyelonephritis_urosepsis": 0.04902,
+     "urinary_obstruction": 0.00035,
+     "metabolic_encephalopathy": 0.00021,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.8616
+    }
+   },
+   "cough_respiratory|80+|F": {
+    "n": 426,
+    "p": {
+     "acs": 0.0002,
+     "pe": 0.00482,
+     "heart_failure": 0.11948,
+     "pneumonia": 0.31147,
+     "upper_gi_bleed": 0.00238,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.02748,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00461,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.52954
+    }
+   },
+   "psych_tox|80+|F": {
+    "n": 49,
+    "p": {
+     "acs": 0.0147,
+     "pe": 0.00019,
+     "heart_failure": 0.00053,
+     "pneumonia": 0.00362,
+     "upper_gi_bleed": 0.00092,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 6e-05,
+     "pyelonephritis_urosepsis": 0.04496,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.04561,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.88941
+    }
+   },
+   "nausea_vomiting_diarrhea|80+|F": {
+    "n": 703,
+    "p": {
+     "acs": 0.01122,
+     "pe": 0.00284,
+     "heart_failure": 0.03214,
+     "pneumonia": 0.03529,
+     "upper_gi_bleed": 0.02414,
+     "bacterial_meningitis": 1e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.04646,
+     "urinary_obstruction": 0.00422,
+     "metabolic_encephalopathy": 0.00425,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.83944
+    }
+   },
+   "palpitations_arrhythmia|80+|M": {
+    "n": 270,
+    "p": {
+     "acs": 0.00824,
+     "pe": 0.01461,
+     "heart_failure": 0.05512,
+     "pneumonia": 0.03967,
+     "upper_gi_bleed": 0.0071,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00047,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00017,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.87463
+    }
+   },
+   "leg_pain_swelling|80+|M": {
+    "n": 229,
+    "p": {
+     "acs": 0.00425,
+     "pe": 0.0009,
+     "heart_failure": 0.19695,
+     "pneumonia": 0.02069,
+     "upper_gi_bleed": 0.00411,
+     "bacterial_meningitis": 3e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 3e-05,
+     "pyelonephritis_urosepsis": 0.00057,
+     "urinary_obstruction": 9e-05,
+     "metabolic_encephalopathy": 0.0043,
+     "iatrogenic_medication_toxicity": 3e-05,
+     "other": 0.76805
+    }
+   },
+   "cough_respiratory|80+|M": {
+    "n": 339,
+    "p": {
+     "acs": 0.01975,
+     "pe": 0.00599,
+     "heart_failure": 0.07323,
+     "pneumonia": 0.35352,
+     "upper_gi_bleed": 0.00017,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.01743,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00015,
+     "iatrogenic_medication_toxicity": 2e-05,
+     "other": 0.52974
+    }
+   },
+   "hypotension_shock|80+|F": {
+    "n": 201,
+    "p": {
+     "acs": 0.04354,
+     "pe": 0.0144,
+     "heart_failure": 0.03855,
+     "pneumonia": 0.07385,
+     "upper_gi_bleed": 0.01489,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.02039,
+     "urinary_obstruction": 0.0001,
+     "metabolic_encephalopathy": 0.00487,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.78941
+    }
+   },
+   "msk_pain|80+|M": {
+    "n": 320,
+    "p": {
+     "acs": 0.00614,
+     "pe": 0.00619,
+     "heart_failure": 0.03006,
+     "pneumonia": 0.02721,
+     "upper_gi_bleed": 0.00302,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00658,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.00299,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.91782
+    }
+   },
+   "focal_neuro|80+|M": {
+    "n": 742,
+    "p": {
+     "acs": 0.00268,
+     "pe": 1e-05,
+     "heart_failure": 0.00136,
+     "pneumonia": 0.0146,
+     "upper_gi_bleed": 1e-05,
+     "bacterial_meningitis": 1e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 5e-05,
+     "pyelonephritis_urosepsis": 0.00938,
+     "urinary_obstruction": 0.00132,
+     "metabolic_encephalopathy": 0.00803,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.96255
+    }
+   },
+   "gi_bleed|80+|M": {
+    "n": 470,
+    "p": {
+     "acs": 0.00209,
+     "pe": 6e-05,
+     "heart_failure": 0.00424,
+     "pneumonia": 0.00849,
+     "upper_gi_bleed": 0.22389,
+     "bacterial_meningitis": 1e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.00832,
+     "urinary_obstruction": 0.00206,
+     "metabolic_encephalopathy": 0.00211,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.74873
+    }
+   },
+   "urinary|80+|M": {
+    "n": 406,
+    "p": {
+     "acs": 4e-05,
+     "pe": 0.00267,
+     "heart_failure": 0.01453,
+     "pneumonia": 0.01484,
+     "upper_gi_bleed": 7e-05,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.14185,
+     "urinary_obstruction": 0.01894,
+     "metabolic_encephalopathy": 0.00486,
+     "iatrogenic_medication_toxicity": 2e-05,
+     "other": 0.80218
+    }
+   },
+   "leg_pain_swelling|80+|F": {
+    "n": 384,
+    "p": {
+     "acs": 0.01005,
+     "pe": 0.00798,
+     "heart_failure": 0.18327,
+     "pneumonia": 0.01028,
+     "upper_gi_bleed": 0.00253,
+     "bacterial_meningitis": 2e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 2e-05,
+     "pyelonephritis_urosepsis": 0.01521,
+     "urinary_obstruction": 0.00253,
+     "metabolic_encephalopathy": 0.00265,
+     "iatrogenic_medication_toxicity": 2e-05,
+     "other": 0.76546
+    }
+   },
+   "skin_wound|80+|M": {
+    "n": 216,
+    "p": {
+     "acs": 5e-05,
+     "pe": 2e-05,
+     "heart_failure": 0.01307,
+     "pneumonia": 0.00022,
+     "upper_gi_bleed": 0.00013,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 2e-05,
+     "pyelonephritis_urosepsis": 0.00042,
+     "urinary_obstruction": 0.00426,
+     "metabolic_encephalopathy": 0.0043,
+     "iatrogenic_medication_toxicity": 2e-05,
+     "other": 0.97749
+    }
+   },
+   "fever|80+|M": {
+    "n": 498,
+    "p": {
+     "acs": 0.00777,
+     "pe": 0.00206,
+     "heart_failure": 0.01759,
+     "pneumonia": 0.23097,
+     "upper_gi_bleed": 4e-05,
+     "bacterial_meningitis": 4e-05,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 1e-05,
+     "pyelonephritis_urosepsis": 0.09025,
+     "urinary_obstruction": 3e-05,
+     "metabolic_encephalopathy": 0.00199,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.64925
+    }
+   },
+   "weakness_fatigue|80+|M": {
+    "n": 734,
+    "p": {
+     "acs": 0.01743,
+     "pe": 0.00141,
+     "heart_failure": 0.06592,
+     "pneumonia": 0.12332,
+     "upper_gi_bleed": 0.01749,
+     "bacterial_meningitis": 0.00134,
+     "hsv_encephalitis": 1e-05,
+     "non_hsv_temporal_encephalitis": 7e-05,
+     "pyelonephritis_urosepsis": 0.05048,
+     "urinary_obstruction": 0.00266,
+     "metabolic_encephalopathy": 0.01902,
+     "iatrogenic_medication_toxicity": 1e-05,
+     "other": 0.70083
+    }
+   },
+   "skin_wound|80+|F": {
+    "n": 263,
+    "p": {
+     "acs": 4e-05,
+     "pe": 0.00355,
+     "heart_failure": 0.00737,
+     "pneumonia": 0.00372,
+     "upper_gi_bleed": 0.00011,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 2e-05,
+     "pyelonephritis_urosepsis": 0.01095,
+     "urinary_obstruction": 2e-05,
+     "metabolic_encephalopathy": 5e-05,
+     "iatrogenic_medication_toxicity": 2e-05,
+     "other": 0.97416
+    }
+   },
+   "psych_tox|80+|M": {
+    "n": 41,
+    "p": {
+     "acs": 0.00023,
+     "pe": 0.00022,
+     "heart_failure": 0.0006,
+     "pneumonia": 0.02049,
+     "upper_gi_bleed": 0.01744,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 7e-05,
+     "pyelonephritis_urosepsis": 0.06725,
+     "urinary_obstruction": 0.0,
+     "metabolic_encephalopathy": 0.05159,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.84212
+    }
+   },
+   "headache|80+|M": {
+    "n": 51,
+    "p": {
+     "acs": 0.00044,
+     "pe": 0.01463,
+     "heart_failure": 0.01576,
+     "pneumonia": 0.03234,
+     "upper_gi_bleed": 0.00043,
+     "bacterial_meningitis": 0.00066,
+     "hsv_encephalitis": 0.00026,
+     "non_hsv_temporal_encephalitis": 0.00039,
+     "pyelonephritis_urosepsis": 0.01704,
+     "urinary_obstruction": 0.00014,
+     "metabolic_encephalopathy": 0.00081,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.9171
+    }
+   },
+   "back_pain|80+|M": {
+    "n": 160,
+    "p": {
+     "acs": 0.01764,
+     "pe": 0.00663,
+     "heart_failure": 0.02888,
+     "pneumonia": 0.04095,
+     "upper_gi_bleed": 0.0115,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 8e-05,
+     "pyelonephritis_urosepsis": 0.03649,
+     "urinary_obstruction": 0.00621,
+     "metabolic_encephalopathy": 0.00594,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.84567
+    }
+   },
+   "urinary|80+|F": {
+    "n": 219,
+    "p": {
+     "acs": 7e-05,
+     "pe": 0.02149,
+     "heart_failure": 0.01753,
+     "pneumonia": 0.02227,
+     "upper_gi_bleed": 0.00849,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.31979,
+     "urinary_obstruction": 0.02957,
+     "metabolic_encephalopathy": 0.00448,
+     "iatrogenic_medication_toxicity": 0.00421,
+     "other": 0.57209
+    }
+   },
+   "seizure|80+|M": {
+    "n": 60,
+    "p": {
+     "acs": 0.00068,
+     "pe": 0.01277,
+     "heart_failure": 0.0001,
+     "pneumonia": 0.01651,
+     "upper_gi_bleed": 0.00041,
+     "bacterial_meningitis": 0.00025,
+     "hsv_encephalitis": 0.00063,
+     "non_hsv_temporal_encephalitis": 0.00025,
+     "pyelonephritis_urosepsis": 0.02796,
+     "urinary_obstruction": 0.00013,
+     "metabolic_encephalopathy": 0.01403,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.92627
+    }
+   },
+   "hypotension_shock|80+|M": {
+    "n": 240,
+    "p": {
+     "acs": 0.01778,
+     "pe": 0.0084,
+     "heart_failure": 0.02508,
+     "pneumonia": 0.10508,
+     "upper_gi_bleed": 0.02035,
+     "bacterial_meningitis": 0.0,
+     "hsv_encephalitis": 0.0,
+     "non_hsv_temporal_encephalitis": 0.0,
+     "pyelonephritis_urosepsis": 0.03272,
+     "urinary_obstruction": 8e-05,
+     "metabolic_encephalopathy": 0.00029,
+     "iatrogenic_medication_toxicity": 0.0,
+     "other": 0.79023
+    }
+   }
+  }
+ },
+ "coverage": {
+  "admitted_ed_stays": 155539,
+  "complaint_unmatched_fraction": 0.1159
+ }
+}

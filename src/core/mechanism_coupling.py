@@ -56,7 +56,8 @@ def apply_mechanism_coupling(
             for state_slug in coupling_weights
         )
         multiplier = math.exp(max(-0.55, min(0.75, weighted_signal)))
-        adjusted_prior = min(max(hypothesis.prior * multiplier, 0.02), 0.85)
+        # The floor never raises a prior above where it started (small empirical priors stay small).
+        adjusted_prior = min(max(hypothesis.prior * multiplier, min(0.02, hypothesis.prior)), 0.85)
         adjusted.append(hypothesis.model_copy(update={"prior": adjusted_prior}))
     return adjusted
 

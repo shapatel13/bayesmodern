@@ -60,6 +60,8 @@ class Settings(BaseSettings):
     differential_named_display_limit: int = Field(default=5, alias="PRIORI_DIFFERENTIAL_NAMED_DISPLAY_LIMIT")
     differential_low_support_threshold: float = Field(default=0.025, alias="PRIORI_DIFFERENTIAL_LOW_SUPPORT_THRESHOLD")
     mechanism_dag_enabled: bool = Field(default=True, alias="PRIORI_MECHANISM_DAG_ENABLED")
+    # Complaint/age/sex-conditioned priors from MIMIC-IV-ED plus an explicit unlisted-diagnosis class.
+    empirical_priors_enabled: bool = Field(default=False, alias="PRIORI_EMPIRICAL_PRIORS_ENABLED")
     open_world_reasoning_enabled: bool = Field(default=True, alias="PRIORI_OPEN_WORLD_REASONING_ENABLED")
     open_world_expand_uncertain_only: bool = Field(default=True, alias="PRIORI_OPEN_WORLD_EXPAND_UNCERTAIN_ONLY")
     open_world_max_hypotheses: int = Field(default=6, alias="PRIORI_OPEN_WORLD_MAX_HYPOTHESES")

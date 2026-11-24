@@ -97,6 +97,9 @@ class DifferentialResult(BaseModel):
     posterior_mass_top3: float
     posterior_entropy: float = Field(default=0.0, ge=0.0)
     model_note: str
+    # Posterior probability that the diagnosis is none of the ranked entries (None = closed-world mode).
+    unlisted_mass: float | None = Field(default=None, ge=0.0, le=1.0)
+    prior_source: str | None = None
 
 
 class LatentStateDefinition(BaseModel):

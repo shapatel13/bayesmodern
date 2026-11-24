@@ -4,7 +4,7 @@ from collections.abc import Mapping
 
 import numpy as np
 
-from core.bayes import bayes_update, normalize_distribution, shannon_entropy
+from core.bayes import bayes_update, normalize_distribution, probability_to_odds, shannon_entropy
 from core.calibration import classify_calibration
 from core.likelihood_ratios import update_probability_from_evidence
 from core.models import (
@@ -117,7 +117,17 @@ class DifferentialEngine:
         seed: int = 17,
         policy: ReasoningPolicy | str | None = None,
         knowledge_graph: PRIORIXOntology | None = None,
+        include_unlisted: bool = False,
+        prior_source: str | None = None,
     ) -> DifferentialResult:
+        """Rank hypotheses.
+
+        With ``include_unlisted`` the update is multinomial against an explicit reference class "other"
+        (every diagnosis not in ``hypotheses``), whose prior is 1 - sum of the hypotheses' priors and whose
+        likelihood ratio is 1 for every finding. Each named hypothesis scores prior x (product of its LRs) x
+        its contextual adjustments; the LR product is recovered exactly as posterior odds / prior odds from
+        the one-vs-rest update. Named posteriors then sum to 1 - unlisted_mass instead of 1.
+        """
         resolved_policy = get_reasoning_policy(policy) if isinstance(policy, str) or policy is None else policy
         findings_by_key = {finding.key: finding for finding in context.findings}
         raw_posteriors: dict[str, float] = {}
@@ -144,7 +154,21 @@ class DifferentialEngine:
             evidence_against[hypothesis.slug] = [item for item in support if item.direction == "against"]
             coverages[hypothesis.slug] = coverage
 
+        unlisted_mass: float | None = None
+        if include_unlisted:
+            unlisted_prior = max(0.0, 1.0 - sum(hypothesis.prior for hypothesis in hypotheses))
+            scores = {}
+            for hypothesis in hypotheses:
+                one_vs_rest = raw_posteriors[hypothesis.slug] / max(adjustment_factors[hypothesis.slug], 1e-12)
+                lr_product = probability_to_odds(one_vs_rest) / max(probability_to_odds(hypothesis.prior), 1e-12)
+                scores[hypothesis.slug] = hypothesis.prior * lr_product * adjustment_factors[hypothesis.slug]
+            named_total = sum(scores.values())
+            unlisted_mass = unlisted_prior / max(unlisted_prior + named_total, 1e-12)
+            raw_posteriors = scores
         normalized = _apply_explaining_away(normalize_distribution(raw_posteriors), coverages, resolved_policy)
+        named_share = 1.0 - unlisted_mass if unlisted_mass is not None else 1.0
+        if named_share != 1.0:
+            normalized = {slug: value * named_share for slug, value in normalized.items()}
         rng = np.random.default_rng(seed)
         sampled = [
             {
@@ -159,6 +183,11 @@ class DifferentialEngine:
             for _ in range(max(samples, resolved_policy.differential.sample_count))
         ]
         intervals = normalize_sampled_distributions(sampled)
+        if named_share != 1.0:  # intervals are over the named set; rescale to the absolute scale
+            intervals = {
+                slug: ProbabilityInterval(mean=i.mean * named_share, low=i.low * named_share, high=i.high * named_share)
+                for slug, i in intervals.items()
+            }
 
         ranked_entries: list[DifferentialEntry] = []
         for hypothesis in hypotheses:
@@ -192,14 +221,25 @@ class DifferentialEngine:
             )
 
         ranked_entries.sort(key=lambda item: item.posterior, reverse=True)
+        entropy_terms = {entry.slug: entry.posterior for entry in ranked_entries}
+        if unlisted_mass is not None:
+            entropy_terms["__unlisted__"] = unlisted_mass
+        model_note = (
+            f"Hybrid deterministic Bayesian differential with candidate coherence filtering, graph-aware structure, "
+            f"Monte Carlo uncertainty, explaining-away, and reasoning policy `{resolved_policy.version}`."
+        )
+        if unlisted_mass is not None:
+            model_note += (
+                f" Open-world posterior: {unlisted_mass:.0%} of the probability lies outside the listed diagnoses"
+                + (f" (priors: {prior_source})." if prior_source else ".")
+            )
         return DifferentialResult(
             ranked=ranked_entries,
             posterior_mass_top3=sum(entry.posterior for entry in ranked_entries[:3]),
-            posterior_entropy=shannon_entropy({entry.slug: entry.posterior for entry in ranked_entries}),
-            model_note=(
-                f"Hybrid deterministic Bayesian differential with candidate coherence filtering, graph-aware structure, "
-                f"Monte Carlo uncertainty, explaining-away, and reasoning policy `{resolved_policy.version}`."
-            ),
+            posterior_entropy=shannon_entropy(entropy_terms),
+            model_note=model_note,
+            unlisted_mass=unlisted_mass,
+            prior_source=prior_source,
         )
 
     @staticmethod

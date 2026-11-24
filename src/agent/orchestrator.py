@@ -221,6 +221,29 @@ class PRIORIXOrchestrator:
     def analyze_context(self, context, *, policy_version: str | None = None, prompt_template: str | None = None) -> ResearchReport:
         policy: ReasoningPolicy = get_reasoning_policy(policy_version) if policy_version else self.policy
         base_hypotheses = default_hypotheses(context=context)
+        prior_lookup = None
+        if self.settings.empirical_priors_enabled:
+            from evidence.complaints import parse_presentation
+            from evidence.empirical_priors import default_prior_model
+
+            prior_lookup = default_prior_model().lookup(parse_presentation(context.symptoms_free_text or ""))
+
+        def with_priors(hypotheses):
+            if prior_lookup is None:
+                return hypotheses
+            from evidence.empirical_priors import PRIOR_FLOOR
+
+            return [
+                hypothesis.model_copy(
+                    update={"prior": max(prior_lookup.probabilities.get(hypothesis.slug, hypothesis.prior), PRIOR_FLOOR)}
+                )
+                for hypothesis in hypotheses
+            ]
+
+        base_hypotheses = with_priors(base_hypotheses)
+        rank_extras = (
+            {"include_unlisted": True, "prior_source": prior_lookup.describe()} if prior_lookup is not None else {}
+        )
         base_runtime_ontology = augment_priorix_ontology(
             self.base_ontology,
             context=context,
@@ -251,6 +274,7 @@ class PRIORIXOrchestrator:
             seed=self.settings.seed,
             policy=policy,
             knowledge_graph=base_runtime_ontology,
+            **rank_extras,
         )
         open_world_plan = None
         differential = base_differential
@@ -280,7 +304,7 @@ class PRIORIXOrchestrator:
                 enable_dag_refinement=self.settings.mechanism_dag_enabled,
             )
             merged_hypotheses = merge_open_world_hypotheses(
-                default_hypotheses(context=context),
+                with_priors(default_hypotheses(context=context)),
                 open_world_plan,
                 context=context,
             )
@@ -312,6 +336,7 @@ class PRIORIXOrchestrator:
                 seed=self.settings.seed,
                 policy=policy,
                 knowledge_graph=runtime_ontology,
+                **rank_extras,
             )
         dangerous_mass = sum(
             entry.posterior * DISEASE_PROFILES[entry.slug].urgency_weight

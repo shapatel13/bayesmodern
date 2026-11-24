@@ -62,6 +62,23 @@ LR_CATALOG: dict[str, list[HypothesisEvidence]] = {
             provenance_refs=["rule:wells_pe", "mechanism:starter_registry"],
         ),
         HypothesisEvidence(
+            finding_key="ct_pulmonary_embolism",
+            label="CT pulmonary angiogram positive for PE",
+            # PIOPED II (Stein PD et al., NEJM 2006;354:2317-27), CTA alone: sensitivity 83%, specificity 96%.
+            # LR+ = 0.83/0.04 ~ 21, LR- = 0.17/0.96 ~ 0.18; ranges span the reported sensitivity/specificity CIs.
+            lr=LikelihoodRatioRange(
+                positive_lr=20.8,
+                negative_lr=0.18,
+                positive_lr_low=11.0,
+                positive_lr_high=30.0,
+                negative_lr_low=0.11,
+                negative_lr_high=0.26,
+            ),
+            rationale="A CT pulmonary angiogram showing filling defects is the reference imaging test for PE; a "
+            "negative CTPA substantially lowers, but does not exclude, PE.",
+            provenance_refs=["study:pioped_ii_stein_2006_nejm"],
+        ),
+        HypothesisEvidence(
             finding_key="hemodynamic_instability",
             label="Hemodynamic instability",
             lr=LikelihoodRatioRange(positive_lr=1.8, negative_lr=0.82, positive_lr_low=1.2, positive_lr_high=2.5),

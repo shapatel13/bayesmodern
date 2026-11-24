@@ -697,6 +697,45 @@ def _extract_numeric_findings(note_text: str) -> tuple[dict[str, ClinicalFinding
     return findings, numeric_values, units
 
 
+_IMAGING_SENTENCE_SPLIT = re.compile(r"(?<=[.;])\s+|\n+")
+_CTPA_CONTEXT = re.compile(r"\bcta\b|\bctpa\b|ct ?angio|ct pulmonary|pe protocol|\bv/q\b|filling defect")
+_EMBOLUS = re.compile(r"pulmonary embol|\bemboli\b|\bembolus\b|\bpe\b|filling defect|saddle")
+_EMBOLUS_NEGATED = re.compile(
+    r"\b(no|without|negative for|neg for|no evidence of|free of)\b[^.;]{0,60}?"
+    r"(pulmonary embol|\bemboli|\bembolus|\bpe\b|filling defect)"
+)
+_EMBOLUS_ORDERED_ONLY = re.compile(
+    r"(rule out|r/o|evaluate for|eval for|concern for|to assess for)[^.;]{0,40}?(embol|\bpe\b)"
+)
+
+
+def _augment_imaging_findings(
+    lowered: str, findings_by_key: dict[str, ClinicalFinding], completed_tests: list[str]
+) -> None:
+    """Read CT pulmonary angiogram results as evidence (positive or negative), not just as tests done.
+
+    A sentence counts only if it names the imaging test (or a filling defect) together with an embolus, so a
+    'history of PE' in the past medical history is not mistaken for a result; 'rule out PE' is an order, not a
+    result, and is skipped.
+    """
+    states: list[bool] = []
+    for sentence in _IMAGING_SENTENCE_SPLIT.split(lowered):
+        if not (_CTPA_CONTEXT.search(sentence) and _EMBOLUS.search(sentence)):
+            continue
+        if _EMBOLUS_NEGATED.search(sentence):
+            states.append(False)
+        elif _EMBOLUS_ORDERED_ONLY.search(sentence):
+            continue
+        else:
+            states.append(True)
+    if not states:
+        return
+    findings_by_key["ct_pulmonary_embolism"] = ClinicalFinding(
+        key="ct_pulmonary_embolism", label="CT pulmonary angiogram positive for PE", present=any(states)
+    )
+    completed_tests.append("cta_pe")
+
+
 def _keyword_extract_context(case_id: str, note_text: str) -> ClinicalDecisionContext:
     lowered = note_text.lower()
     findings_by_key: dict[str, ClinicalFinding] = {}
@@ -720,6 +759,7 @@ def _keyword_extract_context(case_id: str, note_text: str) -> ClinicalDecisionCo
     )
     completed_tests = _extract_completed_tests(lowered)
     _augment_neuroinfectious_findings(lowered, findings_by_key, medications, completed_tests)
+    _augment_imaging_findings(lowered, findings_by_key, completed_tests)
     findings = list(findings_by_key.values())
     age_years = _extract_age(note_text)
     pregnant = any(token in lowered for token in ("pregnant", "pregnancy", "gestation"))
