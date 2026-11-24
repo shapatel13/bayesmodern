@@ -38,3 +38,7 @@ Format: **[status]** item (file:line) - what to check. Status: OPEN until the ow
 
 ## Engineering findings
 - **[OPEN]** From the repo root, `.env` enables live OpenAI calls. Tests that built default Settings were calling OpenAI with their synthetic vignettes. tests/conftest.py now blocks .env and live-LLM variables for all tests. No credentialed data was affected: every evaluation and prior-building path forces the live LLM off. Never run the app on MIMIC text with this .env.
+
+## Price matching (T4)
+- **[OPEN]** src/evidence/data/test_prices_kpwa.json: all 21 tests priced by hand-assigned CPT, then exact CPT lookup. Ambiguous choices: lumbar_puncture uses 62270 (median of 4 rows including an "ER FEE" variant) plus CSF cell count, protein and glucose; csf_autoimmune_panel = 8 x 86255 (panel size assumed); bedside_echo and plr_lvot_vti priced as limited TTE (93308); type_screen = 86900 + 86901 + 86850; cxr = 2-view (71046).
+- **[OPEN]** Actual-workup pricing: keyword -> CPT rules (src/evidence/pricing.py ACTUAL_TEST_PATTERNS) price 66.9% of SDBench test instances; 30.2% stay unpriced (rare names, reviewable locally), 2.9% are non-billable. Actual-workup cost is reported as a lower bound.

@@ -1,0 +1,336 @@
+{
+ "source": "Kaiser Permanente Washington Central Hospital standard charges (CMS price transparency), median Gross Charge per CPT, as used by SDBench",
+ "source_url": "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/health-plan-documents/coverage-information/910511770-central-hospital-standard-charges-wa-en.xlsx",
+ "source_file_sha256": "e038cec6defd67253182d17647f11f0143c00d90390df73d7ccf344c89ca2914",
+ "source_last_modified": "2026-11-20",
+ "retrieved": "2026-11-24",
+ "price_statistic": "median Gross Charge across chargemaster rows with the CPT code (as SDBench)",
+ "clinician_visit_cost_usd": 300,
+ "visit_convention": "visits = information-gathering rounds + 1 (opening encounter charged), per SDBench harness (sdbench/harness/harness.py: num_rounds_for_cost = num_test_rounds + 1)",
+ "tests": {
+  "ecg": {
+   "cpt_lines": [
+    {
+     "cpt": "93005",
+     "quantity": 1,
+     "matched_description": "EKG 12 LEAD TRACING ONLY, FAC FEE",
+     "unit_price_usd": 68.59
+    }
+   ],
+   "price_usd": 68.59,
+   "match_method": "manual_cpt",
+   "unmatched": [],
+   "provenance": "sourced"
+  },
+  "hs_troponin": {
+   "cpt_lines": [
+    {
+     "cpt": "84484",
+     "quantity": 1,
+     "matched_description": "TROPONIN ANALYTE CHEMISTRY",
+     "unit_price_usd": 43.32
+    }
+   ],
+   "price_usd": 43.32,
+   "match_method": "manual_cpt",
+   "unmatched": [],
+   "provenance": "sourced"
+  },
+  "d_dimer": {
+   "cpt_lines": [
+    {
+     "cpt": "85379",
+     "quantity": 1,
+     "matched_description": "FIBRIN (FDPD) D-DIMER QUANTIATIVE",
+     "unit_price_usd": 35.37
+    }
+   ],
+   "price_usd": 35.37,
+   "match_method": "manual_cpt",
+   "unmatched": [],
+   "provenance": "sourced"
+  },
+  "cta_pe": {
+   "cpt_lines": [
+    {
+     "cpt": "71275",
+     "quantity": 1,
+     "matched_description": "CT ANGIOGRAPHY,",
+     "unit_price_usd": 869.89
+    }
+   ],
+   "price_usd": 869.89,
+   "match_method": "manual_cpt",
+   "unmatched": [],
+   "provenance": "sourced"
+  },
+  "cxr": {
+   "cpt_lines": [
+    {
+     "cpt": "71046",
+     "quantity": 1,
+     "matched_description": "RADIOLOGIC EXAM, CHEST; 2 VIEWS",
+     "unit_price_usd": 99.88
+    }
+   ],
+   "price_usd": 99.88,
+   "match_method": "manual_cpt",
+   "unmatched": [],
+   "provenance": "sourced"
+  },
+  "bnp": {
+   "cpt_lines": [
+    {
+     "cpt": "83880",
+     "quantity": 1,
+     "matched_description": "NATRIURETIC PEPTIDE",
+     "unit_price_usd": 136.43
+    }
+   ],
+   "price_usd": 136.43,
+   "match_method": "manual_cpt",
+   "unmatched": [],
+   "provenance": "sourced"
+  },
+  "cbc": {
+   "cpt_lines": [
+    {
+     "cpt": "85025",
+     "quantity": 1,
+     "matched_description": "BLOOD COUNT HEMOGRAM & PLATELETS AUTO WB",
+     "unit_price_usd": 27.0
+    }
+   ],
+   "price_usd": 27.0,
+   "match_method": "manual_cpt",
+   "unmatched": [],
+   "provenance": "sourced"
+  },
+  "pt_inr": {
+   "cpt_lines": [
+    {
+     "cpt": "85610",
+     "quantity": 1,
+     "matched_description": "PROTHROMBIN TIME",
+     "unit_price_usd": 38.35
+    }
+   ],
+   "price_usd": 38.35,
+   "match_method": "manual_cpt",
+   "unmatched": [],
+   "provenance": "sourced"
+  },
+  "type_screen": {
+   "cpt_lines": [
+    {
+     "cpt": "86900",
+     "quantity": 1,
+     "matched_description": "BLOOD TYPING ABO",
+     "unit_price_usd": 59.2
+    },
+    {
+     "cpt": "86901",
+     "quantity": 1,
+     "matched_description": "BLOOD TYPING RH (D)",
+     "unit_price_usd": 10.39
+    },
+    {
+     "cpt": "86850",
+     "quantity": 1,
+     "matched_description": "ANTIBODY SCREEN RBC EA SERUM TECHNIQUE",
+     "unit_price_usd": 54.08
+    }
+   ],
+   "price_usd": 123.67,
+   "match_method": "manual_cpt",
+   "unmatched": [],
+   "provenance": "sourced"
+  },
+  "upper_endoscopy": {
+   "cpt_lines": [
+    {
+     "cpt": "43235",
+     "quantity": 1,
+     "matched_description": "HB ENDOSCOPY UGI W/WO CLCT SPEC",
+     "unit_price_usd": 1562.38
+    }
+   ],
+   "price_usd": 1562.38,
+   "match_method": "manual_cpt",
+   "unmatched": [],
+   "provenance": "sourced"
+  },
+  "bedside_echo": {
+   "cpt_lines": [
+    {
+     "cpt": "93308",
+     "quantity": 1,
+     "matched_description": "ECHO LTD STUDY",
+     "unit_price_usd": 371.86
+    }
+   ],
+   "price_usd": 371.86,
+   "match_method": "manual_cpt",
+   "unmatched": [],
+   "provenance": "sourced"
+  },
+  "plr_lvot_vti": {
+   "cpt_lines": [
+    {
+     "cpt": "93308",
+     "quantity": 1,
+     "matched_description": "ECHO LTD STUDY",
+     "unit_price_usd": 371.86
+    }
+   ],
+   "price_usd": 371.86,
+   "match_method": "manual_cpt",
+   "unmatched": [],
+   "provenance": "sourced"
+  },
+  "repeat_hemoglobin": {
+   "cpt_lines": [
+    {
+     "cpt": "85018",
+     "quantity": 1,
+     "matched_description": "BLOOD COUNT HEMOGLOBIN",
+     "unit_price_usd": 8.23
+    }
+   ],
+   "price_usd": 8.23,
+   "match_method": "manual_cpt",
+   "unmatched": [],
+   "provenance": "sourced"
+  },
+  "repeat_hsv_pcr_csf": {
+   "cpt_lines": [
+    {
+     "cpt": "87529",
+     "quantity": 1,
+     "matched_description": "INFECT ANTIGEN DETECT/DNA, HS",
+     "unit_price_usd": 121.93
+    }
+   ],
+   "price_usd": 121.93,
+   "match_method": "manual_cpt",
+   "unmatched": [],
+   "provenance": "sourced"
+  },
+  "csf_autoimmune_panel": {
+   "cpt_lines": [
+    {
+     "cpt": "86255",
+     "quantity": 8,
+     "matched_description": "LAB TEST, 86255",
+     "unit_price_usd": 75.9
+    }
+   ],
+   "price_usd": 607.2,
+   "match_method": "manual_cpt",
+   "unmatched": [],
+   "provenance": "sourced"
+  },
+  "repeat_creatinine": {
+   "cpt_lines": [
+    {
+     "cpt": "82565",
+     "quantity": 1,
+     "matched_description": "CREATININE",
+     "unit_price_usd": 17.8
+    }
+   ],
+   "price_usd": 17.8,
+   "match_method": "manual_cpt",
+   "unmatched": [],
+   "provenance": "sourced"
+  },
+  "lumbar_puncture": {
+   "cpt_lines": [
+    {
+     "cpt": "62270",
+     "quantity": 1,
+     "matched_description": "DX SPINAL FLUID TAP, ER FEE",
+     "unit_price_usd": 1226.09
+    },
+    {
+     "cpt": "89050",
+     "quantity": 1,
+     "matched_description": "CELL COUNT MISC BODY FLUID EXCEPT BLOOD",
+     "unit_price_usd": 16.4
+    },
+    {
+     "cpt": "84157",
+     "quantity": 1,
+     "matched_description": "PROTEIN TOTL EXCEPT BY REFRACTOMETRY;OTR",
+     "unit_price_usd": 13.89
+    },
+    {
+     "cpt": "82945",
+     "quantity": 1,
+     "matched_description": "GLUCOSE,BODY FLUID,OTHER THAN BLOOD",
+     "unit_price_usd": 13.66
+    }
+   ],
+   "price_usd": 1270.04,
+   "match_method": "manual_cpt",
+   "unmatched": [],
+   "provenance": "sourced"
+  },
+  "blood_cultures": {
+   "cpt_lines": [
+    {
+     "cpt": "87040",
+     "quantity": 2,
+     "matched_description": "CULTURE BACTERIA DEFINITIVE BLOOD",
+     "unit_price_usd": 35.86
+    }
+   ],
+   "price_usd": 71.72,
+   "match_method": "manual_cpt",
+   "unmatched": [],
+   "provenance": "sourced"
+  },
+  "urinalysis": {
+   "cpt_lines": [
+    {
+     "cpt": "81001",
+     "quantity": 1,
+     "matched_description": "URINALYSIS ROUTINE AUTOMATED, W/ MICROSC",
+     "unit_price_usd": 11.02
+    }
+   ],
+   "price_usd": 11.02,
+   "match_method": "manual_cpt",
+   "unmatched": [],
+   "provenance": "sourced"
+  },
+  "renal_bladder_ultrasound": {
+   "cpt_lines": [
+    {
+     "cpt": "76770",
+     "quantity": 1,
+     "matched_description": "ECHOGRAPHY RETROPERITONEAL BSCAN",
+     "unit_price_usd": 323.94
+    }
+   ],
+   "price_usd": 323.94,
+   "match_method": "manual_cpt",
+   "unmatched": [],
+   "provenance": "sourced"
+  },
+  "basic_metabolic_panel": {
+   "cpt_lines": [
+    {
+     "cpt": "80048",
+     "quantity": 1,
+     "matched_description": "METABOLIC PANEL,BASIC",
+     "unit_price_usd": 29.4
+    }
+   ],
+   "price_usd": 29.4,
+   "match_method": "manual_cpt",
+   "unmatched": [],
+   "provenance": "sourced"
+  }
+ }
+}

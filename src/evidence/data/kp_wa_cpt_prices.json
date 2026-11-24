@@ -2,7 +2,7 @@
  "source": "Kaiser Permanente Washington Central Hospital standard charges (CMS price transparency), median Gross Charge per CPT, as used by SDBench",
  "source_url": "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/health-plan-documents/coverage-information/910511770-central-hospital-standard-charges-wa-en.xlsx",
  "source_last_modified": "2026-11-20",
- "built_at": "2026-11-24T18:48:55+00:00",
+ "built_at": "2026-11-24T19:47:37+00:00",
  "clinician_visit_cost_usd": 300,
  "median_gross_charge_by_cpt": {
   "43235": 1562.38,

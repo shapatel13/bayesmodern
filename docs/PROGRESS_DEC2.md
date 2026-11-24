@@ -17,3 +17,8 @@ Branch `dec2-sequential` (from `phase0-stabilize` @ 23472e5). Not pushed.
 
 ## T2 calibration fix (done)
 - 5-fold CV over alpha in {1.0, 0.7, 0.5, 0.3, 0.15} on 324 dev cases: every fold picks alpha = 1, so family damping stays off. Overconfidence is resolved by the multiplier retirement plus the prior mixture: 70-90% gap +0.13 -> +0.026, Brier 0.308 -> 0.288, ECE 0.009 -> 0.005. See docs/T2_calibration.md.
+
+## T4 prices (done)
+- Source: Kaiser Permanente WA Central Hospital standard charges (the file SDBench's costing README names), in gitignored data/external/. SHA-256 e038cec6defd67253182d17647f11f0143c00d90390df73d7ccf344c89ca2914, Last-Modified 2026-11-20, retrieved 2026-11-24.
+- src/evidence/data/test_prices_kpwa.json: 21/21 catalog tests priced (manual CPT, exact lookup, median Gross Charge). Visit convention from SDBench's harness source: $300 x (rounds + 1), opening encounter charged.
+- Engine costs use these prices; the hand-entered costs in cost_catalog.py remain as the fallback when the snapshot is absent. Actual-workup vocabulary: 66.9% of instances priced (docs/T4_workup_vocabulary.md, names with n >= 30 only).
