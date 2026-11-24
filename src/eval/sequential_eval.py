@@ -227,6 +227,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     import os
 
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("dataset", nargs="?", default="sdbench", choices=["sdbench"])
+    parser.add_argument("--lam-grid", nargs="+", type=float, default=None,
+                        help="T8: run the VOI policy over this lambda grid plus baselines (eval/cost_curve.py)")
+    parser.add_argument("--no-baselines", action="store_true")
+    parser.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     parser.add_argument("--root", default=None)
     parser.add_argument("--split", default="train", choices=sorted(SPLIT_GROUPS))
     parser.add_argument("--empirical-priors", action="store_true")
@@ -236,6 +241,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--out", default=None)
     args = parser.parse_args(argv)
+    if args.lam_grid:
+        from eval.cost_curve import main as cost_curve_main
+
+        return cost_curve_main(args)
     if os.getenv("PRIORI_ENABLE_MIMIC", "false").lower() != "true":
         raise SystemExit("SDBench is credentialed MIMIC-derived data. Set PRIORI_ENABLE_MIMIC=true to opt in.")
 

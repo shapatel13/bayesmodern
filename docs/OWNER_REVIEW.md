@@ -52,3 +52,4 @@ Format: **[status]** item (file:line) - what to check. Status: OPEN until the ow
 - **[OPEN]** Estimated, needs sources: BNP >= 100 LR+ 3.2; NT-proBNP < 300 LR 0.11 (assumed equivalent to BNP < 100) and >= 300 LR+ 3.2 (src/evidence/result_lrs.py). MIMIC reports NT-proBNP, so the NT-proBNP rows are the ones actually used on SDBench.
 - **[OPEN]** Not added for lack of a verified source: troponin strata (binary troponin_positive kept), lactate, creatinine and WBC strata, procalcitonin, B-lines, IVC plethora, pulmonary edema on CXR.
 - **[OPEN]** PT/INR is masked ("___") by MIMIC de-identification in discharge summaries, so it never results in SDBench sequential runs.
+- **[OPEN]** MAI-DxO budgeted marker (73.2% at $2,634) from the plan not found on the PhysioNet SDBench page; omitted until a source is verified.

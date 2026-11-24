@@ -32,3 +32,8 @@ Branch `dec2-sequential` (from `phase0-stabilize` @ 23472e5). Not pushed.
 ## T6 result parser (done)
 - src/sequential/result_parser.py + src/evidence/result_lrs.py. Stratum findings replace binary ones for D-dimer (age-adjusted cutoff, unit normalization) and BNP / NT-proBNP; report-text parsers for CXR (venous congestion, cardiomegaly, consolidation, effusion; negation-aware; orders ignored) and echo (LVEF, RV dilation); CTPA reuses the extractor pattern.
 - Verified citations: PIOPED II (CTA alone 83% / 96%, PMID 16738268), Wang 2005 JAMA RCE (PMID 16234501), Stein 2004 D-dimer (PMID 15096330), ADJUST-PE (PMID 24643601), Lessler 2010 testing threshold 1.4% (PMID 20061065). Unverified values are marked `estimated` and listed in OWNER_REVIEW.md. 253 passed.
+
+## T7 VOI policy + T8 runner (code done; full runs NOT yet done)
+- src/sequential/policy.py: accuracy-gain VOI, P(r|d) = LR x q with derived reference rates and sum-to-1 checks, two-step lookahead over the top 5, deterministic tie-breaks; cost = chargemaster price + $300 round.
+- src/eval/cost_curve.py, via `python -m eval.sequential_eval sdbench --lam-grid ...`: VOI over the lambda grid plus baselines (cheapest, entropy, random x10, vignette, actual workup) in a process pool; Wilson / bootstrap CIs; MAI-DxO markers from the verified PhysioNet page only (GPT-5 76.6% at ~$4,240; DxO no budget 80.3% at ~$4,980). The plan's "73.2% at $2,634" marker was not found on that page and is omitted.
+- Smoke test (4 train cases): runs end to end, no errors. Check first: at lambda = 0, VOI committed right after the history & physical on these (out-of-scope) cases. Verify it orders tests on in-scope cases in the full train run.
