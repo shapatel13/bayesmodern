@@ -122,7 +122,7 @@ def test_labs_are_structured_findings_from_admission_values():
 def test_missing_results_policy():
     assert not Gatekeeper(SYNTHETIC_SUMMARY).order("d_dimer").available
     normal = Gatekeeper(SYNTHETIC_SUMMARY, missing="assume_normal").order("d_dimer")
-    assert normal.available and normal.findings[0].present is False
+    assert normal.available and (normal.findings[0].key, normal.findings[0].present) == ("d_dimer_below_cutoff", True)
 
 
 # ----------------------------------------------------------------------------------------- sequential loop

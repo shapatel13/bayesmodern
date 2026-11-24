@@ -13,7 +13,9 @@ from collections.abc import Iterable
 
 FAMILIES: dict[str, tuple[str, ...]] = {
     "congestion": ("elevated_jvp", "leg_edema", "crackles", "orthopnea", "bnp_elevated", "pleural_effusion",
-                   "cardiomegaly", "venous_congestion_signal", "fluid_intolerance_signal"),
+                   "cardiomegaly", "venous_congestion_signal", "fluid_intolerance_signal", "bnp_below_100",
+                   "bnp_100_or_more", "ntprobnp_below_300", "ntprobnp_300_or_more",
+                   "cxr_pulmonary_venous_congestion", "cxr_no_cardiomegaly"),
     "low_forward_flow": ("hemodynamic_instability", "tachycardia", "reduced_ef", "oliguria", "anuria",
                          "elevated_lactate", "cool_extremities", "low_preload_signal"),
     "infection_inflammation": ("fever", "leukocytosis", "purulent_sputum", "lung_opacity", "pyuria",
@@ -27,7 +29,8 @@ FAMILIES: dict[str, tuple[str, ...]] = {
                        "eeg_without_classic_temporal_features"),
     "myocardial_ischemia": ("troponin_positive", "ecg_ischemia", "pressure_chest_pain", "pain_radiation",
                             "diaphoresis"),
-    "venous_thromboembolism": ("ct_pulmonary_embolism", "d_dimer_elevated", "rv_strain", "unilateral_calf_symptoms",
+    "venous_thromboembolism": ("ct_pulmonary_embolism", "d_dimer_elevated", "d_dimer_below_cutoff",
+                               "d_dimer_above_cutoff", "rv_strain", "unilateral_calf_symptoms",
                                "pleuritic_chest_pain", "hemoptysis"),
     "renal_metabolic": ("creatinine_elevated", "hyperkalemia", "hyponatremia", "metabolic_acidosis_signal",
                         "hyperosmolar_state", "hypoosmolar_state", "acyclovir_associated_aki", "suprapubic_fullness"),

@@ -305,7 +305,9 @@ def _cant_miss_cost_exemptions(
     return exempt
 
 
-CANT_MISS_TEST_THRESHOLD = 0.01  # estimated; anchor: CTPA testing threshold ~1.8% in PE decision analyses (verify)
+# Estimated for can't-miss diagnoses in general. Anchor (verified): average CTPA testing threshold 1.4% for suspected
+# PE (Lessler et al., Ann Emerg Med 2010, PMID 20061065); set lower because missed meningitis/HSV are worse.
+CANT_MISS_TEST_THRESHOLD = 0.01
 
 
 def _cant_miss_rule_out_tests(

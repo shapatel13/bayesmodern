@@ -32,6 +32,8 @@ from typing import Any
 
 from datasets.adapters.sdbench import SPLIT_GROUPS, map_diagnosis, resolve_sdbench_file
 from eval.diagnostic_eval import DEFAULT_OUTPUT_ROOT, build_offline_orchestrator
+from evidence.complaints import parse_presentation
+from sequential import result_parser
 from sequential.gatekeeper import Gatekeeper
 from evidence.pricing import CLINICIAN_VISIT_COST, PriceSnapshot, default_price_snapshot
 
@@ -74,6 +76,7 @@ def run_case(orchestrator: Any, record: dict, prices: PriceSnapshot, *, batch_si
                            "gold": gold if status == "in_scope" else None, "label_status": status}
     gatekeeper = Gatekeeper(str(record.get("full_text", "")), missing=missing)
     text = str(record.get("case_summary", ""))
+    age_years = parse_presentation(text).age_years
     structured: dict = {}
     ordered: list[str] = []
     cost = CLINICIAN_VISIT_COST  # the initial visit
@@ -101,14 +104,15 @@ def run_case(orchestrator: Any, record: dict, prices: PriceSnapshot, *, batch_si
             for slug in batch:
                 ordered.append(slug)
                 cost += prices.priorix_test_cost(slug) or 0.0
-                result = gatekeeper.order(slug)
-                if not result.available:
+                result = gatekeeper.act(slug)
+                if not result.available:  # not_in_record: charged, uninformative (LR = 1)
                     unavailable += 1
                     continue
-                for finding in result.findings:
+                parsed, residual = result_parser.parse(result, age_years)
+                for finding in parsed:
                     structured[finding.key] = finding
-                if result.text and not result.findings:
-                    text = f"{text}\n\n{result.text}"
+                if residual:
+                    text = f"{text}\n\n{residual}"
             report = _analyze(orchestrator, case_id, text, structured, ordered)
             trajectory.append({"round": round_index, "cost": round(cost, 2), "tests": list(batch), **_state(report)})
         out.update(trajectory=trajectory, ordered=ordered, unavailable_tests=unavailable, stop_reason=stop_reason)

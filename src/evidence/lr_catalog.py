@@ -76,7 +76,7 @@ LR_CATALOG: dict[str, list[HypothesisEvidence]] = {
             ),
             rationale="A CT pulmonary angiogram showing filling defects is the reference imaging test for PE; a "
             "negative CTPA substantially lowers, but does not exclude, PE.",
-            provenance_refs=["study:pioped_ii_stein_2006_nejm"],
+            provenance_refs=["sourced:pmid:16738268"],  # PIOPED II, CTA alone: sens 83%, spec 96% (verified)
         ),
         HypothesisEvidence(
             finding_key="hemodynamic_instability",
@@ -662,3 +662,10 @@ LR_CATALOG: dict[str, list[HypothesisEvidence]] = {
         ),
     ],
 }
+
+
+# Stratum-specific result LRs (T6), appended per diagnosis; see evidence/result_lrs.py for sources.
+from evidence.result_lrs import RESULT_EVIDENCE as _RESULT_EVIDENCE  # noqa: E402
+
+for _diagnosis, _rows in _RESULT_EVIDENCE.items():
+    LR_CATALOG.setdefault(_diagnosis, []).extend(_rows)

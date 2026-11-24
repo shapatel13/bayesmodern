@@ -23,9 +23,9 @@ Format: **[status]** item (file:line) - what to check. Status: OPEN until the ow
 - **[OPEN]** tests/unit/test_mechanism_dag.py:54 - "bedside_echo in top 3" replaced with "PT/INR, type & screen or EGD in top 3" plus "no neuro-infectious test in top 5".
 
 ## Unverified values
-- **[OPEN]** PIOPED II CTPA LR+ 20.8 / LR- 0.18 (sensitivity 83%, specificity 96%, CTA alone) entered from memory (src/evidence/lr_catalog.py:65). Verify (T6).
+- **[RESOLVED 2026-11-24]** PIOPED II CTPA row verified against PMID 16738268 (CTA alone: sensitivity 83%, specificity 96%; not CTA-CTV). Now tagged `sourced:pmid:16738268`.
 - **[OPEN]** Finding families (10) used for T1/T2 double-counting analysis and damping (src/evidence/finding_families.py:16). Three families were added beyond the plan's seven: myocardial_ischemia, venous_thromboembolism, renal_metabolic.
-- **[OPEN]** Can't-miss rule-out band: for urgency >= 0.9 diagnoses with 1% <= p < 18%, the most sensitive test (largest 1/LR-) is cost-exempt and "worth it now" (src/core/next_best_test.py:308). The 1% threshold is `estimated`, anchored on PE decision analyses putting the CTPA testing threshold near 2%; that citation is not yet verified.
+- **[OPEN]** Can't-miss rule-out band: for urgency >= 0.9 diagnoses with 1% <= p < 18%, the most sensitive test (largest 1/LR-) is cost-exempt and "worth it now" (src/core/next_best_test.py:308). The 1% threshold is `estimated`, anchor verified: average CTPA testing threshold 1.4% (Lessler et al., Ann Emerg Med 2010, PMID 20061065). The 1% value for can't-miss diagnoses in general is still `estimated`.
 - **[OPEN]** Open-world triage: emergent if unstable or critical values; urgent if can't-miss probability >= 10%; expedited if >= 1% (src/core/triage.py:49). Thresholds are `estimated`.
 - **[OPEN]** Two-complaint prior mixture: the prior is an equal mixture of the first two presenting complaints' cells (src/evidence/empirical_priors.py:60). Melena phrasings ("dark/black/maroon/tarry stools") added to the gi_bleed complaint.
 - **[OPEN]** Open-world mode retires the heuristic multipliers (T1/T2 evidence) (src/utils/config.py:70).
@@ -46,3 +46,9 @@ Format: **[status]** item (file:line) - what to check. Status: OPEN until the ow
 ## Synthetic demo cases (T14)
 - **[OPEN]** apps/research_console/demo_cases/*.json: three synthetic cases written from clinical knowledge (no patient record). Please review the wording and results.
 - **[OPEN]** Engine gap shown by demo (b): for hypotensive dyspnea the engine reaches HF ~95% from the history & exam alone and orders BNP/CXR before bedside ultrasound. Standard practice in undifferentiated shock is ultrasound first. Candidate fix after Dec 2: prioritize the shock mechanism clarifier (bedside echo) when hypotension is present.
+
+## Result-parser LRs (T6)
+- Sourced (read from abstracts via NCBI E-utilities on 2026-11-24): D-dimer below/above the age-adjusted cutoff for PE, LR 0.13 / 1.8 (range 1.5-2.5) (PMIDs 15096330, 24643601); BNP < 100 for HF, LR 0.11 (PMID 16234501); CXR pulmonary venous congestion for HF, LR+ 12.0 (PMID 16234501); no cardiomegaly on CXR, LR 0.33 (PMID 16234501).
+- **[OPEN]** Estimated, needs sources: BNP >= 100 LR+ 3.2; NT-proBNP < 300 LR 0.11 (assumed equivalent to BNP < 100) and >= 300 LR+ 3.2 (src/evidence/result_lrs.py). MIMIC reports NT-proBNP, so the NT-proBNP rows are the ones actually used on SDBench.
+- **[OPEN]** Not added for lack of a verified source: troponin strata (binary troponin_positive kept), lactate, creatinine and WBC strata, procalcitonin, B-lines, IVC plethora, pulmonary edema on CXR.
+- **[OPEN]** PT/INR is masked ("___") by MIMIC de-identification in discharge summaries, so it never results in SDBench sequential runs.

@@ -28,3 +28,7 @@ Branch `dec2-sequential` (from `phase0-stabilize` @ 23472e5). Not pushed.
 
 ## T5 deterministic gatekeeper (done)
 - Moved to src/sequential/gatekeeper.py. Actions: `visit` or a test slug; status `resulted` / `not_in_record` (charged, LR = 1). Imaging/procedure reports lose their Indication / History / Clinical information / Reason-for-exam sections. Never returns case-level diagnosis fields. Deterministic. Schema probe in docs/T5_schema.md (key paths, types, counts; headers with n >= 30).
+
+## T6 result parser (done)
+- src/sequential/result_parser.py + src/evidence/result_lrs.py. Stratum findings replace binary ones for D-dimer (age-adjusted cutoff, unit normalization) and BNP / NT-proBNP; report-text parsers for CXR (venous congestion, cardiomegaly, consolidation, effusion; negation-aware; orders ignored) and echo (LVEF, RV dilation); CTPA reuses the extractor pattern.
+- Verified citations: PIOPED II (CTA alone 83% / 96%, PMID 16738268), Wang 2005 JAMA RCE (PMID 16234501), Stein 2004 D-dimer (PMID 15096330), ADJUST-PE (PMID 24643601), Lessler 2010 testing threshold 1.4% (PMID 20061065). Unverified values are marked `estimated` and listed in OWNER_REVIEW.md. 253 passed.

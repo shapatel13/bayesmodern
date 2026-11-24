@@ -113,6 +113,7 @@ class Revealed:
     available: bool
     text: str = ""
     findings: list[ClinicalFinding] = field(default_factory=list)
+    values: dict[str, float] = field(default_factory=dict)  # raw numeric results for the result parser
 
     @property
     def status(self) -> str:
@@ -174,8 +175,8 @@ class Gatekeeper:
     def _assume_normal(self, test: str) -> Revealed:
         normal = {
             "hs_troponin": [_finding("troponin_positive", "Troponin positive", False)],
-            "bnp": [_finding("bnp_elevated", "BNP elevated", False)],
-            "d_dimer": [_finding("d_dimer_elevated", "D-dimer elevated", False)],
+            "bnp": [_finding("ntprobnp_below_300", "NT-proBNP < 300 pg/mL", True)],
+            "d_dimer": [_finding("d_dimer_below_cutoff", "D-dimer below (age-adjusted) cutoff", True)],
             "cbc": [_finding("low_hemoglobin", "Low hemoglobin", False), _finding("leukocytosis", "Leukocytosis", False)],
             "basic_metabolic_panel": [_finding("hyponatremia", "Hyponatremia", False),
                                       _finding("hyperkalemia", "Hyperkalemia", False),
@@ -194,17 +195,19 @@ class Gatekeeper:
                         [_finding("troponin_positive", "Troponin positive", value >= 0.04)])
 
     def _test_bnp(self) -> Revealed:
-        lab = self._lab("probnp", "bnp", "ntprobnp")
-        if lab is None:
-            return Revealed("bnp", False)
-        return Revealed("bnp", True, f"NT-proBNP {lab[0]:.0f}", [_finding("bnp_elevated", "BNP elevated", lab[0] >= 500)])
+        # MIMIC reports NT-proBNP as "proBNP"; plain "BNP" is the B-type peptide. Stratified by the result parser.
+        for analyte, kind in (("probnp", "ntprobnp"), ("ntprobnp", "ntprobnp"), ("bnp", "bnp")):
+            lab = self._lab(analyte)
+            if lab is not None:
+                return Revealed("bnp", True, f"{'NT-proBNP' if kind == 'ntprobnp' else 'BNP'} {lab[0]:.0f}",
+                                values={kind: lab[0]})
+        return Revealed("bnp", False)
 
     def _test_d_dimer(self) -> Revealed:
         lab = self._lab("dimer", "d-dimer", "ddimer")
         if lab is None:
             return Revealed("d_dimer", False)
-        return Revealed("d_dimer", True, f"D-dimer {lab[0]:.0f}",
-                        [_finding("d_dimer_elevated", "D-dimer elevated", lab[0] >= 500)])
+        return Revealed("d_dimer", True, f"D-dimer {lab[0]:.0f}", values={"d_dimer": lab[0]})
 
     def _test_cbc(self) -> Revealed:
         hgb, wbc = self._lab("hgb"), self._lab("wbc")
