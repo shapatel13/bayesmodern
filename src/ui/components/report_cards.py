@@ -1,13 +1,13 @@
 from __future__ import annotations
 
 from llm.structured_output import ResearchReport
-from ui.viewmodels.cockpit import summarize_next_steps
+from ui.viewmodels.cockpit import summarize_action_plan
 
 
 def headline_cards(report: ResearchReport) -> list[tuple[str, str]]:
     top = report.differential.ranked[0] if report.differential.ranked else None
     top_mechanism = report.mechanism_states.ranked[0] if report.mechanism_states.ranked else None
-    next_step = summarize_next_steps(report)
+    next_step = summarize_action_plan(report)
     return [
         ("Lead Diagnosis", f"{top.name} ({top.posterior:.0%})" if top else "Unavailable"),
         ("Main Physiology", f"{top_mechanism.name} ({top_mechanism.posterior:.0%})" if top_mechanism else "Unavailable"),

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from llm.structured_output import ResearchReport
+from core.models import ActionRecommendation, ActionTradeoff, ReassessmentDelta
 
 
 _DISPOSITION_LABELS = {
@@ -8,6 +9,18 @@ _DISPOSITION_LABELS = {
     "defer": "Can wait",
     "unnecessary": "Usually not helpful now",
     "already_answered": "Already done",
+}
+_ACTION_DISPOSITION_LABELS = {
+    "do_now": "Do now",
+    "reasonable_next_step": "Reasonable next step",
+    "consider_if_condition_worsens": "Consider if condition worsens",
+    "low_value_right_now": "Low value right now",
+    "potentially_harmful": "Potentially harmful in this physiology",
+}
+_ACTION_KIND_LABELS = {
+    "supportive_action": "Supportive action",
+    "diagnostic_action": "Diagnostic action",
+    "escalation_step": "Escalation step",
 }
 _COST_FIT_LABELS = {
     "high_value_low_burden": "High value, low burden",
@@ -146,6 +159,42 @@ def build_cost_consciousness_summary(report: ResearchReport) -> dict[str, object
     return {"headline": headline, "bullets": bullets}
 
 
+def _normalized_action(item) -> ActionRecommendation:
+    if isinstance(item, ActionRecommendation):
+        return item
+    return ActionRecommendation.model_validate(item)
+
+
+def _normalized_reassessment_delta(item) -> ReassessmentDelta:
+    if isinstance(item, ReassessmentDelta):
+        return item
+    return ReassessmentDelta.model_validate(item)
+
+
+def _normalized_tradeoff(item) -> ActionTradeoff:
+    if isinstance(item, ActionTradeoff):
+        return item
+    return ActionTradeoff.model_validate(item)
+
+
+def summarize_action_plan(report: ResearchReport) -> dict[str, object]:
+    if report.action_ranking:
+        top_action = _normalized_action(report.action_ranking[0])
+        return {
+            "headline": top_action.name,
+            "status": _ACTION_DISPOSITION_LABELS.get(top_action.disposition, top_action.disposition.replace("_", " ")),
+            "message": top_action.rationale or "No action rationale available.",
+            "kind": _ACTION_KIND_LABELS.get(top_action.kind, top_action.kind.replace("_", " ").title()),
+        }
+    next_test = summarize_next_steps(report)
+    return {
+        "headline": str(next_test["headline"]),
+        "status": str(next_test["status"]),
+        "message": str(next_test["message"]),
+        "kind": "Diagnostic next step",
+    }
+
+
 def summarize_next_steps(report: ResearchReport) -> dict[str, object]:
     immediate = next((recommendation for recommendation in report.next_best_tests if recommendation.disposition == "worth_it_now"), None)
     deferred = next((recommendation for recommendation in report.next_best_tests if recommendation.disposition == "defer"), None)
@@ -184,6 +233,7 @@ def build_clinician_brief(report: ResearchReport) -> dict[str, dict[str, object]
     runner_ups = [entry.name for entry in report.differential.ranked[1:3]]
     top_mechanism = report.mechanism_states.ranked[0] if report.mechanism_states.ranked else None
     next_step = summarize_next_steps(report)
+    action_step = summarize_action_plan(report)
 
     what_i_think = {
         "headline": top.name if top else "No lead diagnosis yet",
@@ -195,6 +245,7 @@ def build_clinician_brief(report: ResearchReport) -> dict[str, dict[str, object]
         "bullets": [
             *([f"Main physiology: {top_mechanism.name} ({_percent_display(top_mechanism.posterior)})."] if top_mechanism else []),
             *([f"Also still considering: {', '.join(runner_ups)}."] if runner_ups else []),
+            *([report.graph_reasoning_notes[0]] if report.graph_reasoning_notes else []),
         ],
     }
 
@@ -214,10 +265,11 @@ def build_clinician_brief(report: ResearchReport) -> dict[str, dict[str, object]
     }
 
     what_to_do_now = {
-        "headline": str(next_step["headline"]),
-        "summary": str(next_step["message"]),
+        "headline": str(action_step["headline"]),
+        "summary": str(action_step["message"]),
         "bullets": [
-            f"Status: {next_step['status']}.",
+            f"Action status: {action_step['status']}.",
+            f"Immediate test strategy: {next_step['headline']}.",
             f"Threshold framing: {report.threshold_decision.plain_language}",
         ],
     }
@@ -335,6 +387,60 @@ def next_test_rows(report: ResearchReport) -> list[dict[str, object]]:
     ]
 
 
+def action_rows(report: ResearchReport) -> list[dict[str, object]]:
+    return [
+        {
+            "Action": recommendation.name,
+            "Type": _ACTION_KIND_LABELS.get(recommendation.kind, recommendation.kind.replace("_", " ")),
+            "Use": _ACTION_DISPOSITION_LABELS.get(recommendation.disposition, recommendation.disposition.replace("_", " ")),
+            "Why It Helps": recommendation.favored_because[0] if recommendation.favored_because else "No dominant benefit signal.",
+            "Why It May Hurt": recommendation.disfavored_because[0] if recommendation.disfavored_because else "No dominant harm signal.",
+            "Role": recommendation.rationale,
+        }
+        for recommendation in (_normalized_action(item) for item in report.action_ranking)
+    ]
+
+
+def grouped_action_rows(report: ResearchReport) -> dict[str, list[dict[str, object]]]:
+    grouped: dict[str, list[dict[str, object]]] = {label: [] for label in _ACTION_DISPOSITION_LABELS.values()}
+    for recommendation in (_normalized_action(item) for item in report.action_ranking):
+        label = _ACTION_DISPOSITION_LABELS.get(recommendation.disposition, recommendation.disposition.replace("_", " "))
+        grouped[label].append(
+            {
+                "Action": recommendation.name,
+                "Type": _ACTION_KIND_LABELS.get(recommendation.kind, recommendation.kind.replace("_", " ")),
+                "Why It Helps": recommendation.favored_because[0] if recommendation.favored_because else "No dominant benefit signal.",
+                "Why It May Hurt": recommendation.disfavored_because[0] if recommendation.disfavored_because else "No dominant harm signal.",
+                "Role": recommendation.rationale,
+            }
+        )
+    return grouped
+
+
+def action_tradeoff_rows(report: ResearchReport) -> list[dict[str, str]]:
+    return [
+        {
+            "Action": tradeoff.name,
+            "Role": tradeoff.role,
+            "Benefit": tradeoff.benefit_summary,
+            "Harm": tradeoff.harm_summary,
+        }
+        for tradeoff in (_normalized_tradeoff(item) for item in report.action_tradeoffs)
+    ]
+
+
+def reassessment_rows(report: ResearchReport) -> dict[str, list[str]]:
+    delta = _normalized_reassessment_delta(report.reassessment_delta)
+    return {
+        "Differential Shift": delta.differential_shift,
+        "Mechanism Shift": delta.mechanism_shift,
+        "Decision Shift": delta.decision_shift,
+        "Action Shift": delta.action_shift,
+        "Tests No Longer Needed": delta.tests_no_longer_needed,
+        "New Tests Worthwhile": delta.new_tests_now_worthwhile,
+    }
+
+
 def grouped_next_test_rows(report: ResearchReport) -> dict[str, list[dict[str, object]]]:
     grouped: dict[str, list[dict[str, object]]] = {
         "Do now": [],
@@ -418,6 +524,13 @@ def provenance_rows(report: ResearchReport) -> list[dict[str, str]]:
             }
         )
     for recommendation in report.next_best_tests:
+        rows.append(
+            {
+                "Artifact": recommendation.name,
+                "Badges": ", ".join(recommendation.provenance_badges),
+            }
+        )
+    for recommendation in report.action_ranking:
         rows.append(
             {
                 "Artifact": recommendation.name,

@@ -2,10 +2,14 @@ from __future__ import annotations
 
 from core.differential import DifferentialEngine
 from core.candidate_generation import generate_candidate_set
+from core.decision_support import DecisionSupportEngine, build_runtime_action_catalog
+from core.graph_explanations import build_graph_reasoning_notes, build_mechanism_explanation, build_ontology_trace
 from core.latent_states import LatentStateEngine
 from core.mechanism_coupling import apply_mechanism_coupling
 from core.next_best_test import NextBestTestEngine
+from core.ontology import augment_priorix_ontology, build_priorix_ontology
 from core.policy import ReasoningPolicy, get_reasoning_policy
+from core.temporal_reassessment import build_reassessment_delta
 from core.thresholds import DecisionCostModel, ThresholdDecision, calculate_thresholds, explain_threshold_position
 from core.triage import assess_triage
 from agent.prompt_registry import resolve_prompt_template
@@ -189,6 +193,9 @@ class PRIORIXOrchestrator:
         self.differential_engine = DifferentialEngine()
         self.mechanism_engine = LatentStateEngine()
         self.next_test_engine = NextBestTestEngine()
+        self.base_ontology = build_priorix_ontology()
+        self.ontology = self.base_ontology
+        self.decision_engine = DecisionSupportEngine(self.base_ontology)
 
     def analyze_text_case(
         self,
@@ -214,10 +221,16 @@ class PRIORIXOrchestrator:
     def analyze_context(self, context, *, policy_version: str | None = None, prompt_template: str | None = None) -> ResearchReport:
         policy: ReasoningPolicy = get_reasoning_policy(policy_version) if policy_version else self.policy
         base_hypotheses = default_hypotheses(context=context)
+        base_runtime_ontology = augment_priorix_ontology(
+            self.base_ontology,
+            context=context,
+            hypotheses=base_hypotheses,
+        )
         base_candidate_generation = generate_candidate_set(
             context,
             base_hypotheses,
             settings=self.settings,
+            knowledge_graph=base_runtime_ontology,
         )
         logger.info(
             "Candidate gate | syndromes=%s | proposed=%s | pruned=%s | kept=%s",
@@ -237,10 +250,12 @@ class PRIORIXOrchestrator:
             coupled_hypotheses,
             seed=self.settings.seed,
             policy=policy,
+            knowledge_graph=base_runtime_ontology,
         )
         open_world_plan = None
         differential = base_differential
         hypotheses = coupled_hypotheses
+        runtime_ontology = base_runtime_ontology
         gate_reason = (
             "Open-world expansion disabled by configuration."
             if not self.settings.open_world_reasoning_enabled
@@ -269,10 +284,16 @@ class PRIORIXOrchestrator:
                 open_world_plan,
                 context=context,
             )
+            runtime_ontology = augment_priorix_ontology(
+                self.base_ontology,
+                context=context,
+                hypotheses=merged_hypotheses,
+            )
             final_candidate_generation = generate_candidate_set(
                 context,
                 merged_hypotheses,
                 settings=self.settings,
+                knowledge_graph=runtime_ontology,
             )
             logger.info(
                 "Candidate gate after open-world merge | syndromes=%s | proposed=%s | pruned=%s | kept=%s",
@@ -290,6 +311,7 @@ class PRIORIXOrchestrator:
                 hypotheses,
                 seed=self.settings.seed,
                 policy=policy,
+                knowledge_graph=runtime_ontology,
             )
         dangerous_mass = sum(
             entry.posterior * DISEASE_PROFILES[entry.slug].urgency_weight
@@ -318,6 +340,13 @@ class PRIORIXOrchestrator:
             default_test_catalog(context=context),
             open_world_plan,
         )
+        runtime_ontology = augment_priorix_ontology(
+            runtime_ontology,
+            context=context,
+            hypotheses=hypotheses,
+            candidate_tests=candidates,
+        )
+        self.ontology = runtime_ontology
         recommendations = self.next_test_engine.rank(
             posterior_map,
             candidates,
@@ -328,11 +357,56 @@ class PRIORIXOrchestrator:
         )[:5]
         threshold_decision = explain_threshold_position(differential.ranked[0].posterior, thresholds)
         threshold_decision = _hsv_threshold_refinement(context, differential, threshold_decision)
+        runtime_actions = build_runtime_action_catalog(
+            context,
+            mechanism_result,
+            recommendations,
+        )
+        runtime_ontology = augment_priorix_ontology(
+            runtime_ontology,
+            context=context,
+            hypotheses=hypotheses,
+            candidate_tests=candidates,
+            actions=runtime_actions,
+        )
+        self.ontology = runtime_ontology
+        decision_engine = DecisionSupportEngine(runtime_ontology)
+        action_ranking, action_tradeoffs = decision_engine.rank(
+            posterior_map,
+            context,
+            mechanism_result,
+            recommendations,
+            triage,
+            threshold_decision,
+        )
+        mechanism_explanation = build_mechanism_explanation(
+            context,
+            mechanism_result,
+            runtime_ontology,
+        )
+        graph_reasoning_notes = build_graph_reasoning_notes(
+            context,
+            differential,
+            mechanism_result,
+            recommendations,
+            action_ranking,
+            runtime_ontology,
+        )
+        ontology_trace = build_ontology_trace(
+            differential,
+            mechanism_result,
+            recommendations,
+            action_ranking,
+            runtime_ontology,
+        )
         report = ResearchReport(
             context=context,
             differential=differential,
             mechanism_states=mechanism_result,
+            mechanism_explanation=mechanism_explanation,
             next_best_tests=recommendations,
+            action_ranking=action_ranking,
+            action_tradeoffs=action_tradeoffs,
             triage=triage,
             threshold_decision=threshold_decision,
             reasoning_runtime=ReasoningRuntimeTrace(
@@ -359,6 +433,8 @@ class PRIORIXOrchestrator:
                 ],
             ),
             decision_quality=_decision_quality(context, differential, mechanism_result),
+            ontology_trace=ontology_trace,
+            graph_reasoning_notes=graph_reasoning_notes,
             model_route=route_models(self.settings),
         )
         report.contradictions = validate_report(report)
@@ -368,6 +444,10 @@ class PRIORIXOrchestrator:
             top_states = ", ".join(mechanism_result.active_states[:2]) or mechanism_result.summary
             report.differential.model_note = (
                 f"{report.differential.model_note} Mechanism layer summary: {top_states}."
+            )
+        if graph_reasoning_notes:
+            report.differential.model_note = (
+                f"{report.differential.model_note} Graph-aware note: {graph_reasoning_notes[0]}"
             )
         hsv_notes, hsv_dependency_notes = _hsv_reasoning_notes(context, differential)
         if hsv_notes:
@@ -382,3 +462,34 @@ class PRIORIXOrchestrator:
                 "test proposals before deterministic Bayesian scoring."
             )
         return report
+
+    def reassess_text_case(
+        self,
+        case_id: str,
+        baseline_note_text: str,
+        reassessment_note_text: str,
+        *,
+        baseline_report: ResearchReport | None = None,
+        policy_version: str | None = None,
+        prompt_template: str | None = None,
+    ) -> ResearchReport:
+        """Run a practical T0 -> T1 reassessment by appending new information and comparing the reports."""
+
+        baseline = baseline_report or self.analyze_text_case(
+            case_id,
+            baseline_note_text,
+            policy_version=policy_version,
+            prompt_template=prompt_template,
+        )
+        combined_note = (
+            f"{baseline_note_text.strip()}\n\n"
+            f"Reassessment update after initial tests or interventions:\n{reassessment_note_text.strip()}"
+        )
+        updated_report = self.analyze_text_case(
+            f"{case_id}-reassessment",
+            combined_note,
+            policy_version=policy_version,
+            prompt_template=prompt_template,
+        )
+        delta = build_reassessment_delta(baseline, updated_report)
+        return updated_report.model_copy(update={"reassessment_delta": delta})

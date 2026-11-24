@@ -4,11 +4,16 @@ from llm.structured_output import ResearchReport
 from ui.charts.probabilities import differential_figure
 from ui.components.report_cards import headline_cards
 from ui.viewmodels.cockpit import (
+    action_rows,
+    action_tradeoff_rows,
     build_clinician_brief,
     build_cost_consciousness_summary,
     build_differential_display,
+    grouped_action_rows,
     grouped_next_test_rows,
     next_test_rows,
+    reassessment_rows,
+    summarize_action_plan,
     summarize_next_steps,
     technical_next_test_rows,
 )
@@ -244,3 +249,70 @@ def test_cost_consciousness_summary_prefers_lower_burden_first_when_available() 
     summary = build_cost_consciousness_summary(_build_report())
     assert "lower-burden" in summary["headline"].lower()
     assert any("Repeat hemoglobin trend" in bullet for bullet in summary["bullets"])
+
+
+def test_action_viewmodels_present_action_first_when_available() -> None:
+    report = _build_report().model_copy(
+        update={
+            "action_ranking": [
+                {
+                    "slug": "gentle_diuresis",
+                    "name": "Gentle diuretic trial",
+                    "kind": "supportive_action",
+                    "category": "hemodynamic_support",
+                    "disposition": "do_now",
+                    "score": 0.71,
+                    "expected_benefit": 0.8,
+                    "expected_harm": 0.22,
+                    "information_value": 0.1,
+                    "burden": 0.28,
+                    "target_diagnoses": ["heart_failure"],
+                    "target_states": ["venous_congestion"],
+                    "favored_because": ["it directly addresses venous congestion"],
+                    "disfavored_because": ["it can worsen low effective arterial volume"],
+                    "rationale": "Favored because it directly addresses venous congestion. Main caution: it can worsen low effective arterial volume.",
+                    "provenance_badges": ["source:hard-coded"],
+                }
+            ],
+            "action_tradeoffs": [
+                {
+                    "slug": "gentle_diuresis",
+                    "name": "Gentle diuretic trial",
+                    "role": "supportive action",
+                    "benefit_summary": "it directly addresses venous congestion",
+                    "harm_summary": "it can worsen low effective arterial volume",
+                }
+            ],
+        }
+    )
+
+    summary = summarize_action_plan(report)
+    grouped = grouped_action_rows(report)
+    row = action_rows(report)[0]
+    tradeoff = action_tradeoff_rows(report)[0]
+
+    assert summary["headline"] == "Gentle diuretic trial"
+    assert grouped["Do now"][0]["Action"] == "Gentle diuretic trial"
+    assert row["Type"] == "Supportive action"
+    assert tradeoff["Benefit"] == "it directly addresses venous congestion"
+
+
+def test_reassessment_rows_surface_temporal_delta() -> None:
+    report = _build_report().model_copy(
+        update={
+            "reassessment_delta": {
+                "available": True,
+                "summary": "The differential moved after the update.",
+                "differential_shift": ["Pulmonary Embolism rose by about 12 percentage points."],
+                "mechanism_shift": ["Obstructive physiology rose by about 15 percentage points."],
+                "decision_shift": ["Threshold framing changed from test to treat."],
+                "action_shift": ["Comprehensive bedside echo rose by about 20 percentage points."],
+                "tests_no_longer_needed": ["Repeat hemoglobin trend"],
+                "new_tests_now_worthwhile": ["CT Pulmonary Angiography"],
+            }
+        }
+    )
+
+    rows = reassessment_rows(report)
+    assert rows["Differential Shift"][0].startswith("Pulmonary Embolism rose")
+    assert rows["New Tests Worthwhile"][0] == "CT Pulmonary Angiography"

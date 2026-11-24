@@ -41,15 +41,20 @@ from security.secrets import validate_live_llm_config
 from ui.charts.probabilities import calibration_figure, differential_figure
 from ui.components.report_cards import headline_cards
 from ui.viewmodels.cockpit import (
+    action_rows,
+    action_tradeoff_rows,
     build_clinician_brief,
     build_cost_consciousness_summary,
     build_differential_display,
     differential_rows,
+    grouped_action_rows,
     grouped_next_test_rows,
     mechanism_rows,
     next_test_rows,
     plain_calibration_label,
     provenance_rows,
+    reassessment_rows,
+    summarize_action_plan,
     summarize_next_steps,
     technical_next_test_rows,
 )
@@ -210,7 +215,7 @@ def main() -> None:
                     "1. Paste a case into `Case Intake`.",
                     "2. Leave `Case Policy` on `v1-deterministic`.",
                     "3. Click `Analyze Case`.",
-                    "4. Read results in this order: `Diagnostic Cockpit` -> `Mechanism Layer` -> `Next Best Test` -> `Safety & Provenance` -> `Calibration Lab`.",
+                    "4. Read results in this order: `Diagnostic Cockpit` -> `Mechanism Layer` -> `Next Best Test` -> `Decision Support` -> `Safety & Provenance` -> `Calibration Lab`.",
                     "5. Ignore most of `Research Lab` until you want benchmarking or prompt improvement.",
                     "",
                     "**Use each section like this:**",
@@ -218,6 +223,7 @@ def main() -> None:
                     "- `Diagnostic Cockpit`: understand the ranked differential and uncertainty.",
                     "- `Mechanism Layer`: inspect overlapping physiology and mixed-state reasoning.",
                     "- `Next Best Test`: choose the most discriminative, stewardship-aware, and mechanistically clarifying next step.",
+                    "- `Decision Support`: review immediate supportive actions, escalation options, and reassessment changes.",
                     "- `Safety & Provenance`: check urgency, contradictions, provenance, medications, and ADE signals.",
                     "- `Calibration Lab`: compare confidence versus fragility, mainly for evaluation.",
                     "- `Audit Trail`: inspect the full structured output and save examples for later review.",
@@ -284,6 +290,8 @@ def main() -> None:
             st.session_state.pop("ai_review_json", None)
             st.session_state.pop("ai_review_error", None)
             st.session_state.pop("analysis_error", None)
+            st.session_state.pop("reassessment_report_json", None)
+            st.session_state.pop("reassessment_error", None)
         except Exception as exc:
             _set_ui_error("analysis_error", "Case analysis", exc)
 
@@ -298,6 +306,8 @@ def main() -> None:
         from llm.structured_output import ResearchReport
 
         report = ResearchReport.model_validate(report_json)
+        reassessment_report_json = st.session_state.get("reassessment_report_json")
+        reassessment_report = ResearchReport.model_validate(reassessment_report_json) if reassessment_report_json else None
         differential_display = build_differential_display(
             report,
             named_limit=settings.differential_named_display_limit,
@@ -341,8 +351,8 @@ def main() -> None:
                 for bullet in section["bullets"]:
                     st.markdown(f"- {bullet}")
 
-        tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(
-            ["Diagnostic Cockpit", "Mechanism Layer", "Next Best Test", "Safety & Provenance", "Calibration Lab", "Audit Trail"]
+        tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs(
+            ["Diagnostic Cockpit", "Mechanism Layer", "Next Best Test", "Decision Support", "Safety & Provenance", "Calibration Lab", "Audit Trail"]
         )
         with tab1:
             left, right = st.columns([1.2, 1])
@@ -371,6 +381,10 @@ def main() -> None:
                     use_container_width=True,
                     hide_index=True,
                 )
+            if report.graph_reasoning_notes:
+                with right.expander("Why These Diagnoses Fit", expanded=True):
+                    for note in report.graph_reasoning_notes[:4]:
+                        right.markdown(f"- {note}")
         with tab2:
             st.markdown(f"**Mechanism Summary:** {report.mechanism_states.summary}")
             mechanism_left, mechanism_right = st.columns([1.1, 1])
@@ -385,6 +399,11 @@ def main() -> None:
             )
             mechanism_right.markdown(f"- Active states: {', '.join(report.mechanism_states.active_states) or 'None clearly active'}")
             mechanism_right.markdown(f"- Mixed physiology: {'Yes' if report.mechanism_states.mixed_physiology else 'No'}")
+            if report.mechanism_explanation.bullets:
+                mechanism_right.markdown("**Why these mechanisms fit**")
+                mechanism_right.caption(report.mechanism_explanation.summary)
+                for bullet in report.mechanism_explanation.bullets:
+                    mechanism_right.markdown(f"- {bullet}")
             if advanced_view:
                 with mechanism_right.expander("Advanced Mechanism Details", expanded=False):
                     mechanism_right.json(
@@ -392,6 +411,7 @@ def main() -> None:
                             "active_states": report.mechanism_states.active_states,
                             "mixed_physiology": report.mechanism_states.mixed_physiology,
                             "model_note": report.mechanism_states.model_note,
+                            "mechanism_explanation": report.mechanism_explanation.model_dump(),
                         }
                     )
         with tab3:
@@ -431,6 +451,76 @@ def main() -> None:
                         }.get(recommendation.disposition, recommendation.disposition.replace("_", " "))
                         st.info(f"{label}: {recommendation.name}. {recommendation.rationale}")
         with tab4:
+            action_summary = summarize_action_plan(report)
+            st.markdown("**Best Next Actions**")
+            decision_status_col, decision_detail_col = st.columns([0.9, 2.1])
+            decision_status_col.metric("Action Now", str(action_summary["status"]))
+            decision_detail_col.info(f"{action_summary['headline']}: {action_summary['message']}")
+            st.caption(
+                "This layer is structured decision support. It keeps diagnostic next tests, supportive moves, and escalation steps separate."
+            )
+            grouped_actions = grouped_action_rows(report)
+            for section_name in (
+                "Do now",
+                "Reasonable next step",
+                "Consider if condition worsens",
+                "Low value right now",
+                "Potentially harmful in this physiology",
+            ):
+                st.markdown(f"**{section_name}**")
+                rows = grouped_actions[section_name]
+                if rows:
+                    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+                else:
+                    st.caption("None in this group.")
+            if report.action_tradeoffs:
+                with st.expander("Action Tradeoffs", expanded=True):
+                    st.dataframe(pd.DataFrame(action_tradeoff_rows(report)), use_container_width=True, hide_index=True)
+            with st.expander("Add Reassessment Update (optional)", expanded=False):
+                st.caption(
+                    "Paste what changed after initial tests or interventions. PRIORI-X will compare T0 to T1 and show what shifted."
+                )
+                reassessment_text = st.text_area(
+                    "Reassessment Update",
+                    value=st.session_state.get("reassessment_case_text", ""),
+                    height=120,
+                    key="reassessment_case_text",
+                    help="Examples: after BiPAP work of breathing improved; after fluids crackles worsened; repeat echo showed RV strain; repeat creatinine rose.",
+                )
+                if st.button("Compare After Reassessment", use_container_width=True):
+                    try:
+                        reassessed_report = orchestrator.reassess_text_case(
+                            "console-case",
+                            case_text,
+                            reassessment_text,
+                            baseline_report=report,
+                            policy_version=selected_case_policy,
+                        )
+                        st.session_state["reassessment_report_json"] = reassessed_report.model_dump()
+                        st.session_state.pop("reassessment_error", None)
+                        st.rerun()
+                    except Exception as exc:
+                        _set_ui_error("reassessment_error", "Reassessment comparison", exc)
+                if "reassessment_error" in st.session_state:
+                    reassessment_error = st.session_state["reassessment_error"]
+                    st.error(reassessment_error["summary"])
+                    with st.expander("Technical details", expanded=False):
+                        st.code(reassessment_error["detail"])
+            if reassessment_report is not None and reassessment_report.reassessment_delta.available:
+                delta = reassessment_report.reassessment_delta
+                st.markdown("**What Changed After Reassessment**")
+                st.caption(delta.summary)
+                for label, rows in reassessment_rows(reassessment_report).items():
+                    if not rows:
+                        continue
+                    st.markdown(f"**{label}**")
+                    for item in rows:
+                        st.markdown(f"- {item}")
+            if advanced_view:
+                with st.expander("Advanced Action Details", expanded=False):
+                    st.dataframe(pd.DataFrame(action_rows(report)), use_container_width=True, hide_index=True)
+                    st.json([item.model_dump() for item in report.action_ranking])
+        with tab5:
             runtime_col_1, runtime_col_2, runtime_col_3, runtime_col_4 = st.columns(4)
             runtime_col_1.metric("Triage", report.triage.urgency.title())
             runtime_col_2.metric("Threshold Action", report.threshold_decision.action.replace("_", " ").title())
@@ -460,6 +550,9 @@ def main() -> None:
                 with st.expander("Dependent Repeat Test Handling", expanded=True):
                     for note in report.reasoning_runtime.test_dependency_notes:
                         st.markdown(f"- {note}")
+            if report.ontology_trace.highlighted_edges or report.ontology_trace.notes:
+                with st.expander("Ontology Trace", expanded=False):
+                    st.json(report.ontology_trace.model_dump())
             st.dataframe(pd.DataFrame(provenance_rows(report)), use_container_width=True, hide_index=True)
             if report.context.medications or report.context.adverse_events:
                 st.json(
@@ -473,7 +566,7 @@ def main() -> None:
                 st.error("\n".join(report.contradictions))
             if report.provenance_warnings:
                 st.warning("\n".join(report.provenance_warnings))
-        with tab5:
+        with tab6:
             left, right = st.columns([1, 1])
             left.plotly_chart(calibration_figure(report), use_container_width=True)
             right.markdown("**Confidence Readout**")
@@ -494,7 +587,7 @@ def main() -> None:
                             "top_mechanism": report.mechanism_states.ranked[0].name if report.mechanism_states.ranked else None,
                         }
                     )
-        with tab6:
+        with tab7:
             st.code(json.dumps(report.model_dump(), indent=2), language="json")
 
         with st.expander("Submit This Case To GPT-5.4 Review", expanded=False):
