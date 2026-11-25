@@ -35,7 +35,7 @@ CONFIDENT_THRESHOLD = 0.5
 VERY_CONFIDENT_THRESHOLD = 0.7
 LOG_LOSS_FLOOR = 1e-3
 ECE_BINS = 10
-DEFAULT_OUTPUT_ROOT = Path("artifacts/evals/credentialed")
+DEFAULT_OUTPUT_ROOT = Path(__file__).resolve().parents[2] / "artifacts" / "evals" / "credentialed"
 
 
 # ---------------------------------------------------------------------------------------------- engine

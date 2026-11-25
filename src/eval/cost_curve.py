@@ -269,7 +269,8 @@ def main(args) -> int:
         configs += [("random", 0.0, seed) for seed in range(RANDOM_SEEDS)]
     jobs = [(r, p, lam, seed) for p, lam, seed in configs for r in records]
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    out_dir = Path(args.out) if args.out else Path("artifacts/evals/credentialed/cost_curve") / f"{stamp}_{args.split}"
+    repo_root = Path(__file__).resolve().parents[2]  # never write credentialed outputs relative to the cwd
+    out_dir = Path(args.out) if args.out else repo_root / "artifacts/evals/credentialed/cost_curve" / f"{stamp}_{args.split}"
     out_dir.mkdir(parents=True, exist_ok=True)
     print(f"{len(records)} cases x {len(configs)} configs = {len(jobs)} jobs on {args.workers} workers", flush=True)
     results: list[dict] = []
