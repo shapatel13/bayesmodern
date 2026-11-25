@@ -1,0 +1,18 @@
+{
+ "description": "Harm weights for the 'Must not miss' column: rank = posterior x harm weight. Seeded from the engine's existing disease urgency weights (src/evidence/disease_profiles.py); owner review pending.",
+ "provenance": "estimated",
+ "weights": {
+  "pe": 0.95,
+  "pneumonia": 0.55,
+  "heart_failure": 0.65,
+  "acs": 0.9,
+  "upper_gi_bleed": 0.95,
+  "hsv_encephalitis": 0.92,
+  "non_hsv_temporal_encephalitis": 0.8,
+  "bacterial_meningitis": 0.98,
+  "pyelonephritis_urosepsis": 0.9,
+  "urinary_obstruction": 0.72,
+  "metabolic_encephalopathy": 0.78,
+  "iatrogenic_medication_toxicity": 0.7
+ }
+}

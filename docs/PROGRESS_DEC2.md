@@ -46,3 +46,8 @@ Branch `dec2-sequential` (from `phase0-stabilize` @ 23472e5). Not pushed.
 - scripts/t11_coverage.py (one 0.23 GB query; benchmark subjects excluded; ICD-10-era principal diagnoses for consistent categories). 83,115 admissions: PRIORI-X's 12 diagnoses cover 15.9%; the top 12 / 50 / 100 categories cover 27% / 57% / 73%.
 - Largest "other" categories: sepsis without a coded source (A41), ischemic stroke (I63), AKI (N17), hip fracture (S72), cholecystitis (K80), subdural hematoma (S06), diabetes with hyperglycemia (E11), bowel obstruction (K56), cellulitis (L03), post-procedural infection (T81), diverticulitis (K57), atrial fibrillation (I48).
 - Committed: src/evidence/data/other_decomposition.json (n >= 30, rest folded into "rare") and artifacts/figures/coverage_curve.png/.svg.
+
+## T10 research console (must-haves done; nice-to-haves cut)
+- apps/research_console/dec2_demo.py (`streamlit run apps/research_console/dec2_demo.py`), offline on the synthetic demo cases. Panels: top 3 + "not in catalog" with the prior source and reference population; most likely / must not miss (harm weights in src/evidence/data/harm_weights.json, owner review); recommended test with replayable ordering; evidence waterfall in log-odds with provenance textures and a reconciling "competition" step; provenance share; icon array with the "not in catalog" breakdown (prior only); test value-versus-price chart; what would change my mind.
+- View models in src/ui/dec2_views.py; tests include a headless Streamlit AppTest render. Visual check in the browser pane not done (pane unavailable).
+- Cut per the plan's cut order: threshold strip (T10.7), clinician-first mode (T10.8).
