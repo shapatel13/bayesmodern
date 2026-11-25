@@ -54,3 +54,4 @@ Format: **[status]** item (file:line) - what to check. Status: OPEN until the ow
 - **[OPEN]** PT/INR is masked ("___") by MIMIC de-identification in discharge summaries, so it never results in SDBench sequential runs.
 - **[OPEN]** MAI-DxO budgeted marker (73.2% at $2,634) from the plan not found on the PhysioNet SDBench page; omitted until a source is verified.
 - **[OPEN]** Must-not-miss harm weights (src/evidence/data/harm_weights.json), seeded from the existing urgency weights.
+- **[OPEN]** Extractor: added "radiating/radiates to the/his/her left/right arm/jaw/shoulder" phrases; "radiating to the left arm" was previously missed (src/llm/extraction.py).
