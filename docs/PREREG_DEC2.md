@@ -70,4 +70,25 @@ python -m eval.compare <O>/sdbench_closed <O>/sdbench_open --labels closed open
 
 ## Freeze block
 
-(Filled in by `scripts/t12_freeze.py`.)
+- Frozen at: 2026-11-25T20:06:09+00:00
+- Code commit: `5efcff6ad5295ed0ceb20e1869170eb93bb0f3aa` (the `dec2-freeze` tag adds only this block)
+- Config hash: `314a1d680d583ec462ade9bd4fab9b9d470cefb40bee9a248105bec602b3c753`
+- Reasoning settings (defaults): `{"empirical_priors_enabled": true, "closed_world_legacy": false, "heuristic_multipliers_enabled": false, "family_damping_alpha": null, "mechanism_dag_enabled": true, "open_world_reasoning_enabled": true, "seed": 17}`
+- Parameter-file SHA-256 (first 16 hex):
+  - `src/evidence/data/priors_mimic_ed_admitted.json`: `c582f4d86fa6ee68`
+  - `src/evidence/data/kp_wa_cpt_prices.json`: `c81965a560d08391`
+  - `src/evidence/data/test_prices_kpwa.json`: `eeecc70fdbdfb118`
+  - `src/evidence/data/harm_weights.json`: `2e324907348bd770`
+  - `src/evidence/data/other_decomposition.json`: `64a05a7552cf7e38`
+  - `src/evidence/lr_catalog.py`: `c4ad2f5f152c9d1a`
+  - `src/evidence/result_lrs.py`: `8a8a94eaa6604857`
+  - `src/evidence/cost_catalog.py`: `e32f5ee5adca4412`
+  - `src/evidence/disease_profiles.py`: `202d9f052c96eaf1`
+  - `src/evidence/complaints.py`: `6b6a1499e406ba77`
+  - `src/core/next_best_test.py`: `1a77b73b91bf903b`
+  - `src/core/differential.py`: `9afb5a5d327849d1`
+  - `src/sequential/policy.py`: `77e2843be26d17f8`
+  - `src/sequential/gatekeeper.py`: `6b3bb8c5453d78bf`
+  - `src/sequential/result_parser.py`: `a4ceb14826b612d0`
+  - `src/datasets/adapters/sdbench.py`: `d22b15255b0f6a8d`
+  - `src/datasets/adapters/direct.py`: `148efd314da7c798`
