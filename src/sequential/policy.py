@@ -55,8 +55,47 @@ def reference_rate(diagnosis_lrs: Mapping[str, object]) -> float:
     return min(max(q, Q_BOUNDS[0]), Q_BOUNDS[1])
 
 
+# Tests whose results the engine applies through catalog findings: value them with those same LR rows, so the
+# policy's expected update matches the update the engine will actually make. Two mutually exclusive outcomes each.
+RESULT_OUTCOMES: dict[str, tuple[tuple[str, dict[str, bool]], tuple[str, dict[str, bool]]]] = {
+    "cta_pe": (("positive", {"ct_pulmonary_embolism": True}), ("negative", {"ct_pulmonary_embolism": False})),
+    "d_dimer": (("above_cutoff", {"d_dimer_above_cutoff": True}), ("below_cutoff", {"d_dimer_below_cutoff": True})),
+    "bnp": (("ntprobnp_300_plus", {"ntprobnp_300_or_more": True}), ("ntprobnp_below_300", {"ntprobnp_below_300": True})),
+    "hs_troponin": (("positive", {"troponin_positive": True}), ("negative", {"troponin_positive": False})),
+}
+
+
+def _outcome_lr(diagnosis: str, outcome: dict[str, bool]) -> float:
+    from evidence.lr_catalog import LR_CATALOG
+
+    lr = 1.0
+    for row in LR_CATALOG.get(diagnosis, []):
+        if row.finding_key in outcome:
+            lr *= row.lr.positive_lr if outcome[row.finding_key] else row.lr.negative_lr
+    return lr
+
+
+def _build_from_result_findings(test, classes: Sequence[str], price: float) -> TestModel:
+    (first_name, first), (second_name, second) = RESULT_OUTCOMES[test.slug]
+    per_class = {cls: (_outcome_lr(cls, first), _outcome_lr(cls, second)) for cls in classes}
+    rates = sorted((1.0 - b) / (a - b) for a, b in per_class.values() if abs(a - b) > 1e-9)
+    q = min(max(rates[len(rates) // 2], Q_BOUNDS[0]), Q_BOUNDS[1]) if rates else 0.5
+    lik: dict[str, dict[str, float]] = {first_name: {}, second_name: {}}
+    violations = []
+    for cls in (*classes, OTHER):
+        a, b = per_class.get(cls, (1.0, 1.0))
+        p_first, p_second = a * q, b * (1.0 - q)
+        total = p_first + p_second
+        if abs(total - 1.0) > SUM_TOLERANCE:
+            violations.append(f"{test.slug}:{cls}:{total:.3f}")
+        lik[first_name][cls], lik[second_name][cls] = p_first / total, p_second / total
+    return TestModel(test.slug, price + CLINICIAN_VISIT_COST, lik, q, tuple(violations))
+
+
 def build_test_model(test, classes: Sequence[str], price: float) -> TestModel:
     """``test`` is a CandidateTest (slug, diagnosis_lrs). ``classes`` are the named diagnoses in the posterior."""
+    if test.slug in RESULT_OUTCOMES:
+        return _build_from_result_findings(test, classes, price)
     q = reference_rate(test.diagnosis_lrs)
     lik: dict[str, dict[str, float]] = {"positive": {}, "negative": {}}
     violations = []

@@ -70,6 +70,63 @@ def compare(a: dict[str, Any], b: dict[str, Any], labels: tuple[str, str]) -> st
     return "\n".join(lines + per_cat)
 
 
+CLASSES = ("acs", "pe", "heart_failure", "pneumonia", "upper_gi_bleed", "bacterial_meningitis", "hsv_encephalitis",
+           "non_hsv_temporal_encephalitis", "pyelonephritis_urosepsis", "urinary_obstruction",
+           "metabolic_encephalopathy", "iatrogenic_medication_toxicity")
+
+
+def load_cases(path: str | Path) -> dict[str, dict] | None:
+    path = Path(path)
+    cases_file = (path if path.is_dir() else path.parent) / "cases.jsonl"
+    if not cases_file.exists():
+        return None
+    cases = [json.loads(line) for line in cases_file.read_text(encoding="utf-8").splitlines() if line.strip()]
+    return {c["task_id"]: c for c in cases if "error" not in c and c.get("label_status") != "ambiguous"}
+
+
+def paired(a: dict[str, dict], b: dict[str, dict], labels: tuple[str, str]) -> str:
+    """Paired comparison on the cases both runs scored: Wilson CIs, exact McNemar, paired bootstrap."""
+    from eval.stats import all_class_pairs, brier, ece, mcnemar_exact, paired_bootstrap, wilson_ci
+
+    ids = sorted(set(a) & set(b))
+    in_scope = [i for i in ids if a[i]["gold"]]
+    oos = [i for i in ids if not a[i]["gold"]]
+    a_hit = [a[i]["top1"] == a[i]["gold"] for i in in_scope]
+    b_hit = [b[i]["top1"] == b[i]["gold"] for i in in_scope]
+    mc = mcnemar_exact(a_hit, b_hit)
+
+    def acc(hits):
+        lo, hi = wilson_ci(sum(hits), len(hits))
+        return f"{sum(hits) / len(hits):.3f} [{lo:.3f}, {hi:.3f}]" if hits else "n/a"
+
+    def brier_of(cases):
+        return brier(all_class_pairs(cases, CLASSES), len(cases))
+
+    def ece_of(cases):
+        return ece(all_class_pairs(cases, CLASSES))
+
+    def silent(run):
+        hits = [(run[i]["top_posterior"] >= 0.5 and not run[i]["needs_clinician_review"]) for i in oos]
+        lo, hi = wilson_ci(sum(hits), len(hits))
+        return f"{sum(hits) / len(hits):.3f} [{lo:.3f}, {hi:.3f}]" if hits else "n/a"
+
+    ca, cb = [a[i] for i in ids], [b[i] for i in ids]
+    d_brier = paired_bootstrap(ca, cb, brier_of)
+    d_ece = paired_bootstrap(ca, cb, ece_of)
+    flag = " (small: n < 30)" if len(in_scope) < 30 else ""
+    return "\n".join([
+        "", f"**Paired, {len(ids)} common cases ({len(in_scope)} in scope{flag}, {len(oos)} out of scope)**", "",
+        f"| metric | {labels[0]} | {labels[1]} | paired test |", "|---|---|---|---|",
+        f"| In-scope top-1 [95% Wilson CI] | {acc(a_hit)} | {acc(b_hit)} | exact McNemar p = {mc['p_value']:.3f} "
+        f"({labels[0]} only {mc['a_only']}, {labels[1]} only {mc['b_only']}) |",
+        f"| All-class Brier | {brier_of(ca):.3f} | {brier_of(cb):.3f} | delta {d_brier['delta']:+.3f} "
+        f"[{d_brier['ci_low']:+.3f}, {d_brier['ci_high']:+.3f}] (paired bootstrap) |",
+        f"| All-class ECE | {ece_of(ca):.4f} | {ece_of(cb):.4f} | delta {d_ece['delta']:+.4f} "
+        f"[{d_ece['ci_low']:+.4f}, {d_ece['ci_high']:+.4f}] |",
+        f"| OOS silent confident error [95% CI] | {silent(a)} | {silent(b)} | |",
+    ])
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("run_a")
@@ -77,6 +134,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--labels", nargs=2, default=("A", "B"))
     args = parser.parse_args(argv)
     print(compare(load_summary(args.run_a), load_summary(args.run_b), tuple(args.labels)))
+    cases_a, cases_b = load_cases(args.run_a), load_cases(args.run_b)
+    if cases_a and cases_b:
+        print(paired(cases_a, cases_b, tuple(args.labels)))
     return 0
 
 
