@@ -1,0 +1,6032 @@
+{
+ "total_admissions": 83115,
+ "overall": {
+  "n": 83115,
+  "categories": [
+   {
+    "category": "heart_failure",
+    "label": "PRIORI-X: heart_failure",
+    "n": 3554,
+    "share": 0.04276,
+    "in_catalog": true
+   },
+   {
+    "category": "pneumonia",
+    "label": "PRIORI-X: pneumonia",
+    "n": 3302,
+    "share": 0.03973,
+    "in_catalog": true
+   },
+   {
+    "category": "ICD10:A41",
+    "label": "A41 (Sepsis, unspecified organism)",
+    "n": 2691,
+    "share": 0.03238,
+    "in_catalog": false
+   },
+   {
+    "category": "pyelonephritis_urosepsis",
+    "label": "PRIORI-X: pyelonephritis_urosepsis",
+    "n": 2026,
+    "share": 0.02438,
+    "in_catalog": true
+   },
+   {
+    "category": "ICD10:I63",
+    "label": "I63 (Cerebral infarction, unspecified)",
+    "n": 1804,
+    "share": 0.0217,
+    "in_catalog": false
+   },
+   {
+    "category": "acs",
+    "label": "PRIORI-X: acs",
+    "n": 1641,
+    "share": 0.01974,
+    "in_catalog": true
+   },
+   {
+    "category": "ICD10:N17",
+    "label": "N17 (Acute kidney failure, unspecified)",
+    "n": 1527,
+    "share": 0.01837,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:S72",
+    "label": "S72 (Displaced intertrochanteric fracture of left femur, initial encounter for closed fracture)",
+    "n": 1168,
+    "share": 0.01405,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K80",
+    "label": "K80 (Calculus of gallbladder with acute cholecystitis without obstruction)",
+    "n": 1164,
+    "share": 0.014,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:S06",
+    "label": "S06 (Traumatic subdural hemorrhage without loss of consciousness, initial encounter)",
+    "n": 1164,
+    "share": 0.014,
+    "in_catalog": false
+   },
+   {
+    "category": "upper_gi_bleed",
+    "label": "PRIORI-X: upper_gi_bleed",
+    "n": 1141,
+    "share": 0.01373,
+    "in_catalog": true
+   },
+   {
+    "category": "ICD10:E11",
+    "label": "E11 (Type 2 diabetes mellitus with hyperglycemia)",
+    "n": 1112,
+    "share": 0.01338,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K56",
+    "label": "K56 (Unspecified intestinal obstruction)",
+    "n": 1062,
+    "share": 0.01278,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:L03",
+    "label": "L03 (Cellulitis of left lower limb)",
+    "n": 1026,
+    "share": 0.01234,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:T81",
+    "label": "T81 (Infection following a procedure, initial encounter)",
+    "n": 1003,
+    "share": 0.01207,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K57",
+    "label": "K57 (Diverticulitis of large intestine with perforation and abscess without bleeding)",
+    "n": 930,
+    "share": 0.01119,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I48",
+    "label": "I48 (Unspecified atrial fibrillation)",
+    "n": 899,
+    "share": 0.01082,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:F32",
+    "label": "F32 (Major depressive disorder, single episode, unspecified)",
+    "n": 853,
+    "share": 0.01026,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R07",
+    "label": "R07 (Other chest pain)",
+    "n": 845,
+    "share": 0.01017,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:J44",
+    "label": "J44 (Chronic obstructive pulmonary disease with (acute) exacerbation)",
+    "n": 842,
+    "share": 0.01013,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R10",
+    "label": "R10 (Unspecified abdominal pain)",
+    "n": 829,
+    "share": 0.00997,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:G40",
+    "label": "G40 (Epilepsy, unspecified, not intractable, without status epilepticus)",
+    "n": 825,
+    "share": 0.00993,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I25",
+    "label": "I25 (Atherosclerotic heart disease of native coronary artery with unstable angina pectoris)",
+    "n": 816,
+    "share": 0.00982,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K85",
+    "label": "K85 (Acute pancreatitis without necrosis or infection, unspecified)",
+    "n": 811,
+    "share": 0.00976,
+    "in_catalog": false
+   },
+   {
+    "category": "pe",
+    "label": "PRIORI-X: pe",
+    "n": 781,
+    "share": 0.0094,
+    "in_catalog": true
+   },
+   {
+    "category": "ICD10:S82",
+    "label": "S82 (Displaced trimalleolar fracture of right lower leg, initial encounter for closed fracture)",
+    "n": 772,
+    "share": 0.00929,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:T82",
+    "label": "T82 (Thrombosis due to vascular prosthetic devices, implants and grafts, initial encounter)",
+    "n": 768,
+    "share": 0.00924,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K70",
+    "label": "K70 (Alcoholic cirrhosis of liver with ascites)",
+    "n": 762,
+    "share": 0.00917,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K35",
+    "label": "K35 (Unspecified acute appendicitis)",
+    "n": 721,
+    "share": 0.00867,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:J96",
+    "label": "J96 (Acute respiratory failure with hypoxia)",
+    "n": 680,
+    "share": 0.00818,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I61",
+    "label": "I61 (Other nontraumatic intracerebral hemorrhage)",
+    "n": 647,
+    "share": 0.00778,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:C79",
+    "label": "C79 (Secondary malignant neoplasm of brain)",
+    "n": 624,
+    "share": 0.00751,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:E87",
+    "label": "E87 (Hypo-osmolality and hyponatremia)",
+    "n": 621,
+    "share": 0.00747,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:S22",
+    "label": "S22 (Multiple fractures of ribs, right side, initial encounter for closed fracture)",
+    "n": 621,
+    "share": 0.00747,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:F10",
+    "label": "F10 (Alcohol dependence with withdrawal, unspecified)",
+    "n": 610,
+    "share": 0.00734,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R55",
+    "label": "R55 (Syncope and collapse)",
+    "n": 586,
+    "share": 0.00705,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I95",
+    "label": "I95 (Orthostatic hypotension)",
+    "n": 579,
+    "share": 0.00697,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:E10",
+    "label": "E10 (Type 1 diabetes mellitus with ketoacidosis without coma)",
+    "n": 575,
+    "share": 0.00692,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K91",
+    "label": "K91 (Postprocedural hemorrhage of a digestive system organ or structure following a digestive system procedure)",
+    "n": 564,
+    "share": 0.00679,
+    "in_catalog": false
+   },
+   {
+    "category": "metabolic_encephalopathy",
+    "label": "PRIORI-X: metabolic_encephalopathy",
+    "n": 516,
+    "share": 0.00621,
+    "in_catalog": true
+   },
+   {
+    "category": "ICD10:K83",
+    "label": "K83 (Obstruction of bile duct)",
+    "n": 458,
+    "share": 0.00551,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:A08",
+    "label": "A08 (Viral intestinal infection, unspecified)",
+    "n": 442,
+    "share": 0.00532,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K52",
+    "label": "K52 (Noninfective gastroenteritis and colitis, unspecified)",
+    "n": 436,
+    "share": 0.00525,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:T83",
+    "label": "T83 (Infection and inflammatory reaction due to indwelling urethral catheter, initial encounter)",
+    "n": 434,
+    "share": 0.00522,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:C78",
+    "label": "C78 (Secondary malignant neoplasm of retroperitoneum and peritoneum)",
+    "n": 428,
+    "share": 0.00515,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:A04",
+    "label": "A04 (Enterocolitis due to Clostridium difficile)",
+    "n": 421,
+    "share": 0.00507,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:T85",
+    "label": "T85 (Infection and inflammatory reaction due to other internal prosthetic devices, implants and grafts, initial encounter)",
+    "n": 416,
+    "share": 0.00501,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I82",
+    "label": "I82 (Acute embolism and thrombosis of left femoral vein)",
+    "n": 407,
+    "share": 0.0049,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K50",
+    "label": "K50 (Crohn's disease of small intestine with intestinal obstruction)",
+    "n": 389,
+    "share": 0.00468,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:J45",
+    "label": "J45 (Unspecified asthma with (acute) exacerbation)",
+    "n": 388,
+    "share": 0.00467,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:S32",
+    "label": "S32 (Unspecified fracture of first lumbar vertebra, initial encounter for closed fracture)",
+    "n": 380,
+    "share": 0.00457,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K72",
+    "label": "K72 (Hepatic failure, unspecified without coma)",
+    "n": 369,
+    "share": 0.00444,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:T84",
+    "label": "T84 (Infection and inflammatory reaction due to internal right knee prosthesis, initial encounter)",
+    "n": 369,
+    "share": 0.00444,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:S02",
+    "label": "S02 (Other fracture of base of skull, initial encounter for closed fracture)",
+    "n": 360,
+    "share": 0.00433,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R50",
+    "label": "R50 (Fever, unspecified)",
+    "n": 347,
+    "share": 0.00417,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:C34",
+    "label": "C34 (Malignant neoplasm of upper lobe, right bronchus or lung)",
+    "n": 341,
+    "share": 0.0041,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:G89",
+    "label": "G89 (Neoplasm related pain (acute) (chronic))",
+    "n": 341,
+    "share": 0.0041,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I47",
+    "label": "I47 (Ventricular tachycardia)",
+    "n": 341,
+    "share": 0.0041,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:S27",
+    "label": "S27 (Traumatic pneumothorax, initial encounter)",
+    "n": 340,
+    "share": 0.00409,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K31",
+    "label": "K31 (Angiodysplasia of stomach and duodenum with bleeding)",
+    "n": 324,
+    "share": 0.0039,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:G45",
+    "label": "G45 (Transient cerebral ischemic attack, unspecified)",
+    "n": 315,
+    "share": 0.00379,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I16",
+    "label": "I16 (Hypertensive urgency)",
+    "n": 303,
+    "share": 0.00365,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K92",
+    "label": "K92 (Gastrointestinal hemorrhage, unspecified)",
+    "n": 290,
+    "share": 0.00349,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K59",
+    "label": "K59 (Constipation, unspecified)",
+    "n": 287,
+    "share": 0.00345,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:T86",
+    "label": "T86 (Other complication of kidney transplant)",
+    "n": 286,
+    "share": 0.00344,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:M54",
+    "label": "M54 (Low back pain)",
+    "n": 280,
+    "share": 0.00337,
+    "in_catalog": false
+   },
+   {
+    "category": "urinary_obstruction",
+    "label": "PRIORI-X: urinary_obstruction",
+    "n": 278,
+    "share": 0.00334,
+    "in_catalog": true
+   },
+   {
+    "category": "ICD10:L02",
+    "label": "L02 (Cutaneous abscess of buttock)",
+    "n": 276,
+    "share": 0.00332,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:S12",
+    "label": "S12 (Unspecified displaced fracture of sixth cervical vertebra, initial encounter for closed fracture)",
+    "n": 273,
+    "share": 0.00328,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I44",
+    "label": "I44 (Atrioventricular block, complete)",
+    "n": 269,
+    "share": 0.00324,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:D70",
+    "label": "D70 (Neutropenia, unspecified)",
+    "n": 267,
+    "share": 0.00321,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:S42",
+    "label": "S42 (Unspecified displaced fracture of surgical neck of right humerus, initial encounter for closed fracture)",
+    "n": 264,
+    "share": 0.00318,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:E86",
+    "label": "E86 (Dehydration)",
+    "n": 257,
+    "share": 0.00309,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I71",
+    "label": "I71 (Dissection of thoracic aorta)",
+    "n": 257,
+    "share": 0.00309,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:T80",
+    "label": "T80 (Bloodstream infection due to central venous catheter, initial encounter)",
+    "n": 254,
+    "share": 0.00306,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:F29",
+    "label": "F29 (Unspecified psychosis not due to a substance or known physiological condition)",
+    "n": 250,
+    "share": 0.00301,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:S52",
+    "label": "S52 (Other intraarticular fracture of lower end of left radius, initial encounter for closed fracture)",
+    "n": 249,
+    "share": 0.003,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I60",
+    "label": "I60 (Nontraumatic subarachnoid hemorrhage, unspecified)",
+    "n": 245,
+    "share": 0.00295,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R11",
+    "label": "R11 (Nausea with vomiting, unspecified)",
+    "n": 243,
+    "share": 0.00292,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:G43",
+    "label": "G43 (Migraine, unspecified, not intractable, without status migrainosus)",
+    "n": 240,
+    "share": 0.00289,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K51",
+    "label": "K51 (Ulcerative colitis, unspecified, without complications)",
+    "n": 237,
+    "share": 0.00285,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:M48",
+    "label": "M48 (Spinal stenosis, cervical region)",
+    "n": 226,
+    "share": 0.00272,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K74",
+    "label": "K74 (Other cirrhosis of liver)",
+    "n": 223,
+    "share": 0.00268,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:C25",
+    "label": "C25 (Malignant neoplasm of head of pancreas)",
+    "n": 222,
+    "share": 0.00267,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:J10",
+    "label": "J10 (Influenza due to other identified influenza virus with other respiratory manifestations)",
+    "n": 222,
+    "share": 0.00267,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R56",
+    "label": "R56 (Unspecified convulsions)",
+    "n": 216,
+    "share": 0.0026,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:F31",
+    "label": "F31 (Bipolar disorder, unspecified)",
+    "n": 215,
+    "share": 0.00259,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:C71",
+    "label": "C71 (Malignant neoplasm of frontal lobe)",
+    "n": 213,
+    "share": 0.00256,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:H81",
+    "label": "H81 (Benign paroxysmal vertigo, unspecified ear)",
+    "n": 210,
+    "share": 0.00253,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K55",
+    "label": "K55 (Vascular disorder of intestine, unspecified)",
+    "n": 210,
+    "share": 0.00253,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:M51",
+    "label": "M51 (Intervertebral disc disorders with radiculopathy, lumbar region)",
+    "n": 208,
+    "share": 0.0025,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:D62",
+    "label": "D62 (Acute posthemorrhagic anemia)",
+    "n": 203,
+    "share": 0.00244,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:J11",
+    "label": "J11 (Influenza due to unidentified influenza virus with other respiratory manifestations)",
+    "n": 201,
+    "share": 0.00242,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:D50",
+    "label": "D50 (Iron deficiency anemia, unspecified)",
+    "n": 199,
+    "share": 0.00239,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I31",
+    "label": "I31 (Pericardial effusion (noninflammatory))",
+    "n": 195,
+    "share": 0.00235,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I62",
+    "label": "I62 (Nontraumatic acute subdural hemorrhage)",
+    "n": 193,
+    "share": 0.00232,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:M79",
+    "label": "M79 (Nontraumatic hematoma of soft tissue)",
+    "n": 190,
+    "share": 0.00229,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R00",
+    "label": "R00 (Bradycardia, unspecified)",
+    "n": 188,
+    "share": 0.00226,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:E22",
+    "label": "E22 (Syndrome of inappropriate secretion of antidiuretic hormone)",
+    "n": 185,
+    "share": 0.00223,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I70",
+    "label": "I70 (Atherosclerosis of native arteries of extremities with gangrene, right leg)",
+    "n": 182,
+    "share": 0.00219,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:T40",
+    "label": "T40 (Poisoning by other opioids, accidental (unintentional), initial encounter)",
+    "n": 181,
+    "share": 0.00218,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K81",
+    "label": "K81 (Acute cholecystitis)",
+    "n": 180,
+    "share": 0.00217,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K86",
+    "label": "K86 (Other chronic pancreatitis)",
+    "n": 177,
+    "share": 0.00213,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K62",
+    "label": "K62 (Hemorrhage of anus and rectum)",
+    "n": 176,
+    "share": 0.00212,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R53",
+    "label": "R53 (Weakness)",
+    "n": 168,
+    "share": 0.00202,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:C92",
+    "label": "C92 (Acute myeloblastic leukemia, not having achieved remission)",
+    "n": 166,
+    "share": 0.002,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I49",
+    "label": "I49 (Sick sinus syndrome)",
+    "n": 166,
+    "share": 0.002,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:J06",
+    "label": "J06 (Acute upper respiratory infection, unspecified)",
+    "n": 166,
+    "share": 0.002,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R06",
+    "label": "R06 (Dyspnea, unspecified)",
+    "n": 166,
+    "share": 0.002,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:C83",
+    "label": "C83 (Diffuse large B-cell lymphoma, extranodal and solid organ sites)",
+    "n": 162,
+    "share": 0.00195,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K94",
+    "label": "K94 (Gastrostomy malfunction)",
+    "n": 161,
+    "share": 0.00194,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:J95",
+    "label": "J95 (Other postprocedural complications and disorders of respiratory system, not elsewhere classified)",
+    "n": 159,
+    "share": 0.00191,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K43",
+    "label": "K43 (Incisional hernia with obstruction, without gangrene)",
+    "n": 158,
+    "share": 0.0019,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:M86",
+    "label": "M86 (Other osteomyelitis, ankle and foot)",
+    "n": 156,
+    "share": 0.00188,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:J90",
+    "label": "J90 (Pleural effusion, not elsewhere classified)",
+    "n": 155,
+    "share": 0.00186,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:M84",
+    "label": "M84 (Pathological fracture in neoplastic disease, other specified site, initial encounter for fracture)",
+    "n": 155,
+    "share": 0.00186,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:A40",
+    "label": "A40 (Other streptococcal sepsis)",
+    "n": 154,
+    "share": 0.00185,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K65",
+    "label": "K65 (Spontaneous bacterial peritonitis)",
+    "n": 154,
+    "share": 0.00185,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K22",
+    "label": "K22 (Ulcer of esophagus with bleeding)",
+    "n": 151,
+    "share": 0.00182,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R42",
+    "label": "R42 (Dizziness and giddiness)",
+    "n": 149,
+    "share": 0.00179,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:G93",
+    "label": "G93 (Disorder of brain, unspecified)",
+    "n": 148,
+    "share": 0.00178,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:B34",
+    "label": "B34 (Viral infection, unspecified)",
+    "n": 147,
+    "share": 0.00177,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:S36",
+    "label": "S36 (Moderate laceration of spleen, initial encounter)",
+    "n": 146,
+    "share": 0.00176,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I12",
+    "label": "I12 (Hypertensive chronic kidney disease with stage 5 chronic kidney disease or end stage renal disease)",
+    "n": 145,
+    "share": 0.00174,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:F33",
+    "label": "F33 (Major depressive disorder, recurrent severe without psychotic features)",
+    "n": 144,
+    "share": 0.00173,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:A09",
+    "label": "A09 (Infectious gastroenteritis and colitis, unspecified)",
+    "n": 141,
+    "share": 0.0017,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:M46",
+    "label": "M46 (Osteomyelitis of vertebra, lumbar region)",
+    "n": 141,
+    "share": 0.0017,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:M25",
+    "label": "M25 (Pain in left hip)",
+    "n": 140,
+    "share": 0.00168,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K64",
+    "label": "K64 (Other hemorrhoids)",
+    "n": 139,
+    "share": 0.00167,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:D69",
+    "label": "D69 (Immune thrombocytopenic purpura)",
+    "n": 137,
+    "share": 0.00165,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:N99",
+    "label": "N99 (Postprocedural hemorrhage of a genitourinary system organ or structure following a genitourinary system procedure)",
+    "n": 136,
+    "share": 0.00164,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R19",
+    "label": "R19 (Diarrhea, unspecified)",
+    "n": 134,
+    "share": 0.00161,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R41",
+    "label": "R41 (Altered mental status, unspecified)",
+    "n": 133,
+    "share": 0.0016,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:D57",
+    "label": "D57 (Hb-SS disease with crisis, unspecified)",
+    "n": 131,
+    "share": 0.00158,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K29",
+    "label": "K29 (Gastritis, unspecified, without bleeding)",
+    "n": 131,
+    "share": 0.00158,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:O99",
+    "label": "O99 (Diseases of the digestive system complicating pregnancy, first trimester)",
+    "n": 127,
+    "share": 0.00153,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:J93",
+    "label": "J93 (Other pneumothorax)",
+    "n": 126,
+    "share": 0.00152,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I67",
+    "label": "I67 (Cerebral aneurysm, nonruptured)",
+    "n": 122,
+    "share": 0.00147,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I74",
+    "label": "I74 (Embolism and thrombosis of arteries of the lower extremities)",
+    "n": 121,
+    "share": 0.00146,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:M62",
+    "label": "M62 (Rhabdomyolysis)",
+    "n": 119,
+    "share": 0.00143,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:M47",
+    "label": "M47 (Other spondylosis with myelopathy, cervical region)",
+    "n": 118,
+    "share": 0.00142,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:N20",
+    "label": "N20 (Calculus of ureter)",
+    "n": 116,
+    "share": 0.0014,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R51",
+    "label": "R51 (Headache)",
+    "n": 116,
+    "share": 0.0014,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I69",
+    "label": "I69 (Other sequelae of cerebral infarction)",
+    "n": 113,
+    "share": 0.00136,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K75",
+    "label": "K75 (Abscess of liver)",
+    "n": 112,
+    "share": 0.00135,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:T87",
+    "label": "T87 (Infection of amputation stump, left lower extremity)",
+    "n": 112,
+    "share": 0.00135,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:D64",
+    "label": "D64 (Anemia, unspecified)",
+    "n": 111,
+    "share": 0.00134,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:M00",
+    "label": "M00 (Pyogenic arthritis, unspecified)",
+    "n": 111,
+    "share": 0.00134,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:T39",
+    "label": "T39 (Poisoning by 4-Aminophenol derivatives, intentional self-harm, initial encounter)",
+    "n": 111,
+    "share": 0.00134,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I30",
+    "label": "I30 (Acute pericarditis, unspecified)",
+    "n": 109,
+    "share": 0.00131,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:L76",
+    "label": "L76 (Postprocedural hematoma of skin and subcutaneous tissue following other procedure)",
+    "n": 109,
+    "share": 0.00131,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:B20",
+    "label": "B20 (Human immunodeficiency virus [HIV] disease)",
+    "n": 108,
+    "share": 0.0013,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R78",
+    "label": "R78 (Bacteremia)",
+    "n": 107,
+    "share": 0.00129,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:N30",
+    "label": "N30 (Cystitis, unspecified without hematuria)",
+    "n": 106,
+    "share": 0.00128,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I35",
+    "label": "I35 (Nonrheumatic aortic (valve) stenosis)",
+    "n": 105,
+    "share": 0.00126,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:J84",
+    "label": "J84 (Other specified interstitial pulmonary diseases)",
+    "n": 105,
+    "share": 0.00126,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:F20",
+    "label": "F20 (Schizophrenia, unspecified)",
+    "n": 104,
+    "share": 0.00125,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K63",
+    "label": "K63 (Perforation of intestine (nontraumatic))",
+    "n": 104,
+    "share": 0.00125,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:T78",
+    "label": "T78 (Angioneurotic edema, initial encounter)",
+    "n": 104,
+    "share": 0.00125,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:T42",
+    "label": "T42 (Poisoning by benzodiazepines, intentional self-harm, initial encounter)",
+    "n": 103,
+    "share": 0.00124,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:C22",
+    "label": "C22 (Liver cell carcinoma)",
+    "n": 100,
+    "share": 0.0012,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K21",
+    "label": "K21 (Gastro-esophageal reflux disease without esophagitis)",
+    "n": 100,
+    "share": 0.0012,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:N83",
+    "label": "N83 (Unspecified ovarian cyst, right side)",
+    "n": 100,
+    "share": 0.0012,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R04",
+    "label": "R04 (Epistaxis)",
+    "n": 100,
+    "share": 0.0012,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:C18",
+    "label": "C18 (Malignant neoplasm of sigmoid colon)",
+    "n": 99,
+    "share": 0.00119,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I77",
+    "label": "I77 (Dissection of vertebral artery)",
+    "n": 99,
+    "share": 0.00119,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:T43",
+    "label": "T43 (Poisoning by selective serotonin reuptake inhibitors, intentional self-harm, initial encounter)",
+    "n": 95,
+    "share": 0.00114,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:F50",
+    "label": "F50 (Anorexia nervosa, restricting type)",
+    "n": 94,
+    "share": 0.00113,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I97",
+    "label": "I97 (Other postprocedural complications and disorders of the circulatory system, not elsewhere classified)",
+    "n": 92,
+    "share": 0.00111,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:B02",
+    "label": "B02 (Zoster without complications)",
+    "n": 91,
+    "share": 0.00109,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:F41",
+    "label": "F41 (Anxiety disorder, unspecified)",
+    "n": 91,
+    "share": 0.00109,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:C16",
+    "label": "C16 (Malignant neoplasm of cardia)",
+    "n": 90,
+    "share": 0.00108,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:F03",
+    "label": "F03 (Unspecified dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety)",
+    "n": 90,
+    "share": 0.00108,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K61",
+    "label": "K61 (Rectal abscess)",
+    "n": 89,
+    "share": 0.00107,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:G35",
+    "label": "G35 (Multiple sclerosis)",
+    "n": 88,
+    "share": 0.00106,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:D61",
+    "label": "D61 (Other pancytopenia)",
+    "n": 87,
+    "share": 0.00105,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:F39",
+    "label": "F39 (Unspecified mood [affective] disorder)",
+    "n": 87,
+    "share": 0.00105,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K58",
+    "label": "K58 (Irritable bowel syndrome with diarrhea)",
+    "n": 87,
+    "share": 0.00105,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:C90",
+    "label": "C90 (Multiple myeloma not having achieved remission)",
+    "n": 84,
+    "share": 0.00101,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K76",
+    "label": "K76 (Portal hypertension)",
+    "n": 83,
+    "share": 0.001,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:M10",
+    "label": "M10 (Gout, unspecified)",
+    "n": 82,
+    "share": 0.00099,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R20",
+    "label": "R20 (Anesthesia of skin)",
+    "n": 82,
+    "share": 0.00099,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:D68",
+    "label": "D68 (Hemorrhagic disorder due to extrinsic circulating anticoagulants)",
+    "n": 80,
+    "share": 0.00096,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R31",
+    "label": "R31 (Gross hematuria)",
+    "n": 78,
+    "share": 0.00094,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I87",
+    "label": "I87 (Venous insufficiency (chronic) (peripheral))",
+    "n": 77,
+    "share": 0.00093,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:T18",
+    "label": "T18 (Food in esophagus causing other injury, initial encounter)",
+    "n": 77,
+    "share": 0.00093,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:J39",
+    "label": "J39 (Other specified diseases of upper respiratory tract)",
+    "n": 76,
+    "share": 0.00091,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K42",
+    "label": "K42 (Umbilical hernia with obstruction, without gangrene)",
+    "n": 76,
+    "share": 0.00091,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:E43",
+    "label": "E43 (Unspecified severe protein-calorie malnutrition)",
+    "n": 75,
+    "share": 0.0009,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I72",
+    "label": "I72 (Aneurysm of artery of lower extremity)",
+    "n": 73,
+    "share": 0.00088,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:B37",
+    "label": "B37 (Candidal esophagitis)",
+    "n": 72,
+    "share": 0.00087,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:E83",
+    "label": "E83 (Hypercalcemia)",
+    "n": 72,
+    "share": 0.00087,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:M96",
+    "label": "M96 (Postprocedural hematoma of a musculoskeletal structure following a musculoskeletal system procedure)",
+    "n": 72,
+    "share": 0.00087,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:G61",
+    "label": "G61 (Guillain-Barre syndrome)",
+    "n": 71,
+    "share": 0.00085,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:S01",
+    "label": "S01 (Laceration without foreign body of scalp, initial encounter)",
+    "n": 71,
+    "share": 0.00085,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:G30",
+    "label": "G30 (Alzheimer's disease, unspecified)",
+    "n": 70,
+    "share": 0.00084,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:G97",
+    "label": "G97 (Other postprocedural complications and disorders of nervous system)",
+    "n": 70,
+    "share": 0.00084,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I81",
+    "label": "I81 (Portal vein thrombosis)",
+    "n": 70,
+    "share": 0.00084,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:J98",
+    "label": "J98 (Interstitial emphysema)",
+    "n": 70,
+    "share": 0.00084,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K20",
+    "label": "K20 (Other esophagitis)",
+    "n": 68,
+    "share": 0.00082,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:F44",
+    "label": "F44 (Conversion disorder with seizures or convulsions)",
+    "n": 67,
+    "share": 0.00081,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I10",
+    "label": "I10 (Essential (primary) hypertension)",
+    "n": 67,
+    "share": 0.00081,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K12",
+    "label": "K12 (Cellulitis and abscess of mouth)",
+    "n": 67,
+    "share": 0.00081,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:F25",
+    "label": "F25 (Schizoaffective disorder, unspecified)",
+    "n": 66,
+    "share": 0.00079,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K40",
+    "label": "K40 (Unilateral inguinal hernia, with obstruction, without gangrene, not specified as recurrent)",
+    "n": 66,
+    "share": 0.00079,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:M65",
+    "label": "M65 (Other infective (teno)synovitis, right hand)",
+    "n": 66,
+    "share": 0.00079,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:S14",
+    "label": "S14 (Central cord syndrome at C3 level of cervical spinal cord, initial encounter)",
+    "n": 66,
+    "share": 0.00079,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:S92",
+    "label": "S92 (Unspecified fracture of left calcaneus, initial encounter for closed fracture)",
+    "n": 66,
+    "share": 0.00079,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:G03",
+    "label": "G03 (Nonpyogenic meningitis)",
+    "n": 65,
+    "share": 0.00078,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I33",
+    "label": "I33 (Acute and subacute infective endocarditis)",
+    "n": 65,
+    "share": 0.00078,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:J09",
+    "label": "J09 (Influenza due to identified novel influenza A virus with other respiratory manifestations)",
+    "n": 65,
+    "share": 0.00078,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:J20",
+    "label": "J20 (Acute bronchitis due to other specified organisms)",
+    "n": 65,
+    "share": 0.00078,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R26",
+    "label": "R26 (Other abnormalities of gait and mobility)",
+    "n": 65,
+    "share": 0.00078,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:G20",
+    "label": "G20 (Parkinson's disease)",
+    "n": 64,
+    "share": 0.00077,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:C85",
+    "label": "C85 (Unspecified B-cell lymphoma, extranodal and solid organ sites)",
+    "n": 63,
+    "share": 0.00076,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:D32",
+    "label": "D32 (Benign neoplasm of cerebral meninges)",
+    "n": 63,
+    "share": 0.00076,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I65",
+    "label": "I65 (Occlusion and stenosis of left carotid artery)",
+    "n": 63,
+    "share": 0.00076,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:G70",
+    "label": "G70 (Myasthenia gravis with (acute) exacerbation)",
+    "n": 62,
+    "share": 0.00075,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:M80",
+    "label": "M80 (Other osteoporosis with current pathological fracture, vertebra(e), initial encounter for fracture)",
+    "n": 62,
+    "share": 0.00075,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R13",
+    "label": "R13 (Dysphagia, unspecified)",
+    "n": 62,
+    "share": 0.00075,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:E85",
+    "label": "E85 (Organ-limited amyloidosis)",
+    "n": 61,
+    "share": 0.00073,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:F22",
+    "label": "F22 (Delusional disorders)",
+    "n": 61,
+    "share": 0.00073,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K66",
+    "label": "K66 (Hemoperitoneum)",
+    "n": 61,
+    "share": 0.00073,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:S62",
+    "label": "S62 (Displaced fracture of proximal phalanx of left index finger, initial encounter for open fracture)",
+    "n": 61,
+    "share": 0.00073,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:B17",
+    "label": "B17 (Acute viral hepatitis, unspecified)",
+    "n": 60,
+    "share": 0.00072,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:C91",
+    "label": "C91 (Acute lymphoblastic leukemia not having achieved remission)",
+    "n": 60,
+    "share": 0.00072,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:M31",
+    "label": "M31 (Other giant cell arteritis)",
+    "n": 60,
+    "share": 0.00072,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:G44",
+    "label": "G44 (Other headache syndrome)",
+    "n": 59,
+    "share": 0.00071,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I51",
+    "label": "I51 (Takotsubo syndrome)",
+    "n": 59,
+    "share": 0.00071,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R62",
+    "label": "R62 (Adult failure to thrive)",
+    "n": 59,
+    "share": 0.00071,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:J47",
+    "label": "J47 (Bronchiectasis with (acute) exacerbation)",
+    "n": 58,
+    "share": 0.0007,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:E13",
+    "label": "E13 (Other specified diabetes mellitus with ketoacidosis without coma)",
+    "n": 57,
+    "share": 0.00069,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:L27",
+    "label": "L27 (Generalized skin eruption due to drugs and medicaments taken internally)",
+    "n": 57,
+    "share": 0.00069,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R47",
+    "label": "R47 (Aphasia)",
+    "n": 57,
+    "share": 0.00069,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:J86",
+    "label": "J86 (Pyothorax without fistula)",
+    "n": 56,
+    "share": 0.00067,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K71",
+    "label": "K71 (Toxic liver disease with hepatic necrosis, without coma)",
+    "n": 56,
+    "share": 0.00067,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:G06",
+    "label": "G06 (Intraspinal abscess and granuloma)",
+    "n": 55,
+    "share": 0.00066,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I27",
+    "label": "I27 (Other secondary pulmonary hypertension)",
+    "n": 55,
+    "share": 0.00066,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:J94",
+    "label": "J94 (Other specified pleural conditions)",
+    "n": 55,
+    "share": 0.00066,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:E27",
+    "label": "E27 (Unspecified adrenocortical insufficiency)",
+    "n": 54,
+    "share": 0.00065,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:H53",
+    "label": "H53 (Other visual disturbances)",
+    "n": 54,
+    "share": 0.00065,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I46",
+    "label": "I46 (Cardiac arrest, cause unspecified)",
+    "n": 54,
+    "share": 0.00065,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:G90",
+    "label": "G90 (Multi-system degeneration of the autonomic nervous system)",
+    "n": 53,
+    "share": 0.00064,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:M50",
+    "label": "M50 (Cervical disc disorder with myelopathy, high cervical region)",
+    "n": 53,
+    "share": 0.00064,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:M60",
+    "label": "M60 (Infective myositis, other site)",
+    "n": 53,
+    "share": 0.00064,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:C56",
+    "label": "C56 (Malignant neoplasm of unspecified ovary)",
+    "n": 52,
+    "share": 0.00063,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:G31",
+    "label": "G31 (Neurocognitive disorder with Lewy bodies)",
+    "n": 52,
+    "share": 0.00063,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I08",
+    "label": "I08 (Rheumatic disorders of both mitral and aortic valves)",
+    "n": 50,
+    "share": 0.0006,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R29",
+    "label": "R29 (Other symptoms and signs involving the nervous system)",
+    "n": 50,
+    "share": 0.0006,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:T79",
+    "label": "T79 (Traumatic ischemia of muscle, initial encounter)",
+    "n": 50,
+    "share": 0.0006,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R45",
+    "label": "R45 (Restlessness and agitation)",
+    "n": 48,
+    "share": 0.00058,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K44",
+    "label": "K44 (Diaphragmatic hernia with obstruction, without gangrene)",
+    "n": 47,
+    "share": 0.00057,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:M94",
+    "label": "M94 (Chondrocostal junction syndrome [Tietze])",
+    "n": 47,
+    "share": 0.00057,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:S68",
+    "label": "S68 (Partial traumatic metacarpophalangeal amputation of left thumb, initial encounter)",
+    "n": 47,
+    "share": 0.00057,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:Z43",
+    "label": "Z43 (Encounter for attention to gastrostomy)",
+    "n": 47,
+    "share": 0.00057,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:G95",
+    "label": "G95 (Other specified diseases of spinal cord)",
+    "n": 46,
+    "share": 0.00055,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K95",
+    "label": "K95 (Other complications of other bariatric procedure)",
+    "n": 46,
+    "share": 0.00055,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:M32",
+    "label": "M32 (Glomerular disease in systemic lupus erythematosus)",
+    "n": 46,
+    "share": 0.00055,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R74",
+    "label": "R74 (Nonspecific elevation of levels of transaminase and lactic acid dehydrogenase [LDH])",
+    "n": 46,
+    "share": 0.00055,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:C50",
+    "label": "C50 (Malignant neoplasm of unspecified site of right female breast)",
+    "n": 45,
+    "share": 0.00054,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:G62",
+    "label": "G62 (Polyneuropathy, unspecified)",
+    "n": 45,
+    "share": 0.00054,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:N28",
+    "label": "N28 (Ischemia and infarction of kidney)",
+    "n": 45,
+    "share": 0.00054,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:S61",
+    "label": "S61 (Laceration without foreign body of left wrist, initial encounter)",
+    "n": 45,
+    "share": 0.00054,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:A87",
+    "label": "A87 (Viral meningitis, unspecified)",
+    "n": 44,
+    "share": 0.00053,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:N70",
+    "label": "N70 (Salpingitis and oophoritis, unspecified)",
+    "n": 44,
+    "share": 0.00053,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:S37",
+    "label": "S37 (Laceration of left kidney, unspecified degree, initial encounter)",
+    "n": 44,
+    "share": 0.00053,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:F43",
+    "label": "F43 (Post-traumatic stress disorder, unspecified)",
+    "n": 43,
+    "share": 0.00052,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K11",
+    "label": "K11 (Sialoadenitis, unspecified)",
+    "n": 43,
+    "share": 0.00052,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:S76",
+    "label": "S76 (Strain of left quadriceps muscle, fascia and tendon, initial encounter)",
+    "n": 43,
+    "share": 0.00052,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:J85",
+    "label": "J85 (Abscess of lung with pneumonia)",
+    "n": 42,
+    "share": 0.00051,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:L97",
+    "label": "L97 (Non-pressure chronic ulcer of other part of right foot with unspecified severity)",
+    "n": 42,
+    "share": 0.00051,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:A69",
+    "label": "A69 (Lyme disease, unspecified)",
+    "n": 41,
+    "share": 0.00049,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:G36",
+    "label": "G36 (Neuromyelitis optica [Devic])",
+    "n": 41,
+    "share": 0.00049,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K04",
+    "label": "K04 (Periapical abscess without sinus)",
+    "n": 41,
+    "share": 0.00049,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:L89",
+    "label": "L89 (Pressure ulcer of sacral region, stage 4)",
+    "n": 41,
+    "share": 0.00049,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:S70",
+    "label": "S70 (Contusion of left thigh, initial encounter)",
+    "n": 41,
+    "share": 0.00049,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:T88",
+    "label": "T88 (Anaphylactic reaction due to adverse effect of correct drug or medicament properly administered, initial encounter)",
+    "n": 41,
+    "share": 0.00049,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:N40",
+    "label": "N40 (Benign prostatic hyperplasia with lower urinary tract symptoms)",
+    "n": 40,
+    "share": 0.00048,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:O00",
+    "label": "O00 (Tubal pregnancy without intrauterine pregnancy)",
+    "n": 40,
+    "share": 0.00048,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:C15",
+    "label": "C15 (Malignant neoplasm of lower third of esophagus)",
+    "n": 39,
+    "share": 0.00047,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:C77",
+    "label": "C77 (Secondary and unspecified malignant neoplasm of intrathoracic lymph nodes)",
+    "n": 39,
+    "share": 0.00047,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:C7A",
+    "label": "C7A (Malignant poorly differentiated neuroendocrine tumors)",
+    "n": 39,
+    "share": 0.00047,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K25",
+    "label": "K25 (Gastric ulcer, unspecified as acute or chronic, without hemorrhage or perforation)",
+    "n": 39,
+    "share": 0.00047,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:N73",
+    "label": "N73 (Female pelvic inflammatory disease, unspecified)",
+    "n": 39,
+    "share": 0.00047,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:D72",
+    "label": "D72 (Elevated white blood cell count, unspecified)",
+    "n": 38,
+    "share": 0.00046,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:D73",
+    "label": "D73 (Infarction of spleen)",
+    "n": 38,
+    "share": 0.00046,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:G25",
+    "label": "G25 (Myoclonus)",
+    "n": 38,
+    "share": 0.00046,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I20",
+    "label": "I20 (Angina pectoris with documented spasm)",
+    "n": 38,
+    "share": 0.00046,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K26",
+    "label": "K26 (Chronic or unspecified duodenal ulcer with perforation)",
+    "n": 38,
+    "share": 0.00046,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R18",
+    "label": "R18 (Other ascites)",
+    "n": 38,
+    "share": 0.00046,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:T50",
+    "label": "T50 (Poisoning by unspecified drugs, medicaments and biological substances, accidental (unintentional), initial encounter)",
+    "n": 38,
+    "share": 0.00046,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:D59",
+    "label": "D59 (Other autoimmune hemolytic anemias)",
+    "n": 37,
+    "share": 0.00045,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:E05",
+    "label": "E05 (Thyrotoxicosis with diffuse goiter without thyrotoxic crisis or storm)",
+    "n": 37,
+    "share": 0.00045,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K28",
+    "label": "K28 (Gastrojejunal ulcer, unspecified as acute or chronic, without hemorrhage or perforation)",
+    "n": 37,
+    "share": 0.00045,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:S30",
+    "label": "S30 (Contusion of lower back and pelvis, initial encounter)",
+    "n": 37,
+    "share": 0.00045,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:C67",
+    "label": "C67 (Malignant neoplasm of bladder, unspecified)",
+    "n": 36,
+    "share": 0.00043,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:F45",
+    "label": "F45 (Other somatoform disorders)",
+    "n": 36,
+    "share": 0.00043,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:J02",
+    "label": "J02 (Acute pharyngitis, unspecified)",
+    "n": 36,
+    "share": 0.00043,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:K30",
+    "label": "K30 (Functional dyspepsia)",
+    "n": 36,
+    "share": 0.00043,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:B27",
+    "label": "B27 (Gammaherpesviral mononucleosis without complication)",
+    "n": 35,
+    "share": 0.00042,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:D49",
+    "label": "D49 (Neoplasm of unspecified behavior of brain)",
+    "n": 35,
+    "share": 0.00042,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:G51",
+    "label": "G51 (Bell's palsy)",
+    "n": 35,
+    "share": 0.00042,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R79",
+    "label": "R79 (Abnormal coagulation profile)",
+    "n": 35,
+    "share": 0.00042,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:F11",
+    "label": "F11 (Opioid dependence with withdrawal)",
+    "n": 34,
+    "share": 0.00041,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:N93",
+    "label": "N93 (Abnormal uterine and vaginal bleeding, unspecified)",
+    "n": 34,
+    "share": 0.00041,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:C61",
+    "label": "C61 (Malignant neoplasm of prostate)",
+    "n": 33,
+    "share": 0.0004,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:G91",
+    "label": "G91 (Hydrocephalus, unspecified)",
+    "n": 33,
+    "share": 0.0004,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:O26",
+    "label": "O26 (Other specified pregnancy related conditions, second trimester)",
+    "n": 33,
+    "share": 0.0004,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R09",
+    "label": "R09 (Hypoxemia)",
+    "n": 33,
+    "share": 0.0004,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:T44",
+    "label": "T44 (Poisoning by beta-adrenoreceptor antagonists, accidental (unintentional), initial encounter)",
+    "n": 33,
+    "share": 0.0004,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:M06",
+    "label": "M06 (Rheumatoid arthritis, unspecified)",
+    "n": 32,
+    "share": 0.00039,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R60",
+    "label": "R60 (Localized edema)",
+    "n": 32,
+    "share": 0.00039,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:C24",
+    "label": "C24 (Malignant neoplasm of extrahepatic bile duct)",
+    "n": 31,
+    "share": 0.00037,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:C64",
+    "label": "C64 (Malignant neoplasm of left kidney, except renal pelvis)",
+    "n": 31,
+    "share": 0.00037,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:D46",
+    "label": "D46 (Myelodysplastic syndrome, unspecified)",
+    "n": 31,
+    "share": 0.00037,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:H49",
+    "label": "H49 (Sixth [abducent] nerve palsy, left eye)",
+    "n": 31,
+    "share": 0.00037,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:I73",
+    "label": "I73 (Peripheral vascular disease, unspecified)",
+    "n": 31,
+    "share": 0.00037,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:J70",
+    "label": "J70 (Drug-induced interstitial lung disorders, unspecified)",
+    "n": 31,
+    "share": 0.00037,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:M11",
+    "label": "M11 (Other chondrocalcinosis, right knee)",
+    "n": 31,
+    "share": 0.00037,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:N32",
+    "label": "N32 (Other specified disorders of bladder)",
+    "n": 31,
+    "share": 0.00037,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:O03",
+    "label": "O03 (Incomplete spontaneous abortion without complication)",
+    "n": 31,
+    "share": 0.00037,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:T46",
+    "label": "T46 (Poisoning by other antihypertensive drugs, intentional self-harm, initial encounter)",
+    "n": 31,
+    "share": 0.00037,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:Z51",
+    "label": "Z51 (Encounter for antineoplastic chemotherapy)",
+    "n": 31,
+    "share": 0.00037,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:F01",
+    "label": "F01 (Vascular dementia, unspecified severity, with behavioral disturbance)",
+    "n": 30,
+    "share": 0.00036,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:J01",
+    "label": "J01 (Acute sinusitis, unspecified)",
+    "n": 30,
+    "share": 0.00036,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:J40",
+    "label": "J40 (Bronchitis, not specified as acute or chronic)",
+    "n": 30,
+    "share": 0.00036,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:M70",
+    "label": "M70 (Trochanteric bursitis, left hip)",
+    "n": 30,
+    "share": 0.00036,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:R44",
+    "label": "R44 (Auditory hallucinations)",
+    "n": 30,
+    "share": 0.00036,
+    "in_catalog": false
+   },
+   {
+    "category": "ICD10:S31",
+    "label": "S31 (Puncture wound of abdominal wall with foreign body, right lower quadrant without penetration into peritoneal cavity, initial encounter)",
+    "n": 30,
+    "share": 0.00036,
+    "in_catalog": false
+   },
+   {
+    "category": "rare",
+    "label": "rare categories (each n < 30)",
+    "n": 4962,
+    "share": 0.0597,
+    "in_catalog": false
+   }
+  ]
+ },
+ "by_complaint": {
+  "abdominal_pain": {
+   "n": 12147,
+   "categories": [
+    {
+     "category": "ICD10:K56",
+     "label": "K56 (Unspecified intestinal obstruction)",
+     "n": 877,
+     "share": 0.0722,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K80",
+     "label": "K80 (Calculus of gallbladder with acute cholecystitis without obstruction)",
+     "n": 873,
+     "share": 0.07187,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K85",
+     "label": "K85 (Acute pancreatitis without necrosis or infection, unspecified)",
+     "n": 629,
+     "share": 0.05178,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:R10",
+     "label": "R10 (Unspecified abdominal pain)",
+     "n": 598,
+     "share": 0.04923,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K35",
+     "label": "K35 (Unspecified acute appendicitis)",
+     "n": 551,
+     "share": 0.04536,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K57",
+     "label": "K57 (Diverticulitis of large intestine with perforation and abscess without bleeding)",
+     "n": 470,
+     "share": 0.03869,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:A41",
+     "label": "A41 (Sepsis, unspecified organism)",
+     "n": 427,
+     "share": 0.03515,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K70",
+     "label": "K70 (Alcoholic cirrhosis of liver with ascites)",
+     "n": 296,
+     "share": 0.02437,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K50",
+     "label": "K50 (Crohn's disease of small intestine with intestinal obstruction)",
+     "n": 271,
+     "share": 0.02231,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K91",
+     "label": "K91 (Postprocedural hemorrhage of a digestive system organ or structure following a digestive system procedure)",
+     "n": 253,
+     "share": 0.02083,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K83",
+     "label": "K83 (Obstruction of bile duct)",
+     "n": 228,
+     "share": 0.01877,
+     "in_catalog": false
+    },
+    {
+     "category": "pyelonephritis_urosepsis",
+     "label": "PRIORI-X: pyelonephritis_urosepsis",
+     "n": 225,
+     "share": 0.01852,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:K52",
+     "label": "K52 (Noninfective gastroenteritis and colitis, unspecified)",
+     "n": 185,
+     "share": 0.01523,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T81",
+     "label": "T81 (Infection following a procedure, initial encounter)",
+     "n": 180,
+     "share": 0.01482,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:A08",
+     "label": "A08 (Viral intestinal infection, unspecified)",
+     "n": 174,
+     "share": 0.01432,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:C78",
+     "label": "C78 (Secondary malignant neoplasm of retroperitoneum and peritoneum)",
+     "n": 173,
+     "share": 0.01424,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K59",
+     "label": "K59 (Constipation, unspecified)",
+     "n": 166,
+     "share": 0.01367,
+     "in_catalog": false
+    },
+    {
+     "category": "upper_gi_bleed",
+     "label": "PRIORI-X: upper_gi_bleed",
+     "n": 158,
+     "share": 0.01301,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:A04",
+     "label": "A04 (Enterocolitis due to Clostridium difficile)",
+     "n": 146,
+     "share": 0.01202,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K43",
+     "label": "K43 (Incisional hernia with obstruction, without gangrene)",
+     "n": 138,
+     "share": 0.01136,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K86",
+     "label": "K86 (Other chronic pancreatitis)",
+     "n": 138,
+     "share": 0.01136,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K51",
+     "label": "K51 (Ulcerative colitis, unspecified, without complications)",
+     "n": 126,
+     "share": 0.01037,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K81",
+     "label": "K81 (Acute cholecystitis)",
+     "n": 126,
+     "share": 0.01037,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:G89",
+     "label": "G89 (Neoplasm related pain (acute) (chronic))",
+     "n": 125,
+     "share": 0.01029,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T85",
+     "label": "T85 (Infection and inflammatory reaction due to other internal prosthetic devices, implants and grafts, initial encounter)",
+     "n": 121,
+     "share": 0.00996,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K31",
+     "label": "K31 (Angiodysplasia of stomach and duodenum with bleeding)",
+     "n": 120,
+     "share": 0.00988,
+     "in_catalog": false
+    },
+    {
+     "category": "heart_failure",
+     "label": "PRIORI-X: heart_failure",
+     "n": 113,
+     "share": 0.0093,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:N17",
+     "label": "N17 (Acute kidney failure, unspecified)",
+     "n": 112,
+     "share": 0.00922,
+     "in_catalog": false
+    },
+    {
+     "category": "pneumonia",
+     "label": "PRIORI-X: pneumonia",
+     "n": 102,
+     "share": 0.0084,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:C25",
+     "label": "C25 (Malignant neoplasm of head of pancreas)",
+     "n": 100,
+     "share": 0.00823,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K74",
+     "label": "K74 (Other cirrhosis of liver)",
+     "n": 93,
+     "share": 0.00766,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K65",
+     "label": "K65 (Spontaneous bacterial peritonitis)",
+     "n": 88,
+     "share": 0.00724,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K55",
+     "label": "K55 (Vascular disorder of intestine, unspecified)",
+     "n": 87,
+     "share": 0.00716,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:E10",
+     "label": "E10 (Type 1 diabetes mellitus with ketoacidosis without coma)",
+     "n": 82,
+     "share": 0.00675,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:N83",
+     "label": "N83 (Unspecified ovarian cyst, right side)",
+     "n": 81,
+     "share": 0.00667,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:E11",
+     "label": "E11 (Type 2 diabetes mellitus with hyperglycemia)",
+     "n": 80,
+     "share": 0.00659,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K29",
+     "label": "K29 (Gastritis, unspecified, without bleeding)",
+     "n": 78,
+     "share": 0.00642,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:A09",
+     "label": "A09 (Infectious gastroenteritis and colitis, unspecified)",
+     "n": 75,
+     "share": 0.00617,
+     "in_catalog": false
+    },
+    {
+     "category": "urinary_obstruction",
+     "label": "PRIORI-X: urinary_obstruction",
+     "n": 71,
+     "share": 0.00585,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:K42",
+     "label": "K42 (Umbilical hernia with obstruction, without gangrene)",
+     "n": 69,
+     "share": 0.00568,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K58",
+     "label": "K58 (Irritable bowel syndrome with diarrhea)",
+     "n": 63,
+     "share": 0.00519,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:R11",
+     "label": "R11 (Nausea with vomiting, unspecified)",
+     "n": 60,
+     "share": 0.00494,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:R19",
+     "label": "R19 (Diarrhea, unspecified)",
+     "n": 53,
+     "share": 0.00436,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K72",
+     "label": "K72 (Hepatic failure, unspecified without coma)",
+     "n": 52,
+     "share": 0.00428,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K75",
+     "label": "K75 (Abscess of liver)",
+     "n": 52,
+     "share": 0.00428,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I71",
+     "label": "I71 (Dissection of thoracic aorta)",
+     "n": 50,
+     "share": 0.00412,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T82",
+     "label": "T82 (Thrombosis due to vascular prosthetic devices, implants and grafts, initial encounter)",
+     "n": 50,
+     "share": 0.00412,
+     "in_catalog": false
+    },
+    {
+     "category": "acs",
+     "label": "PRIORI-X: acs",
+     "n": 49,
+     "share": 0.00403,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:C18",
+     "label": "C18 (Malignant neoplasm of sigmoid colon)",
+     "n": 47,
+     "share": 0.00387,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:C22",
+     "label": "C22 (Liver cell carcinoma)",
+     "n": 47,
+     "share": 0.00387,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I81",
+     "label": "I81 (Portal vein thrombosis)",
+     "n": 46,
+     "share": 0.00379,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:O99",
+     "label": "O99 (Diseases of the digestive system complicating pregnancy, first trimester)",
+     "n": 46,
+     "share": 0.00379,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:E87",
+     "label": "E87 (Hypo-osmolality and hyponatremia)",
+     "n": 45,
+     "share": 0.0037,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:F10",
+     "label": "F10 (Alcohol dependence with withdrawal, unspecified)",
+     "n": 44,
+     "share": 0.00362,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K63",
+     "label": "K63 (Perforation of intestine (nontraumatic))",
+     "n": 44,
+     "share": 0.00362,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K94",
+     "label": "K94 (Gastrostomy malfunction)",
+     "n": 43,
+     "share": 0.00354,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T83",
+     "label": "T83 (Infection and inflammatory reaction due to indwelling urethral catheter, initial encounter)",
+     "n": 41,
+     "share": 0.00338,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T86",
+     "label": "T86 (Other complication of kidney transplant)",
+     "n": 37,
+     "share": 0.00305,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K66",
+     "label": "K66 (Hemoperitoneum)",
+     "n": 36,
+     "share": 0.00296,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:C56",
+     "label": "C56 (Malignant neoplasm of unspecified ovary)",
+     "n": 32,
+     "share": 0.00263,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K40",
+     "label": "K40 (Unilateral inguinal hernia, with obstruction, without gangrene, not specified as recurrent)",
+     "n": 32,
+     "share": 0.00263,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:N70",
+     "label": "N70 (Salpingitis and oophoritis, unspecified)",
+     "n": 32,
+     "share": 0.00263,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K28",
+     "label": "K28 (Gastrojejunal ulcer, unspecified as acute or chronic, without hemorrhage or perforation)",
+     "n": 31,
+     "share": 0.00255,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:R50",
+     "label": "R50 (Fever, unspecified)",
+     "n": 30,
+     "share": 0.00247,
+     "in_catalog": false
+    },
+    {
+     "category": "rare",
+     "label": "rare categories (each n < 30)",
+     "n": 2080,
+     "share": 0.17124,
+     "in_catalog": false
+    }
+   ]
+  },
+  "abnormal_labs_imaging": {
+   "n": 5657,
+   "categories": [
+    {
+     "category": "ICD10:N17",
+     "label": "N17 (Acute kidney failure, unspecified)",
+     "n": 523,
+     "share": 0.09245,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:E11",
+     "label": "E11 (Type 2 diabetes mellitus with hyperglycemia)",
+     "n": 220,
+     "share": 0.03889,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:E10",
+     "label": "E10 (Type 1 diabetes mellitus with ketoacidosis without coma)",
+     "n": 200,
+     "share": 0.03535,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:E87",
+     "label": "E87 (Hypo-osmolality and hyponatremia)",
+     "n": 191,
+     "share": 0.03376,
+     "in_catalog": false
+    },
+    {
+     "category": "heart_failure",
+     "label": "PRIORI-X: heart_failure",
+     "n": 164,
+     "share": 0.02899,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:A41",
+     "label": "A41 (Sepsis, unspecified organism)",
+     "n": 160,
+     "share": 0.02828,
+     "in_catalog": false
+    },
+    {
+     "category": "acs",
+     "label": "PRIORI-X: acs",
+     "n": 154,
+     "share": 0.02722,
+     "in_catalog": true
+    },
+    {
+     "category": "upper_gi_bleed",
+     "label": "PRIORI-X: upper_gi_bleed",
+     "n": 134,
+     "share": 0.02369,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:D50",
+     "label": "D50 (Iron deficiency anemia, unspecified)",
+     "n": 113,
+     "share": 0.01998,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:C79",
+     "label": "C79 (Secondary malignant neoplasm of brain)",
+     "n": 109,
+     "share": 0.01927,
+     "in_catalog": false
+    },
+    {
+     "category": "pneumonia",
+     "label": "PRIORI-X: pneumonia",
+     "n": 107,
+     "share": 0.01891,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:K70",
+     "label": "K70 (Alcoholic cirrhosis of liver with ascites)",
+     "n": 100,
+     "share": 0.01768,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:C92",
+     "label": "C92 (Acute myeloblastic leukemia, not having achieved remission)",
+     "n": 94,
+     "share": 0.01662,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I63",
+     "label": "I63 (Cerebral infarction, unspecified)",
+     "n": 92,
+     "share": 0.01626,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T86",
+     "label": "T86 (Other complication of kidney transplant)",
+     "n": 85,
+     "share": 0.01503,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:D62",
+     "label": "D62 (Acute posthemorrhagic anemia)",
+     "n": 82,
+     "share": 0.0145,
+     "in_catalog": false
+    },
+    {
+     "category": "pyelonephritis_urosepsis",
+     "label": "PRIORI-X: pyelonephritis_urosepsis",
+     "n": 78,
+     "share": 0.01379,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:K31",
+     "label": "K31 (Angiodysplasia of stomach and duodenum with bleeding)",
+     "n": 62,
+     "share": 0.01096,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K92",
+     "label": "K92 (Gastrointestinal hemorrhage, unspecified)",
+     "n": 62,
+     "share": 0.01096,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:D64",
+     "label": "D64 (Anemia, unspecified)",
+     "n": 61,
+     "share": 0.01078,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K83",
+     "label": "K83 (Obstruction of bile duct)",
+     "n": 56,
+     "share": 0.0099,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K80",
+     "label": "K80 (Calculus of gallbladder with acute cholecystitis without obstruction)",
+     "n": 53,
+     "share": 0.00937,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I25",
+     "label": "I25 (Atherosclerotic heart disease of native coronary artery with unstable angina pectoris)",
+     "n": 50,
+     "share": 0.00884,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:C71",
+     "label": "C71 (Malignant neoplasm of frontal lobe)",
+     "n": 47,
+     "share": 0.00831,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:D61",
+     "label": "D61 (Other pancytopenia)",
+     "n": 46,
+     "share": 0.00813,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K72",
+     "label": "K72 (Hepatic failure, unspecified without coma)",
+     "n": 43,
+     "share": 0.0076,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:D69",
+     "label": "D69 (Immune thrombocytopenic purpura)",
+     "n": 42,
+     "share": 0.00742,
+     "in_catalog": false
+    },
+    {
+     "category": "pe",
+     "label": "PRIORI-X: pe",
+     "n": 42,
+     "share": 0.00742,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:C34",
+     "label": "C34 (Malignant neoplasm of upper lobe, right bronchus or lung)",
+     "n": 40,
+     "share": 0.00707,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I12",
+     "label": "I12 (Hypertensive chronic kidney disease with stage 5 chronic kidney disease or end stage renal disease)",
+     "n": 38,
+     "share": 0.00672,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:D70",
+     "label": "D70 (Neutropenia, unspecified)",
+     "n": 36,
+     "share": 0.00636,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:C83",
+     "label": "C83 (Diffuse large B-cell lymphoma, extranodal and solid organ sites)",
+     "n": 35,
+     "share": 0.00619,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K85",
+     "label": "K85 (Acute pancreatitis without necrosis or infection, unspecified)",
+     "n": 34,
+     "share": 0.00601,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T82",
+     "label": "T82 (Thrombosis due to vascular prosthetic devices, implants and grafts, initial encounter)",
+     "n": 34,
+     "share": 0.00601,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:C25",
+     "label": "C25 (Malignant neoplasm of head of pancreas)",
+     "n": 33,
+     "share": 0.00583,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K57",
+     "label": "K57 (Diverticulitis of large intestine with perforation and abscess without bleeding)",
+     "n": 32,
+     "share": 0.00566,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:G93",
+     "label": "G93 (Disorder of brain, unspecified)",
+     "n": 31,
+     "share": 0.00548,
+     "in_catalog": false
+    },
+    {
+     "category": "rare",
+     "label": "rare categories (each n < 30)",
+     "n": 2174,
+     "share": 0.3843,
+     "in_catalog": false
+    }
+   ]
+  },
+  "altered_mental_status": {
+   "n": 4314,
+   "categories": [
+    {
+     "category": "metabolic_encephalopathy",
+     "label": "PRIORI-X: metabolic_encephalopathy",
+     "n": 316,
+     "share": 0.07325,
+     "in_catalog": true
+    },
+    {
+     "category": "pneumonia",
+     "label": "PRIORI-X: pneumonia",
+     "n": 296,
+     "share": 0.06861,
+     "in_catalog": true
+    },
+    {
+     "category": "pyelonephritis_urosepsis",
+     "label": "PRIORI-X: pyelonephritis_urosepsis",
+     "n": 277,
+     "share": 0.06421,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:A41",
+     "label": "A41 (Sepsis, unspecified organism)",
+     "n": 269,
+     "share": 0.06236,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I63",
+     "label": "I63 (Cerebral infarction, unspecified)",
+     "n": 224,
+     "share": 0.05192,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K72",
+     "label": "K72 (Hepatic failure, unspecified without coma)",
+     "n": 181,
+     "share": 0.04196,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:G40",
+     "label": "G40 (Epilepsy, unspecified, not intractable, without status epilepticus)",
+     "n": 139,
+     "share": 0.03222,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:N17",
+     "label": "N17 (Acute kidney failure, unspecified)",
+     "n": 96,
+     "share": 0.02225,
+     "in_catalog": false
+    },
+    {
+     "category": "heart_failure",
+     "label": "PRIORI-X: heart_failure",
+     "n": 78,
+     "share": 0.01808,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:I61",
+     "label": "I61 (Other nontraumatic intracerebral hemorrhage)",
+     "n": 72,
+     "share": 0.01669,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K70",
+     "label": "K70 (Alcoholic cirrhosis of liver with ascites)",
+     "n": 72,
+     "share": 0.01669,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:R41",
+     "label": "R41 (Altered mental status, unspecified)",
+     "n": 72,
+     "share": 0.01669,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:E11",
+     "label": "E11 (Type 2 diabetes mellitus with hyperglycemia)",
+     "n": 71,
+     "share": 0.01646,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S06",
+     "label": "S06 (Traumatic subdural hemorrhage without loss of consciousness, initial encounter)",
+     "n": 68,
+     "share": 0.01576,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:J96",
+     "label": "J96 (Acute respiratory failure with hypoxia)",
+     "n": 65,
+     "share": 0.01507,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:G45",
+     "label": "G45 (Transient cerebral ischemic attack, unspecified)",
+     "n": 61,
+     "share": 0.01414,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:C79",
+     "label": "C79 (Secondary malignant neoplasm of brain)",
+     "n": 60,
+     "share": 0.01391,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:F10",
+     "label": "F10 (Alcohol dependence with withdrawal, unspecified)",
+     "n": 56,
+     "share": 0.01298,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T83",
+     "label": "T83 (Infection and inflammatory reaction due to indwelling urethral catheter, initial encounter)",
+     "n": 54,
+     "share": 0.01252,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:F03",
+     "label": "F03 (Unspecified dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety)",
+     "n": 51,
+     "share": 0.01182,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T40",
+     "label": "T40 (Poisoning by other opioids, accidental (unintentional), initial encounter)",
+     "n": 48,
+     "share": 0.01113,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:R56",
+     "label": "R56 (Unspecified convulsions)",
+     "n": 45,
+     "share": 0.01043,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:F29",
+     "label": "F29 (Unspecified psychosis not due to a substance or known physiological condition)",
+     "n": 43,
+     "share": 0.00997,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:C71",
+     "label": "C71 (Malignant neoplasm of frontal lobe)",
+     "n": 41,
+     "share": 0.0095,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:G30",
+     "label": "G30 (Alzheimer's disease, unspecified)",
+     "n": 40,
+     "share": 0.00927,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:E87",
+     "label": "E87 (Hypo-osmolality and hyponatremia)",
+     "n": 39,
+     "share": 0.00904,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:R55",
+     "label": "R55 (Syncope and collapse)",
+     "n": 36,
+     "share": 0.00834,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I95",
+     "label": "I95 (Orthostatic hypotension)",
+     "n": 32,
+     "share": 0.00742,
+     "in_catalog": false
+    },
+    {
+     "category": "rare",
+     "label": "rare categories (each n < 30)",
+     "n": 1412,
+     "share": 0.32731,
+     "in_catalog": false
+    }
+   ]
+  },
+  "back_pain": {
+   "n": 1639,
+   "categories": [
+    {
+     "category": "ICD10:M51",
+     "label": "M51 (Intervertebral disc disorders with radiculopathy, lumbar region)",
+     "n": 146,
+     "share": 0.08908,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:M54",
+     "label": "M54 (Low back pain)",
+     "n": 136,
+     "share": 0.08298,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:M48",
+     "label": "M48 (Spinal stenosis, cervical region)",
+     "n": 98,
+     "share": 0.05979,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:C79",
+     "label": "C79 (Secondary malignant neoplasm of brain)",
+     "n": 66,
+     "share": 0.04027,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:M46",
+     "label": "M46 (Osteomyelitis of vertebra, lumbar region)",
+     "n": 66,
+     "share": 0.04027,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:G89",
+     "label": "G89 (Neoplasm related pain (acute) (chronic))",
+     "n": 59,
+     "share": 0.036,
+     "in_catalog": false
+    },
+    {
+     "category": "pyelonephritis_urosepsis",
+     "label": "PRIORI-X: pyelonephritis_urosepsis",
+     "n": 53,
+     "share": 0.03234,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:S32",
+     "label": "S32 (Unspecified fracture of first lumbar vertebra, initial encounter for closed fracture)",
+     "n": 46,
+     "share": 0.02807,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:A41",
+     "label": "A41 (Sepsis, unspecified organism)",
+     "n": 43,
+     "share": 0.02624,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:M84",
+     "label": "M84 (Pathological fracture in neoplastic disease, other specified site, initial encounter for fracture)",
+     "n": 34,
+     "share": 0.02074,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:M47",
+     "label": "M47 (Other spondylosis with myelopathy, cervical region)",
+     "n": 31,
+     "share": 0.01891,
+     "in_catalog": false
+    },
+    {
+     "category": "pneumonia",
+     "label": "PRIORI-X: pneumonia",
+     "n": 30,
+     "share": 0.0183,
+     "in_catalog": true
+    },
+    {
+     "category": "rare",
+     "label": "rare categories (each n < 30)",
+     "n": 831,
+     "share": 0.50702,
+     "in_catalog": false
+    }
+   ]
+  },
+  "chest_pain": {
+   "n": 5384,
+   "categories": [
+    {
+     "category": "acs",
+     "label": "PRIORI-X: acs",
+     "n": 821,
+     "share": 0.15249,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:R07",
+     "label": "R07 (Other chest pain)",
+     "n": 682,
+     "share": 0.12667,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I25",
+     "label": "I25 (Atherosclerotic heart disease of native coronary artery with unstable angina pectoris)",
+     "n": 633,
+     "share": 0.11757,
+     "in_catalog": false
+    },
+    {
+     "category": "heart_failure",
+     "label": "PRIORI-X: heart_failure",
+     "n": 458,
+     "share": 0.08507,
+     "in_catalog": true
+    },
+    {
+     "category": "pneumonia",
+     "label": "PRIORI-X: pneumonia",
+     "n": 191,
+     "share": 0.03548,
+     "in_catalog": true
+    },
+    {
+     "category": "pe",
+     "label": "PRIORI-X: pe",
+     "n": 147,
+     "share": 0.0273,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:I48",
+     "label": "I48 (Unspecified atrial fibrillation)",
+     "n": 143,
+     "share": 0.02656,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:J44",
+     "label": "J44 (Chronic obstructive pulmonary disease with (acute) exacerbation)",
+     "n": 86,
+     "share": 0.01597,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T82",
+     "label": "T82 (Thrombosis due to vascular prosthetic devices, implants and grafts, initial encounter)",
+     "n": 78,
+     "share": 0.01449,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I16",
+     "label": "I16 (Hypertensive urgency)",
+     "n": 75,
+     "share": 0.01393,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I30",
+     "label": "I30 (Acute pericarditis, unspecified)",
+     "n": 69,
+     "share": 0.01282,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I31",
+     "label": "I31 (Pericardial effusion (noninflammatory))",
+     "n": 67,
+     "share": 0.01244,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I47",
+     "label": "I47 (Ventricular tachycardia)",
+     "n": 62,
+     "share": 0.01152,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:A41",
+     "label": "A41 (Sepsis, unspecified organism)",
+     "n": 49,
+     "share": 0.0091,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K80",
+     "label": "K80 (Calculus of gallbladder with acute cholecystitis without obstruction)",
+     "n": 46,
+     "share": 0.00854,
+     "in_catalog": false
+    },
+    {
+     "category": "pyelonephritis_urosepsis",
+     "label": "PRIORI-X: pyelonephritis_urosepsis",
+     "n": 44,
+     "share": 0.00817,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:R10",
+     "label": "R10 (Unspecified abdominal pain)",
+     "n": 40,
+     "share": 0.00743,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:J93",
+     "label": "J93 (Other pneumothorax)",
+     "n": 39,
+     "share": 0.00724,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:N17",
+     "label": "N17 (Acute kidney failure, unspecified)",
+     "n": 39,
+     "share": 0.00724,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K21",
+     "label": "K21 (Gastro-esophageal reflux disease without esophagitis)",
+     "n": 37,
+     "share": 0.00687,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:M94",
+     "label": "M94 (Chondrocostal junction syndrome [Tietze])",
+     "n": 36,
+     "share": 0.00669,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I71",
+     "label": "I71 (Dissection of thoracic aorta)",
+     "n": 35,
+     "share": 0.0065,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:C34",
+     "label": "C34 (Malignant neoplasm of upper lobe, right bronchus or lung)",
+     "n": 32,
+     "share": 0.00594,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I95",
+     "label": "I95 (Orthostatic hypotension)",
+     "n": 31,
+     "share": 0.00576,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:G89",
+     "label": "G89 (Neoplasm related pain (acute) (chronic))",
+     "n": 30,
+     "share": 0.00557,
+     "in_catalog": false
+    },
+    {
+     "category": "rare",
+     "label": "rare categories (each n < 30)",
+     "n": 1414,
+     "share": 0.26263,
+     "in_catalog": false
+    }
+   ]
+  },
+  "cough_respiratory": {
+   "n": 2080,
+   "categories": [
+    {
+     "category": "pneumonia",
+     "label": "PRIORI-X: pneumonia",
+     "n": 498,
+     "share": 0.23942,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:J45",
+     "label": "J45 (Unspecified asthma with (acute) exacerbation)",
+     "n": 185,
+     "share": 0.08894,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:J44",
+     "label": "J44 (Chronic obstructive pulmonary disease with (acute) exacerbation)",
+     "n": 149,
+     "share": 0.07163,
+     "in_catalog": false
+    },
+    {
+     "category": "heart_failure",
+     "label": "PRIORI-X: heart_failure",
+     "n": 147,
+     "share": 0.07067,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:J10",
+     "label": "J10 (Influenza due to other identified influenza virus with other respiratory manifestations)",
+     "n": 68,
+     "share": 0.03269,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:J11",
+     "label": "J11 (Influenza due to unidentified influenza virus with other respiratory manifestations)",
+     "n": 68,
+     "share": 0.03269,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:A41",
+     "label": "A41 (Sepsis, unspecified organism)",
+     "n": 65,
+     "share": 0.03125,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:J06",
+     "label": "J06 (Acute upper respiratory infection, unspecified)",
+     "n": 54,
+     "share": 0.02596,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:C34",
+     "label": "C34 (Malignant neoplasm of upper lobe, right bronchus or lung)",
+     "n": 34,
+     "share": 0.01635,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:J20",
+     "label": "J20 (Acute bronchitis due to other specified organisms)",
+     "n": 33,
+     "share": 0.01587,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:R04",
+     "label": "R04 (Epistaxis)",
+     "n": 32,
+     "share": 0.01538,
+     "in_catalog": false
+    },
+    {
+     "category": "rare",
+     "label": "rare categories (each n < 30)",
+     "n": 747,
+     "share": 0.35913,
+     "in_catalog": false
+    }
+   ]
+  },
+  "dizziness": {
+   "n": 1698,
+   "categories": [
+    {
+     "category": "ICD10:H81",
+     "label": "H81 (Benign paroxysmal vertigo, unspecified ear)",
+     "n": 144,
+     "share": 0.08481,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I63",
+     "label": "I63 (Cerebral infarction, unspecified)",
+     "n": 102,
+     "share": 0.06007,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:R42",
+     "label": "R42 (Dizziness and giddiness)",
+     "n": 98,
+     "share": 0.05771,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I95",
+     "label": "I95 (Orthostatic hypotension)",
+     "n": 90,
+     "share": 0.053,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:R55",
+     "label": "R55 (Syncope and collapse)",
+     "n": 59,
+     "share": 0.03475,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:N17",
+     "label": "N17 (Acute kidney failure, unspecified)",
+     "n": 58,
+     "share": 0.03416,
+     "in_catalog": false
+    },
+    {
+     "category": "heart_failure",
+     "label": "PRIORI-X: heart_failure",
+     "n": 43,
+     "share": 0.02532,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:I48",
+     "label": "I48 (Unspecified atrial fibrillation)",
+     "n": 43,
+     "share": 0.02532,
+     "in_catalog": false
+    },
+    {
+     "category": "pyelonephritis_urosepsis",
+     "label": "PRIORI-X: pyelonephritis_urosepsis",
+     "n": 36,
+     "share": 0.0212,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:E86",
+     "label": "E86 (Dehydration)",
+     "n": 36,
+     "share": 0.0212,
+     "in_catalog": false
+    },
+    {
+     "category": "upper_gi_bleed",
+     "label": "PRIORI-X: upper_gi_bleed",
+     "n": 35,
+     "share": 0.02061,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:I47",
+     "label": "I47 (Ventricular tachycardia)",
+     "n": 31,
+     "share": 0.01826,
+     "in_catalog": false
+    },
+    {
+     "category": "rare",
+     "label": "rare categories (each n < 30)",
+     "n": 923,
+     "share": 0.54358,
+     "in_catalog": false
+    }
+   ]
+  },
+  "dyspnea": {
+   "n": 7225,
+   "categories": [
+    {
+     "category": "heart_failure",
+     "label": "PRIORI-X: heart_failure",
+     "n": 1836,
+     "share": 0.25412,
+     "in_catalog": true
+    },
+    {
+     "category": "pneumonia",
+     "label": "PRIORI-X: pneumonia",
+     "n": 877,
+     "share": 0.12138,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:J44",
+     "label": "J44 (Chronic obstructive pulmonary disease with (acute) exacerbation)",
+     "n": 486,
+     "share": 0.06727,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:J96",
+     "label": "J96 (Acute respiratory failure with hypoxia)",
+     "n": 392,
+     "share": 0.05426,
+     "in_catalog": false
+    },
+    {
+     "category": "pe",
+     "label": "PRIORI-X: pe",
+     "n": 224,
+     "share": 0.031,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:A41",
+     "label": "A41 (Sepsis, unspecified organism)",
+     "n": 189,
+     "share": 0.02616,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:J45",
+     "label": "J45 (Unspecified asthma with (acute) exacerbation)",
+     "n": 162,
+     "share": 0.02242,
+     "in_catalog": false
+    },
+    {
+     "category": "acs",
+     "label": "PRIORI-X: acs",
+     "n": 148,
+     "share": 0.02048,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:C34",
+     "label": "C34 (Malignant neoplasm of upper lobe, right bronchus or lung)",
+     "n": 131,
+     "share": 0.01813,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I48",
+     "label": "I48 (Unspecified atrial fibrillation)",
+     "n": 115,
+     "share": 0.01592,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:R06",
+     "label": "R06 (Dyspnea, unspecified)",
+     "n": 101,
+     "share": 0.01398,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:C78",
+     "label": "C78 (Secondary malignant neoplasm of retroperitoneum and peritoneum)",
+     "n": 90,
+     "share": 0.01246,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:J90",
+     "label": "J90 (Pleural effusion, not elsewhere classified)",
+     "n": 77,
+     "share": 0.01066,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:J84",
+     "label": "J84 (Other specified interstitial pulmonary diseases)",
+     "n": 72,
+     "share": 0.00997,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:N17",
+     "label": "N17 (Acute kidney failure, unspecified)",
+     "n": 71,
+     "share": 0.00983,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:J95",
+     "label": "J95 (Other postprocedural complications and disorders of respiratory system, not elsewhere classified)",
+     "n": 68,
+     "share": 0.00941,
+     "in_catalog": false
+    },
+    {
+     "category": "pyelonephritis_urosepsis",
+     "label": "PRIORI-X: pyelonephritis_urosepsis",
+     "n": 52,
+     "share": 0.0072,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:I25",
+     "label": "I25 (Atherosclerotic heart disease of native coronary artery with unstable angina pectoris)",
+     "n": 49,
+     "share": 0.00678,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I31",
+     "label": "I31 (Pericardial effusion (noninflammatory))",
+     "n": 48,
+     "share": 0.00664,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:J10",
+     "label": "J10 (Influenza due to other identified influenza virus with other respiratory manifestations)",
+     "n": 47,
+     "share": 0.00651,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I16",
+     "label": "I16 (Hypertensive urgency)",
+     "n": 44,
+     "share": 0.00609,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:E87",
+     "label": "E87 (Hypo-osmolality and hyponatremia)",
+     "n": 42,
+     "share": 0.00581,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:J11",
+     "label": "J11 (Influenza due to unidentified influenza virus with other respiratory manifestations)",
+     "n": 41,
+     "share": 0.00567,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I35",
+     "label": "I35 (Nonrheumatic aortic (valve) stenosis)",
+     "n": 38,
+     "share": 0.00526,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:J93",
+     "label": "J93 (Other pneumothorax)",
+     "n": 37,
+     "share": 0.00512,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:J06",
+     "label": "J06 (Acute upper respiratory infection, unspecified)",
+     "n": 36,
+     "share": 0.00498,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:E11",
+     "label": "E11 (Type 2 diabetes mellitus with hyperglycemia)",
+     "n": 34,
+     "share": 0.00471,
+     "in_catalog": false
+    },
+    {
+     "category": "upper_gi_bleed",
+     "label": "PRIORI-X: upper_gi_bleed",
+     "n": 34,
+     "share": 0.00471,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:J39",
+     "label": "J39 (Other specified diseases of upper respiratory tract)",
+     "n": 33,
+     "share": 0.00457,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K70",
+     "label": "K70 (Alcoholic cirrhosis of liver with ascites)",
+     "n": 33,
+     "share": 0.00457,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K74",
+     "label": "K74 (Other cirrhosis of liver)",
+     "n": 33,
+     "share": 0.00457,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T82",
+     "label": "T82 (Thrombosis due to vascular prosthetic devices, implants and grafts, initial encounter)",
+     "n": 33,
+     "share": 0.00457,
+     "in_catalog": false
+    },
+    {
+     "category": "rare",
+     "label": "rare categories (each n < 30)",
+     "n": 1552,
+     "share": 0.21481,
+     "in_catalog": false
+    }
+   ]
+  },
+  "fall_trauma": {
+   "n": 5880,
+   "categories": [
+    {
+     "category": "ICD10:S72",
+     "label": "S72 (Displaced intertrochanteric fracture of left femur, initial encounter for closed fracture)",
+     "n": 816,
+     "share": 0.13878,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S82",
+     "label": "S82 (Displaced trimalleolar fracture of right lower leg, initial encounter for closed fracture)",
+     "n": 563,
+     "share": 0.09575,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S06",
+     "label": "S06 (Traumatic subdural hemorrhage without loss of consciousness, initial encounter)",
+     "n": 523,
+     "share": 0.08895,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S22",
+     "label": "S22 (Multiple fractures of ribs, right side, initial encounter for closed fracture)",
+     "n": 431,
+     "share": 0.0733,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S02",
+     "label": "S02 (Other fracture of base of skull, initial encounter for closed fracture)",
+     "n": 277,
+     "share": 0.04711,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S32",
+     "label": "S32 (Unspecified fracture of first lumbar vertebra, initial encounter for closed fracture)",
+     "n": 237,
+     "share": 0.04031,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S27",
+     "label": "S27 (Traumatic pneumothorax, initial encounter)",
+     "n": 231,
+     "share": 0.03929,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S12",
+     "label": "S12 (Unspecified displaced fracture of sixth cervical vertebra, initial encounter for closed fracture)",
+     "n": 216,
+     "share": 0.03673,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S52",
+     "label": "S52 (Other intraarticular fracture of lower end of left radius, initial encounter for closed fracture)",
+     "n": 192,
+     "share": 0.03265,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S42",
+     "label": "S42 (Unspecified displaced fracture of surgical neck of right humerus, initial encounter for closed fracture)",
+     "n": 183,
+     "share": 0.03112,
+     "in_catalog": false
+    },
+    {
+     "category": "pyelonephritis_urosepsis",
+     "label": "PRIORI-X: pyelonephritis_urosepsis",
+     "n": 90,
+     "share": 0.01531,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:S36",
+     "label": "S36 (Moderate laceration of spleen, initial encounter)",
+     "n": 75,
+     "share": 0.01276,
+     "in_catalog": false
+    },
+    {
+     "category": "pneumonia",
+     "label": "PRIORI-X: pneumonia",
+     "n": 74,
+     "share": 0.01259,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:R55",
+     "label": "R55 (Syncope and collapse)",
+     "n": 65,
+     "share": 0.01105,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:N17",
+     "label": "N17 (Acute kidney failure, unspecified)",
+     "n": 58,
+     "share": 0.00986,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I95",
+     "label": "I95 (Orthostatic hypotension)",
+     "n": 55,
+     "share": 0.00935,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S01",
+     "label": "S01 (Laceration without foreign body of scalp, initial encounter)",
+     "n": 55,
+     "share": 0.00935,
+     "in_catalog": false
+    },
+    {
+     "category": "heart_failure",
+     "label": "PRIORI-X: heart_failure",
+     "n": 51,
+     "share": 0.00867,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:T84",
+     "label": "T84 (Infection and inflammatory reaction due to internal right knee prosthesis, initial encounter)",
+     "n": 51,
+     "share": 0.00867,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S62",
+     "label": "S62 (Displaced fracture of proximal phalanx of left index finger, initial encounter for open fracture)",
+     "n": 50,
+     "share": 0.0085,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S92",
+     "label": "S92 (Unspecified fracture of left calcaneus, initial encounter for closed fracture)",
+     "n": 49,
+     "share": 0.00833,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:A41",
+     "label": "A41 (Sepsis, unspecified organism)",
+     "n": 48,
+     "share": 0.00816,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S68",
+     "label": "S68 (Partial traumatic metacarpophalangeal amputation of left thumb, initial encounter)",
+     "n": 46,
+     "share": 0.00782,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S14",
+     "label": "S14 (Central cord syndrome at C3 level of cervical spinal cord, initial encounter)",
+     "n": 40,
+     "share": 0.0068,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:M84",
+     "label": "M84 (Pathological fracture in neoplastic disease, other specified site, initial encounter for fracture)",
+     "n": 38,
+     "share": 0.00646,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:F10",
+     "label": "F10 (Alcohol dependence with withdrawal, unspecified)",
+     "n": 36,
+     "share": 0.00612,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:L03",
+     "label": "L03 (Cellulitis of left lower limb)",
+     "n": 35,
+     "share": 0.00595,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I63",
+     "label": "I63 (Cerebral infarction, unspecified)",
+     "n": 34,
+     "share": 0.00578,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:G40",
+     "label": "G40 (Epilepsy, unspecified, not intractable, without status epilepticus)",
+     "n": 33,
+     "share": 0.00561,
+     "in_catalog": false
+    },
+    {
+     "category": "rare",
+     "label": "rare categories (each n < 30)",
+     "n": 1228,
+     "share": 0.20884,
+     "in_catalog": false
+    }
+   ]
+  },
+  "fever": {
+   "n": 3485,
+   "categories": [
+    {
+     "category": "ICD10:A41",
+     "label": "A41 (Sepsis, unspecified organism)",
+     "n": 463,
+     "share": 0.13286,
+     "in_catalog": false
+    },
+    {
+     "category": "pneumonia",
+     "label": "PRIORI-X: pneumonia",
+     "n": 433,
+     "share": 0.12425,
+     "in_catalog": true
+    },
+    {
+     "category": "pyelonephritis_urosepsis",
+     "label": "PRIORI-X: pyelonephritis_urosepsis",
+     "n": 313,
+     "share": 0.08981,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:R50",
+     "label": "R50 (Fever, unspecified)",
+     "n": 218,
+     "share": 0.06255,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:D70",
+     "label": "D70 (Neutropenia, unspecified)",
+     "n": 159,
+     "share": 0.04562,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T81",
+     "label": "T81 (Infection following a procedure, initial encounter)",
+     "n": 146,
+     "share": 0.04189,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T80",
+     "label": "T80 (Bloodstream infection due to central venous catheter, initial encounter)",
+     "n": 83,
+     "share": 0.02382,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T83",
+     "label": "T83 (Infection and inflammatory reaction due to indwelling urethral catheter, initial encounter)",
+     "n": 82,
+     "share": 0.02353,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K83",
+     "label": "K83 (Obstruction of bile duct)",
+     "n": 72,
+     "share": 0.02066,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:L03",
+     "label": "L03 (Cellulitis of left lower limb)",
+     "n": 63,
+     "share": 0.01808,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T85",
+     "label": "T85 (Infection and inflammatory reaction due to other internal prosthetic devices, implants and grafts, initial encounter)",
+     "n": 56,
+     "share": 0.01607,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:B34",
+     "label": "B34 (Viral infection, unspecified)",
+     "n": 48,
+     "share": 0.01377,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T86",
+     "label": "T86 (Other complication of kidney transplant)",
+     "n": 40,
+     "share": 0.01148,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T82",
+     "label": "T82 (Thrombosis due to vascular prosthetic devices, implants and grafts, initial encounter)",
+     "n": 35,
+     "share": 0.01004,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:J06",
+     "label": "J06 (Acute upper respiratory infection, unspecified)",
+     "n": 33,
+     "share": 0.00947,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:A04",
+     "label": "A04 (Enterocolitis due to Clostridium difficile)",
+     "n": 30,
+     "share": 0.00861,
+     "in_catalog": false
+    },
+    {
+     "category": "rare",
+     "label": "rare categories (each n < 30)",
+     "n": 1211,
+     "share": 0.34749,
+     "in_catalog": false
+    }
+   ]
+  },
+  "focal_neuro": {
+   "n": 3623,
+   "categories": [
+    {
+     "category": "ICD10:I63",
+     "label": "I63 (Cerebral infarction, unspecified)",
+     "n": 996,
+     "share": 0.27491,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S06",
+     "label": "S06 (Traumatic subdural hemorrhage without loss of consciousness, initial encounter)",
+     "n": 405,
+     "share": 0.11179,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I61",
+     "label": "I61 (Other nontraumatic intracerebral hemorrhage)",
+     "n": 391,
+     "share": 0.10792,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:G45",
+     "label": "G45 (Transient cerebral ischemic attack, unspecified)",
+     "n": 162,
+     "share": 0.04471,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I60",
+     "label": "I60 (Nontraumatic subarachnoid hemorrhage, unspecified)",
+     "n": 161,
+     "share": 0.04444,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I62",
+     "label": "I62 (Nontraumatic acute subdural hemorrhage)",
+     "n": 101,
+     "share": 0.02788,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:G43",
+     "label": "G43 (Migraine, unspecified, not intractable, without status migrainosus)",
+     "n": 68,
+     "share": 0.01877,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:C79",
+     "label": "C79 (Secondary malignant neoplasm of brain)",
+     "n": 54,
+     "share": 0.0149,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:R20",
+     "label": "R20 (Anesthesia of skin)",
+     "n": 54,
+     "share": 0.0149,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:G40",
+     "label": "G40 (Epilepsy, unspecified, not intractable, without status epilepticus)",
+     "n": 43,
+     "share": 0.01187,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:R47",
+     "label": "R47 (Aphasia)",
+     "n": 36,
+     "share": 0.00994,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I69",
+     "label": "I69 (Other sequelae of cerebral infarction)",
+     "n": 33,
+     "share": 0.00911,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:E85",
+     "label": "E85 (Organ-limited amyloidosis)",
+     "n": 30,
+     "share": 0.00828,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:R56",
+     "label": "R56 (Unspecified convulsions)",
+     "n": 30,
+     "share": 0.00828,
+     "in_catalog": false
+    },
+    {
+     "category": "rare",
+     "label": "rare categories (each n < 30)",
+     "n": 1059,
+     "share": 0.2923,
+     "in_catalog": false
+    }
+   ]
+  },
+  "gi_bleed": {
+   "n": 2258,
+   "categories": [
+    {
+     "category": "upper_gi_bleed",
+     "label": "PRIORI-X: upper_gi_bleed",
+     "n": 566,
+     "share": 0.25066,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:K57",
+     "label": "K57 (Diverticulitis of large intestine with perforation and abscess without bleeding)",
+     "n": 299,
+     "share": 0.13242,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K91",
+     "label": "K91 (Postprocedural hemorrhage of a digestive system organ or structure following a digestive system procedure)",
+     "n": 153,
+     "share": 0.06776,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K92",
+     "label": "K92 (Gastrointestinal hemorrhage, unspecified)",
+     "n": 139,
+     "share": 0.06156,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K62",
+     "label": "K62 (Hemorrhage of anus and rectum)",
+     "n": 121,
+     "share": 0.05359,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K64",
+     "label": "K64 (Other hemorrhoids)",
+     "n": 88,
+     "share": 0.03897,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K70",
+     "label": "K70 (Alcoholic cirrhosis of liver with ascites)",
+     "n": 71,
+     "share": 0.03144,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K55",
+     "label": "K55 (Vascular disorder of intestine, unspecified)",
+     "n": 49,
+     "share": 0.0217,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K51",
+     "label": "K51 (Ulcerative colitis, unspecified, without complications)",
+     "n": 44,
+     "share": 0.01949,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K31",
+     "label": "K31 (Angiodysplasia of stomach and duodenum with bleeding)",
+     "n": 41,
+     "share": 0.01816,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:A41",
+     "label": "A41 (Sepsis, unspecified organism)",
+     "n": 36,
+     "share": 0.01594,
+     "in_catalog": false
+    },
+    {
+     "category": "rare",
+     "label": "rare categories (each n < 30)",
+     "n": 651,
+     "share": 0.28831,
+     "in_catalog": false
+    }
+   ]
+  },
+  "headache": {
+   "n": 1234,
+   "categories": [
+    {
+     "category": "ICD10:G43",
+     "label": "G43 (Migraine, unspecified, not intractable, without status migrainosus)",
+     "n": 86,
+     "share": 0.06969,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:R51",
+     "label": "R51 (Headache)",
+     "n": 74,
+     "share": 0.05997,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I63",
+     "label": "I63 (Cerebral infarction, unspecified)",
+     "n": 56,
+     "share": 0.04538,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I60",
+     "label": "I60 (Nontraumatic subarachnoid hemorrhage, unspecified)",
+     "n": 41,
+     "share": 0.03323,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I16",
+     "label": "I16 (Hypertensive urgency)",
+     "n": 40,
+     "share": 0.03241,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:C79",
+     "label": "C79 (Secondary malignant neoplasm of brain)",
+     "n": 36,
+     "share": 0.02917,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:G44",
+     "label": "G44 (Other headache syndrome)",
+     "n": 36,
+     "share": 0.02917,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I62",
+     "label": "I62 (Nontraumatic acute subdural hemorrhage)",
+     "n": 36,
+     "share": 0.02917,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:G93",
+     "label": "G93 (Disorder of brain, unspecified)",
+     "n": 31,
+     "share": 0.02512,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I61",
+     "label": "I61 (Other nontraumatic intracerebral hemorrhage)",
+     "n": 31,
+     "share": 0.02512,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I67",
+     "label": "I67 (Cerebral aneurysm, nonruptured)",
+     "n": 31,
+     "share": 0.02512,
+     "in_catalog": false
+    },
+    {
+     "category": "rare",
+     "label": "rare categories (each n < 30)",
+     "n": 736,
+     "share": 0.59643,
+     "in_catalog": false
+    }
+   ]
+  },
+  "hypotension_shock": {
+   "n": 1045,
+   "categories": [
+    {
+     "category": "ICD10:A41",
+     "label": "A41 (Sepsis, unspecified organism)",
+     "n": 157,
+     "share": 0.15024,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I95",
+     "label": "I95 (Orthostatic hypotension)",
+     "n": 95,
+     "share": 0.09091,
+     "in_catalog": false
+    },
+    {
+     "category": "pneumonia",
+     "label": "PRIORI-X: pneumonia",
+     "n": 70,
+     "share": 0.06699,
+     "in_catalog": true
+    },
+    {
+     "category": "acs",
+     "label": "PRIORI-X: acs",
+     "n": 42,
+     "share": 0.04019,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:I46",
+     "label": "I46 (Cardiac arrest, cause unspecified)",
+     "n": 39,
+     "share": 0.03732,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:N17",
+     "label": "N17 (Acute kidney failure, unspecified)",
+     "n": 39,
+     "share": 0.03732,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T82",
+     "label": "T82 (Thrombosis due to vascular prosthetic devices, implants and grafts, initial encounter)",
+     "n": 32,
+     "share": 0.03062,
+     "in_catalog": false
+    },
+    {
+     "category": "rare",
+     "label": "rare categories (each n < 30)",
+     "n": 571,
+     "share": 0.54641,
+     "in_catalog": false
+    }
+   ]
+  },
+  "leg_pain_swelling": {
+   "n": 1557,
+   "categories": [
+    {
+     "category": "heart_failure",
+     "label": "PRIORI-X: heart_failure",
+     "n": 186,
+     "share": 0.11946,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:L03",
+     "label": "L03 (Cellulitis of left lower limb)",
+     "n": 176,
+     "share": 0.11304,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I82",
+     "label": "I82 (Acute embolism and thrombosis of left femoral vein)",
+     "n": 142,
+     "share": 0.0912,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:E11",
+     "label": "E11 (Type 2 diabetes mellitus with hyperglycemia)",
+     "n": 46,
+     "share": 0.02954,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S72",
+     "label": "S72 (Displaced intertrochanteric fracture of left femur, initial encounter for closed fracture)",
+     "n": 46,
+     "share": 0.02954,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T82",
+     "label": "T82 (Thrombosis due to vascular prosthetic devices, implants and grafts, initial encounter)",
+     "n": 44,
+     "share": 0.02826,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:A41",
+     "label": "A41 (Sepsis, unspecified organism)",
+     "n": 38,
+     "share": 0.02441,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I70",
+     "label": "I70 (Atherosclerosis of native arteries of extremities with gangrene, right leg)",
+     "n": 35,
+     "share": 0.02248,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:M79",
+     "label": "M79 (Nontraumatic hematoma of soft tissue)",
+     "n": 33,
+     "share": 0.02119,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S82",
+     "label": "S82 (Displaced trimalleolar fracture of right lower leg, initial encounter for closed fracture)",
+     "n": 31,
+     "share": 0.01991,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T81",
+     "label": "T81 (Infection following a procedure, initial encounter)",
+     "n": 31,
+     "share": 0.01991,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:N17",
+     "label": "N17 (Acute kidney failure, unspecified)",
+     "n": 30,
+     "share": 0.01927,
+     "in_catalog": false
+    },
+    {
+     "category": "rare",
+     "label": "rare categories (each n < 30)",
+     "n": 719,
+     "share": 0.46179,
+     "in_catalog": false
+    }
+   ]
+  },
+  "msk_pain": {
+   "n": 2963,
+   "categories": [
+    {
+     "category": "ICD10:S72",
+     "label": "S72 (Displaced intertrochanteric fracture of left femur, initial encounter for closed fracture)",
+     "n": 223,
+     "share": 0.07526,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:L03",
+     "label": "L03 (Cellulitis of left lower limb)",
+     "n": 200,
+     "share": 0.0675,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:E11",
+     "label": "E11 (Type 2 diabetes mellitus with hyperglycemia)",
+     "n": 155,
+     "share": 0.05231,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T84",
+     "label": "T84 (Infection and inflammatory reaction due to internal right knee prosthesis, initial encounter)",
+     "n": 151,
+     "share": 0.05096,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:A41",
+     "label": "A41 (Sepsis, unspecified organism)",
+     "n": 74,
+     "share": 0.02497,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S82",
+     "label": "S82 (Displaced trimalleolar fracture of right lower leg, initial encounter for closed fracture)",
+     "n": 74,
+     "share": 0.02497,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:M00",
+     "label": "M00 (Pyogenic arthritis, unspecified)",
+     "n": 71,
+     "share": 0.02396,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T82",
+     "label": "T82 (Thrombosis due to vascular prosthetic devices, implants and grafts, initial encounter)",
+     "n": 70,
+     "share": 0.02362,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T81",
+     "label": "T81 (Infection following a procedure, initial encounter)",
+     "n": 67,
+     "share": 0.02261,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:L02",
+     "label": "L02 (Cutaneous abscess of buttock)",
+     "n": 54,
+     "share": 0.01822,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:M25",
+     "label": "M25 (Pain in left hip)",
+     "n": 54,
+     "share": 0.01822,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I70",
+     "label": "I70 (Atherosclerosis of native arteries of extremities with gangrene, right leg)",
+     "n": 48,
+     "share": 0.0162,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:M10",
+     "label": "M10 (Gout, unspecified)",
+     "n": 47,
+     "share": 0.01586,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S42",
+     "label": "S42 (Unspecified displaced fracture of surgical neck of right humerus, initial encounter for closed fracture)",
+     "n": 45,
+     "share": 0.01519,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:M86",
+     "label": "M86 (Other osteomyelitis, ankle and foot)",
+     "n": 44,
+     "share": 0.01485,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I82",
+     "label": "I82 (Acute embolism and thrombosis of left femoral vein)",
+     "n": 43,
+     "share": 0.01451,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:E10",
+     "label": "E10 (Type 1 diabetes mellitus with ketoacidosis without coma)",
+     "n": 40,
+     "share": 0.0135,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:M79",
+     "label": "M79 (Nontraumatic hematoma of soft tissue)",
+     "n": 40,
+     "share": 0.0135,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:M84",
+     "label": "M84 (Pathological fracture in neoplastic disease, other specified site, initial encounter for fracture)",
+     "n": 38,
+     "share": 0.01282,
+     "in_catalog": false
+    },
+    {
+     "category": "heart_failure",
+     "label": "PRIORI-X: heart_failure",
+     "n": 37,
+     "share": 0.01249,
+     "in_catalog": true
+    },
+    {
+     "category": "pyelonephritis_urosepsis",
+     "label": "PRIORI-X: pyelonephritis_urosepsis",
+     "n": 36,
+     "share": 0.01215,
+     "in_catalog": true
+    },
+    {
+     "category": "pneumonia",
+     "label": "PRIORI-X: pneumonia",
+     "n": 36,
+     "share": 0.01215,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:I74",
+     "label": "I74 (Embolism and thrombosis of arteries of the lower extremities)",
+     "n": 36,
+     "share": 0.01215,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:C79",
+     "label": "C79 (Secondary malignant neoplasm of brain)",
+     "n": 35,
+     "share": 0.01181,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S32",
+     "label": "S32 (Unspecified fracture of first lumbar vertebra, initial encounter for closed fracture)",
+     "n": 35,
+     "share": 0.01181,
+     "in_catalog": false
+    },
+    {
+     "category": "rare",
+     "label": "rare categories (each n < 30)",
+     "n": 1210,
+     "share": 0.40837,
+     "in_catalog": false
+    }
+   ]
+  },
+  "nausea_vomiting_diarrhea": {
+   "n": 2683,
+   "categories": [
+    {
+     "category": "ICD10:A08",
+     "label": "A08 (Viral intestinal infection, unspecified)",
+     "n": 140,
+     "share": 0.05218,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K52",
+     "label": "K52 (Noninfective gastroenteritis and colitis, unspecified)",
+     "n": 131,
+     "share": 0.04883,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:R11",
+     "label": "R11 (Nausea with vomiting, unspecified)",
+     "n": 124,
+     "share": 0.04622,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:A04",
+     "label": "A04 (Enterocolitis due to Clostridium difficile)",
+     "n": 105,
+     "share": 0.03914,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:A41",
+     "label": "A41 (Sepsis, unspecified organism)",
+     "n": 101,
+     "share": 0.03764,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:N17",
+     "label": "N17 (Acute kidney failure, unspecified)",
+     "n": 91,
+     "share": 0.03392,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K56",
+     "label": "K56 (Unspecified intestinal obstruction)",
+     "n": 90,
+     "share": 0.03354,
+     "in_catalog": false
+    },
+    {
+     "category": "pyelonephritis_urosepsis",
+     "label": "PRIORI-X: pyelonephritis_urosepsis",
+     "n": 85,
+     "share": 0.03168,
+     "in_catalog": true
+    },
+    {
+     "category": "pneumonia",
+     "label": "PRIORI-X: pneumonia",
+     "n": 68,
+     "share": 0.02534,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:K59",
+     "label": "K59 (Constipation, unspecified)",
+     "n": 57,
+     "share": 0.02124,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:E11",
+     "label": "E11 (Type 2 diabetes mellitus with hyperglycemia)",
+     "n": 53,
+     "share": 0.01975,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:E10",
+     "label": "E10 (Type 1 diabetes mellitus with ketoacidosis without coma)",
+     "n": 52,
+     "share": 0.01938,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K80",
+     "label": "K80 (Calculus of gallbladder with acute cholecystitis without obstruction)",
+     "n": 50,
+     "share": 0.01864,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:R19",
+     "label": "R19 (Diarrhea, unspecified)",
+     "n": 50,
+     "share": 0.01864,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:R10",
+     "label": "R10 (Unspecified abdominal pain)",
+     "n": 48,
+     "share": 0.01789,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K31",
+     "label": "K31 (Angiodysplasia of stomach and duodenum with bleeding)",
+     "n": 46,
+     "share": 0.01714,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K91",
+     "label": "K91 (Postprocedural hemorrhage of a digestive system organ or structure following a digestive system procedure)",
+     "n": 45,
+     "share": 0.01677,
+     "in_catalog": false
+    },
+    {
+     "category": "upper_gi_bleed",
+     "label": "PRIORI-X: upper_gi_bleed",
+     "n": 41,
+     "share": 0.01528,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:C78",
+     "label": "C78 (Secondary malignant neoplasm of retroperitoneum and peritoneum)",
+     "n": 37,
+     "share": 0.01379,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K85",
+     "label": "K85 (Acute pancreatitis without necrosis or infection, unspecified)",
+     "n": 35,
+     "share": 0.01305,
+     "in_catalog": false
+    },
+    {
+     "category": "heart_failure",
+     "label": "PRIORI-X: heart_failure",
+     "n": 34,
+     "share": 0.01267,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:E86",
+     "label": "E86 (Dehydration)",
+     "n": 32,
+     "share": 0.01193,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:E87",
+     "label": "E87 (Hypo-osmolality and hyponatremia)",
+     "n": 32,
+     "share": 0.01193,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K51",
+     "label": "K51 (Ulcerative colitis, unspecified, without complications)",
+     "n": 31,
+     "share": 0.01155,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K50",
+     "label": "K50 (Crohn's disease of small intestine with intestinal obstruction)",
+     "n": 30,
+     "share": 0.01118,
+     "in_catalog": false
+    },
+    {
+     "category": "rare",
+     "label": "rare categories (each n < 30)",
+     "n": 1075,
+     "share": 0.40067,
+     "in_catalog": false
+    }
+   ]
+  },
+  "other_complaint": {
+   "n": 6022,
+   "categories": [
+    {
+     "category": "acs",
+     "label": "PRIORI-X: acs",
+     "n": 235,
+     "share": 0.03902,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:T82",
+     "label": "T82 (Thrombosis due to vascular prosthetic devices, implants and grafts, initial encounter)",
+     "n": 221,
+     "share": 0.0367,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:A41",
+     "label": "A41 (Sepsis, unspecified organism)",
+     "n": 198,
+     "share": 0.03288,
+     "in_catalog": false
+    },
+    {
+     "category": "pneumonia",
+     "label": "PRIORI-X: pneumonia",
+     "n": 167,
+     "share": 0.02773,
+     "in_catalog": true
+    },
+    {
+     "category": "pe",
+     "label": "PRIORI-X: pe",
+     "n": 158,
+     "share": 0.02624,
+     "in_catalog": true
+    },
+    {
+     "category": "heart_failure",
+     "label": "PRIORI-X: heart_failure",
+     "n": 106,
+     "share": 0.0176,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:I71",
+     "label": "I71 (Dissection of thoracic aorta)",
+     "n": 99,
+     "share": 0.01644,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:L03",
+     "label": "L03 (Cellulitis of left lower limb)",
+     "n": 94,
+     "share": 0.01561,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I63",
+     "label": "I63 (Cerebral infarction, unspecified)",
+     "n": 92,
+     "share": 0.01528,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I82",
+     "label": "I82 (Acute embolism and thrombosis of left femoral vein)",
+     "n": 87,
+     "share": 0.01445,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T78",
+     "label": "T78 (Angioneurotic edema, initial encounter)",
+     "n": 86,
+     "share": 0.01428,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S82",
+     "label": "S82 (Displaced trimalleolar fracture of right lower leg, initial encounter for closed fracture)",
+     "n": 82,
+     "share": 0.01362,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K35",
+     "label": "K35 (Unspecified acute appendicitis)",
+     "n": 79,
+     "share": 0.01312,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:E87",
+     "label": "E87 (Hypo-osmolality and hyponatremia)",
+     "n": 75,
+     "share": 0.01245,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:N17",
+     "label": "N17 (Acute kidney failure, unspecified)",
+     "n": 69,
+     "share": 0.01146,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T81",
+     "label": "T81 (Infection following a procedure, initial encounter)",
+     "n": 68,
+     "share": 0.01129,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K94",
+     "label": "K94 (Gastrostomy malfunction)",
+     "n": 61,
+     "share": 0.01013,
+     "in_catalog": false
+    },
+    {
+     "category": "pyelonephritis_urosepsis",
+     "label": "PRIORI-X: pyelonephritis_urosepsis",
+     "n": 60,
+     "share": 0.00996,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:E11",
+     "label": "E11 (Type 2 diabetes mellitus with hyperglycemia)",
+     "n": 59,
+     "share": 0.0098,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:F29",
+     "label": "F29 (Unspecified psychosis not due to a substance or known physiological condition)",
+     "n": 57,
+     "share": 0.00947,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T85",
+     "label": "T85 (Infection and inflammatory reaction due to other internal prosthetic devices, implants and grafts, initial encounter)",
+     "n": 55,
+     "share": 0.00913,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S06",
+     "label": "S06 (Traumatic subdural hemorrhage without loss of consciousness, initial encounter)",
+     "n": 51,
+     "share": 0.00847,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K80",
+     "label": "K80 (Calculus of gallbladder with acute cholecystitis without obstruction)",
+     "n": 50,
+     "share": 0.0083,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I47",
+     "label": "I47 (Ventricular tachycardia)",
+     "n": 48,
+     "share": 0.00797,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:D57",
+     "label": "D57 (Hb-SS disease with crisis, unspecified)",
+     "n": 47,
+     "share": 0.0078,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I61",
+     "label": "I61 (Other nontraumatic intracerebral hemorrhage)",
+     "n": 47,
+     "share": 0.0078,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:E10",
+     "label": "E10 (Type 1 diabetes mellitus with ketoacidosis without coma)",
+     "n": 46,
+     "share": 0.00764,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K70",
+     "label": "K70 (Alcoholic cirrhosis of liver with ascites)",
+     "n": 45,
+     "share": 0.00747,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:J96",
+     "label": "J96 (Acute respiratory failure with hypoxia)",
+     "n": 44,
+     "share": 0.00731,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:F31",
+     "label": "F31 (Bipolar disorder, unspecified)",
+     "n": 42,
+     "share": 0.00697,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:E22",
+     "label": "E22 (Syndrome of inappropriate secretion of antidiuretic hormone)",
+     "n": 41,
+     "share": 0.00681,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S02",
+     "label": "S02 (Other fracture of base of skull, initial encounter for closed fracture)",
+     "n": 41,
+     "share": 0.00681,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S22",
+     "label": "S22 (Multiple fractures of ribs, right side, initial encounter for closed fracture)",
+     "n": 41,
+     "share": 0.00681,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T18",
+     "label": "T18 (Food in esophagus causing other injury, initial encounter)",
+     "n": 41,
+     "share": 0.00681,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:D69",
+     "label": "D69 (Immune thrombocytopenic purpura)",
+     "n": 40,
+     "share": 0.00664,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:S27",
+     "label": "S27 (Traumatic pneumothorax, initial encounter)",
+     "n": 39,
+     "share": 0.00648,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:G40",
+     "label": "G40 (Epilepsy, unspecified, not intractable, without status epilepticus)",
+     "n": 38,
+     "share": 0.00631,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:J93",
+     "label": "J93 (Other pneumothorax)",
+     "n": 38,
+     "share": 0.00631,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K61",
+     "label": "K61 (Rectal abscess)",
+     "n": 38,
+     "share": 0.00631,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K83",
+     "label": "K83 (Obstruction of bile duct)",
+     "n": 38,
+     "share": 0.00631,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T83",
+     "label": "T83 (Infection and inflammatory reaction due to indwelling urethral catheter, initial encounter)",
+     "n": 38,
+     "share": 0.00631,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K85",
+     "label": "K85 (Acute pancreatitis without necrosis or infection, unspecified)",
+     "n": 37,
+     "share": 0.00614,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I16",
+     "label": "I16 (Hypertensive urgency)",
+     "n": 36,
+     "share": 0.00598,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:C79",
+     "label": "C79 (Secondary malignant neoplasm of brain)",
+     "n": 35,
+     "share": 0.00581,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T80",
+     "label": "T80 (Bloodstream infection due to central venous catheter, initial encounter)",
+     "n": 35,
+     "share": 0.00581,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:F32",
+     "label": "F32 (Major depressive disorder, single episode, unspecified)",
+     "n": 34,
+     "share": 0.00565,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:R04",
+     "label": "R04 (Epistaxis)",
+     "n": 33,
+     "share": 0.00548,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:K22",
+     "label": "K22 (Ulcer of esophagus with bleeding)",
+     "n": 32,
+     "share": 0.00531,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:F10",
+     "label": "F10 (Alcohol dependence with withdrawal, unspecified)",
+     "n": 30,
+     "share": 0.00498,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:L02",
+     "label": "L02 (Cutaneous abscess of buttock)",
+     "n": 30,
+     "share": 0.00498,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:R78",
+     "label": "R78 (Bacteremia)",
+     "n": 30,
+     "share": 0.00498,
+     "in_catalog": false
+    },
+    {
+     "category": "rare",
+     "label": "rare categories (each n < 30)",
+     "n": 2629,
+     "share": 0.43657,
+     "in_catalog": false
+    }
+   ]
+  },
+  "palpitations_arrhythmia": {
+   "n": 1265,
+   "categories": [
+    {
+     "category": "ICD10:I48",
+     "label": "I48 (Unspecified atrial fibrillation)",
+     "n": 385,
+     "share": 0.30435,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I44",
+     "label": "I44 (Atrioventricular block, complete)",
+     "n": 135,
+     "share": 0.10672,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I47",
+     "label": "I47 (Ventricular tachycardia)",
+     "n": 82,
+     "share": 0.06482,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:R00",
+     "label": "R00 (Bradycardia, unspecified)",
+     "n": 78,
+     "share": 0.06166,
+     "in_catalog": false
+    },
+    {
+     "category": "heart_failure",
+     "label": "PRIORI-X: heart_failure",
+     "n": 71,
+     "share": 0.05613,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:I49",
+     "label": "I49 (Sick sinus syndrome)",
+     "n": 52,
+     "share": 0.04111,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:A41",
+     "label": "A41 (Sepsis, unspecified organism)",
+     "n": 45,
+     "share": 0.03557,
+     "in_catalog": false
+    },
+    {
+     "category": "rare",
+     "label": "rare categories (each n < 30)",
+     "n": 417,
+     "share": 0.32964,
+     "in_catalog": false
+    }
+   ]
+  },
+  "psych_tox": {
+   "n": 2447,
+   "categories": [
+    {
+     "category": "ICD10:F32",
+     "label": "F32 (Major depressive disorder, single episode, unspecified)",
+     "n": 744,
+     "share": 0.30405,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:F10",
+     "label": "F10 (Alcohol dependence with withdrawal, unspecified)",
+     "n": 287,
+     "share": 0.11729,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:F31",
+     "label": "F31 (Bipolar disorder, unspecified)",
+     "n": 130,
+     "share": 0.05313,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:F29",
+     "label": "F29 (Unspecified psychosis not due to a substance or known physiological condition)",
+     "n": 127,
+     "share": 0.0519,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:F33",
+     "label": "F33 (Major depressive disorder, recurrent severe without psychotic features)",
+     "n": 118,
+     "share": 0.04822,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:F39",
+     "label": "F39 (Unspecified mood [affective] disorder)",
+     "n": 71,
+     "share": 0.02902,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T39",
+     "label": "T39 (Poisoning by 4-Aminophenol derivatives, intentional self-harm, initial encounter)",
+     "n": 71,
+     "share": 0.02902,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T42",
+     "label": "T42 (Poisoning by benzodiazepines, intentional self-harm, initial encounter)",
+     "n": 56,
+     "share": 0.02289,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T40",
+     "label": "T40 (Poisoning by other opioids, accidental (unintentional), initial encounter)",
+     "n": 55,
+     "share": 0.02248,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T43",
+     "label": "T43 (Poisoning by selective serotonin reuptake inhibitors, intentional self-harm, initial encounter)",
+     "n": 53,
+     "share": 0.02166,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:F20",
+     "label": "F20 (Schizophrenia, unspecified)",
+     "n": 46,
+     "share": 0.0188,
+     "in_catalog": false
+    },
+    {
+     "category": "pneumonia",
+     "label": "PRIORI-X: pneumonia",
+     "n": 36,
+     "share": 0.01471,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:F25",
+     "label": "F25 (Schizoaffective disorder, unspecified)",
+     "n": 36,
+     "share": 0.01471,
+     "in_catalog": false
+    },
+    {
+     "category": "rare",
+     "label": "rare categories (each n < 30)",
+     "n": 617,
+     "share": 0.25215,
+     "in_catalog": false
+    }
+   ]
+  },
+  "seizure": {
+   "n": 977,
+   "categories": [
+    {
+     "category": "ICD10:G40",
+     "label": "G40 (Epilepsy, unspecified, not intractable, without status epilepticus)",
+     "n": 471,
+     "share": 0.48209,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:R56",
+     "label": "R56 (Unspecified convulsions)",
+     "n": 89,
+     "share": 0.0911,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:F10",
+     "label": "F10 (Alcohol dependence with withdrawal, unspecified)",
+     "n": 49,
+     "share": 0.05015,
+     "in_catalog": false
+    },
+    {
+     "category": "rare",
+     "label": "rare categories (each n < 30)",
+     "n": 368,
+     "share": 0.37666,
+     "in_catalog": false
+    }
+   ]
+  },
+  "skin_wound": {
+   "n": 2481,
+   "categories": [
+    {
+     "category": "ICD10:T81",
+     "label": "T81 (Infection following a procedure, initial encounter)",
+     "n": 330,
+     "share": 0.13301,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:L03",
+     "label": "L03 (Cellulitis of left lower limb)",
+     "n": 329,
+     "share": 0.13261,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:E11",
+     "label": "E11 (Type 2 diabetes mellitus with hyperglycemia)",
+     "n": 174,
+     "share": 0.07013,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:L02",
+     "label": "L02 (Cutaneous abscess of buttock)",
+     "n": 114,
+     "share": 0.04595,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:A41",
+     "label": "A41 (Sepsis, unspecified organism)",
+     "n": 105,
+     "share": 0.04232,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T82",
+     "label": "T82 (Thrombosis due to vascular prosthetic devices, implants and grafts, initial encounter)",
+     "n": 73,
+     "share": 0.02942,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T85",
+     "label": "T85 (Infection and inflammatory reaction due to other internal prosthetic devices, implants and grafts, initial encounter)",
+     "n": 60,
+     "share": 0.02418,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T87",
+     "label": "T87 (Infection of amputation stump, left lower extremity)",
+     "n": 58,
+     "share": 0.02338,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:T84",
+     "label": "T84 (Infection and inflammatory reaction due to internal right knee prosthesis, initial encounter)",
+     "n": 54,
+     "share": 0.02177,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:M86",
+     "label": "M86 (Other osteomyelitis, ankle and foot)",
+     "n": 51,
+     "share": 0.02056,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:L76",
+     "label": "L76 (Postprocedural hematoma of skin and subcutaneous tissue following other procedure)",
+     "n": 39,
+     "share": 0.01572,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I70",
+     "label": "I70 (Atherosclerosis of native arteries of extremities with gangrene, right leg)",
+     "n": 32,
+     "share": 0.0129,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:E10",
+     "label": "E10 (Type 1 diabetes mellitus with ketoacidosis without coma)",
+     "n": 30,
+     "share": 0.01209,
+     "in_catalog": false
+    },
+    {
+     "category": "rare",
+     "label": "rare categories (each n < 30)",
+     "n": 1032,
+     "share": 0.41596,
+     "in_catalog": false
+    }
+   ]
+  },
+  "syncope": {
+   "n": 909,
+   "categories": [
+    {
+     "category": "ICD10:R55",
+     "label": "R55 (Syncope and collapse)",
+     "n": 241,
+     "share": 0.26513,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I95",
+     "label": "I95 (Orthostatic hypotension)",
+     "n": 90,
+     "share": 0.09901,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I47",
+     "label": "I47 (Ventricular tachycardia)",
+     "n": 30,
+     "share": 0.033,
+     "in_catalog": false
+    },
+    {
+     "category": "rare",
+     "label": "rare categories (each n < 30)",
+     "n": 548,
+     "share": 0.60286,
+     "in_catalog": false
+    }
+   ]
+  },
+  "urinary": {
+   "n": 1612,
+   "categories": [
+    {
+     "category": "pyelonephritis_urosepsis",
+     "label": "PRIORI-X: pyelonephritis_urosepsis",
+     "n": 379,
+     "share": 0.23511,
+     "in_catalog": true
+    },
+    {
+     "category": "urinary_obstruction",
+     "label": "PRIORI-X: urinary_obstruction",
+     "n": 132,
+     "share": 0.08189,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:T83",
+     "label": "T83 (Infection and inflammatory reaction due to indwelling urethral catheter, initial encounter)",
+     "n": 102,
+     "share": 0.06328,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:R31",
+     "label": "R31 (Gross hematuria)",
+     "n": 66,
+     "share": 0.04094,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:A41",
+     "label": "A41 (Sepsis, unspecified organism)",
+     "n": 64,
+     "share": 0.0397,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:N20",
+     "label": "N20 (Calculus of ureter)",
+     "n": 64,
+     "share": 0.0397,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:N17",
+     "label": "N17 (Acute kidney failure, unspecified)",
+     "n": 62,
+     "share": 0.03846,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:N99",
+     "label": "N99 (Postprocedural hemorrhage of a genitourinary system organ or structure following a genitourinary system procedure)",
+     "n": 40,
+     "share": 0.02481,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:R10",
+     "label": "R10 (Unspecified abdominal pain)",
+     "n": 38,
+     "share": 0.02357,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:N30",
+     "label": "N30 (Cystitis, unspecified without hematuria)",
+     "n": 35,
+     "share": 0.02171,
+     "in_catalog": false
+    },
+    {
+     "category": "rare",
+     "label": "rare categories (each n < 30)",
+     "n": 630,
+     "share": 0.39082,
+     "in_catalog": false
+    }
+   ]
+  },
+  "weakness_fatigue": {
+   "n": 2530,
+   "categories": [
+    {
+     "category": "pyelonephritis_urosepsis",
+     "label": "PRIORI-X: pyelonephritis_urosepsis",
+     "n": 128,
+     "share": 0.05059,
+     "in_catalog": true
+    },
+    {
+     "category": "pneumonia",
+     "label": "PRIORI-X: pneumonia",
+     "n": 127,
+     "share": 0.0502,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:I63",
+     "label": "I63 (Cerebral infarction, unspecified)",
+     "n": 113,
+     "share": 0.04466,
+     "in_catalog": false
+    },
+    {
+     "category": "heart_failure",
+     "label": "PRIORI-X: heart_failure",
+     "n": 94,
+     "share": 0.03715,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:N17",
+     "label": "N17 (Acute kidney failure, unspecified)",
+     "n": 92,
+     "share": 0.03636,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:A41",
+     "label": "A41 (Sepsis, unspecified organism)",
+     "n": 89,
+     "share": 0.03518,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:R53",
+     "label": "R53 (Weakness)",
+     "n": 58,
+     "share": 0.02292,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:C79",
+     "label": "C79 (Secondary malignant neoplasm of brain)",
+     "n": 55,
+     "share": 0.02174,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:E87",
+     "label": "E87 (Hypo-osmolality and hyponatremia)",
+     "n": 42,
+     "share": 0.0166,
+     "in_catalog": false
+    },
+    {
+     "category": "metabolic_encephalopathy",
+     "label": "PRIORI-X: metabolic_encephalopathy",
+     "n": 42,
+     "share": 0.0166,
+     "in_catalog": true
+    },
+    {
+     "category": "ICD10:E11",
+     "label": "E11 (Type 2 diabetes mellitus with hyperglycemia)",
+     "n": 37,
+     "share": 0.01462,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:I95",
+     "label": "I95 (Orthostatic hypotension)",
+     "n": 35,
+     "share": 0.01383,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:E86",
+     "label": "E86 (Dehydration)",
+     "n": 31,
+     "share": 0.01225,
+     "in_catalog": false
+    },
+    {
+     "category": "ICD10:G61",
+     "label": "G61 (Guillain-Barre syndrome)",
+     "n": 31,
+     "share": 0.01225,
+     "in_catalog": false
+    },
+    {
+     "category": "rare",
+     "label": "rare categories (each n < 30)",
+     "n": 1556,
+     "share": 0.61502,
+     "in_catalog": false
+    }
+   ]
+  }
+ },
+ "built_at": "2026-11-25T19:49:45+00:00",
+ "min_n": 30,
+ "cohort": "adult MIMIC-IV-ED stays admitted to hospital, ICD-10-coded principal diagnosis, SDBench + DiReCT subjects excluded",
+ "catalog_slugs": [
+  "acs",
+  "pe",
+  "heart_failure",
+  "pneumonia",
+  "upper_gi_bleed",
+  "bacterial_meningitis",
+  "hsv_encephalitis",
+  "non_hsv_temporal_encephalitis",
+  "pyelonephritis_urosepsis",
+  "urinary_obstruction",
+  "metabolic_encephalopathy",
+  "iatrogenic_medication_toxicity"
+ ]
+}

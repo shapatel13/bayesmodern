@@ -41,3 +41,8 @@ Branch `dec2-sequential` (from `phase0-stabilize` @ 23472e5). Not pushed.
 ## T7 fix (policy LRs) + T9 statistics (done)
 - VOI policy now values CTA, D-dimer, NT-proBNP and troponin results with the same catalog LR rows the engine applies; it previously used the generic test LRs, which nearly never test. Demo cases: chest pain -> troponin; suspected PE -> CTPA (lambda <= 3e-5); hypotensive dyspnea (HF 0.95) -> commit (a pure accuracy objective doesn't value safety tests; noted for the talk).
 - eval/compare.py adds a paired section when both runs have per-case records: Wilson CIs, exact McNemar, paired-bootstrap deltas for all-class Brier and ECE, OOS silent-error CIs. Example (T1, DiReCT dev): multiplier retirement Brier delta -0.012 [-0.020, -0.003]; McNemar p = 1.0.
+
+## T11 coverage curve (done)
+- scripts/t11_coverage.py (one 0.23 GB query; benchmark subjects excluded; ICD-10-era principal diagnoses for consistent categories). 83,115 admissions: PRIORI-X's 12 diagnoses cover 15.9%; the top 12 / 50 / 100 categories cover 27% / 57% / 73%.
+- Largest "other" categories: sepsis without a coded source (A41), ischemic stroke (I63), AKI (N17), hip fracture (S72), cholecystitis (K80), subdural hematoma (S06), diabetes with hyperglycemia (E11), bowel obstruction (K56), cellulitis (L03), post-procedural infection (T81), diverticulitis (K57), atrial fibrillation (I48).
+- Committed: src/evidence/data/other_decomposition.json (n >= 30, rest folded into "rare") and artifacts/figures/coverage_curve.png/.svg.
