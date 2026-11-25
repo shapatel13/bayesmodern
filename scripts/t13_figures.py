@@ -139,6 +139,8 @@ def cost_figure(summary_path: str, name: str) -> list[Path]:
         ax.annotate(marker["label"], (marker["cost"], marker["accuracy"]), xytext=(8, 2), textcoords="offset points",
                     color=REF, fontsize=9)
     ax.set_xscale("log")
+    ax.xaxis.set_major_locator(matplotlib.ticker.FixedLocator([300, 600, 1000, 2000, 5000]))
+    ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"${v:,.0f}"))
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
     ax.set_ylim(0, 1)

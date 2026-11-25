@@ -33,7 +33,7 @@ from typing import Any
 
 from eval.stats import bin_gap, wilson_ci
 
-DEFAULT_LAMS = (0.0, 1e-5, 2e-5, 5e-5, 1e-4, 2e-4, 5e-4, 1e-3)
+DEFAULT_LAMS = (0.0, 2e-6, 5e-6, 1e-5, 2e-5, 5e-5, 1e-4, 2e-4, 5e-4, 1e-3)
 BASELINE_STEPS = 8
 RANDOM_SEEDS = 10
 MAX_STEPS = 20
@@ -219,8 +219,11 @@ def curves(cases_by_config: dict[str, list[dict]]) -> dict[str, list[dict]]:
         for k in range(BASELINE_STEPS + 2):
             rows = [out[cfg][k] for cfg in random_configs]
             accs = [r["top1_in_scope"] for r in rows]
+            costs = [r["mean_cost"] for r in rows]
             merged.append({**rows[0], "config": "random", "top1_in_scope": sum(accs) / len(accs),
-                           "top1_range": (min(accs), max(accs)), "mean_cost": sum(r["mean_cost"] for r in rows) / len(rows)})
+                           "top1_range": (min(accs), max(accs)), "mean_cost": sum(costs) / len(costs),
+                           "mean_cost_ci": (min(costs), max(costs)),  # range across seeds, not a bootstrap CI
+                           "brier_all": sum(r["brier_all"] for r in rows) / len(rows)})
         for cfg in random_configs:
             out.pop(cfg)
         out["random"] = merged

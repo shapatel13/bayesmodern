@@ -28,8 +28,8 @@ allowed, and they are reported as such.
 3. **Silent-confident-error rate** on out-of-scope cases (top call >= 0.5 without the clinician-review flag).
    Wilson CIs per arm.
 4. **In-scope top-1 accuracy.** Wilson CIs per arm; exact McNemar test for the paired difference.
-5. **Sequential cost curve** on SDBench `published` (open world only): VOI policy at lambda in {0, 1e-5, 2e-5,
-   5e-5, 1e-4, 2e-4, 5e-4, 1e-3}, with baselines (cheapest-first, cost-blind entropy, random x10, vignette only,
+5. **Sequential cost curve** on SDBench `published` (open world only): VOI policy at lambda in {0, 2e-6, 5e-6, 1e-5,
+   2e-5, 5e-5, 1e-4, 2e-4, 5e-4, 1e-3} (grid chosen on SDBench train), with baselines (cheapest-first, cost-blind entropy, random x10, vignette only,
    recorded workup). Per point: in-scope top-1 (Wilson CI), mean cost per case (bootstrap CI), all-class Brier,
    out-of-scope P(other), confident-error rate.
 
@@ -63,7 +63,7 @@ python -m eval.diagnostic_eval direct  --root <DiReCT> --split test      --empir
 PRIORI_CLOSED_WORLD_LEGACY=true python -m eval.diagnostic_eval direct  --root <DiReCT> --split test --out <O>/direct_closed
 python -m eval.diagnostic_eval sdbench --root <SDBench> --split published --empirical-priors --out <O>/sdbench_open
 PRIORI_CLOSED_WORLD_LEGACY=true python -m eval.diagnostic_eval sdbench --root <SDBench> --split published --out <O>/sdbench_closed
-python -m eval.sequential_eval sdbench --root <SDBench> --split published --lam-grid 0 1e-5 2e-5 5e-5 1e-4 2e-4 5e-4 1e-3 --out <O>/cost_curve
+python -m eval.sequential_eval sdbench --root <SDBench> --split published --lam-grid 0 2e-6 5e-6 1e-5 2e-5 5e-5 1e-4 2e-4 5e-4 1e-3 --out <O>/cost_curve
 python -m eval.compare <O>/direct_closed <O>/direct_open --labels closed open
 python -m eval.compare <O>/sdbench_closed <O>/sdbench_open --labels closed open
 ```
