@@ -133,7 +133,8 @@ def cost_figure(summary_path: str, name: str) -> list[Path]:
         a = curves["actual"][0]
         ax.scatter([a["mean_cost"]], [a["top1_in_scope"]], marker="*", s=180, color=INK, zorder=4)
         ax.annotate("Clinicians' recorded workup\n(cost lower bound; all recorded results revealed)",
-                    (a["mean_cost"], a["top1_in_scope"]), xytext=(8, -8), textcoords="offset points", color=INK, fontsize=9)
+                    (a["mean_cost"], a["top1_in_scope"]), xytext=(-10, 22), textcoords="offset points", color=INK,
+                    fontsize=9, ha="right")
     for marker in summary.get("mai_dxo_markers", []):
         ax.scatter([marker["cost"]], [marker["accuracy"]], marker="X", s=90, color=REF, zorder=4)
         ax.annotate(marker["label"], (marker["cost"], marker["accuracy"]), xytext=(8, 2), textcoords="offset points",

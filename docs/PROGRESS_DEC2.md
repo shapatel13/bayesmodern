@@ -56,3 +56,7 @@ Branch `dec2-sequential` (from `phase0-stabilize` @ 23472e5). Not pushed.
 - 157 scored cases (29 in scope), 21 configurations, 0 errors, ~5 s per job. VOI at lambda = 0: in-scope top-1 31.0% [17-49%] at $1,359 per case. Recorded-workup ceiling (all recorded results revealed): 34.5% at >= $3,043. Cost-blind entropy reaches 24.1% only by $2,012+; cheapest-first <= 24.1% up to $3,210; random <= ~26% up to ~$5,400; history & exam alone 17.2% at $600; vignette 3.4% at $300. So on dev the VOI policy reaches ~90% of the information ceiling at ~45% of the recorded-workup cost (wide CIs).
 - Sequential mode raises the OOS confident-error rate (vignette 0.8% -> ~5-7%): positive tests sometimes push out-of-scope cases into a confident named call (e.g. troponin in demand ischemia). Reported, not tuned.
 - Fixes before the freeze: random-baseline cost CI now shows the range across seeds; lambda grid refined with 2e-6 and 5e-6 (gap between $999 and $1,359), chosen on train and written into PREREG.
+
+## T12 freeze + held-out run, T13 figures (done)
+- Frozen at tag dec2-freeze; held-out run once as pre-registered. Results with CIs and paired tests in docs/RESULTS_DEC2.md. Headline: all-class Brier 1.03 -> 0.37 (DiReCT) and 1.24 -> 0.30 (SDBench); ECE 0.094 -> 0.007 and 0.128 -> 0.010; DiReCT top-1 60.5% -> 72.6% (McNemar p = 0.004); SDBench VOI 40% at $651 vs recorded workup 43% at >= $3,296.
+- Five figure sets in artifacts/figures/. The results table lives in RESULTS_DEC2.md (markdown, not an image).
