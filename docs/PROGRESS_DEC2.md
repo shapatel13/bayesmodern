@@ -70,3 +70,13 @@ Branch `dec2-sequential` (from `phase0-stabilize` @ 23472e5). Not pushed.
   - SDBench train, vignette mode: identical in scope; OOS confident rate 0.8% -> 0.0%.
   - SDBench train cost curve: VOI at lambda = 0, top-1 34.5% at $1,404 -> 31.0% at $1,323; lambda >= 2e-6 unchanged in accuracy, cost within $20; all-class Brier 0.323 -> 0.318 across the middle of the grid. CIs fully overlap; net effect on dev is neutral.
 - Tests: 271 pass. Changed assertions listed in OWNER_REVIEW.md.
+
+## Approximate LR tier, round 2 (2026-11-27, after the freeze)
+- 20 more entries in src/evidence/lr_sources.py: 8 sourced (PMID abstracts) and 12 approximate (secondary summaries, URL recorded, tier "approximate"). Findings with a published value 22 -> 38 of 102. Test-level values for hs-troponin, CXR, urinalysis, repeat HSV PCR. Meningitis fever value dropped (specificity unconfirmed).
+- App: approximate tier gets its own hatch and caption share; sources table shows the tier.
+- Dev splits only, round 1 vs round 2:
+  - DiReCT dev: top-1 81.8% -> 81.8%; top-3 100% -> 98.2%; Brier 0.582 -> 0.584; ECE 0.303 -> 0.269; OOS silent confident errors 8.0% -> 8.9%.
+  - SDBench train vignette: in-scope top-1 37.9% -> 34.5%; ECE 0.240 -> 0.216.
+  - SDBench train cost curve: VOI at lambda = 0, 31.0% at $1,323 -> 34.5% at $1,265; lambda 5e-6 to 1e-4, 27.6%/24.1% -> 31.0% for $15-$60 more; lambda >= 5e-4, 17.2% -> 13.8%; all-class Brier ~0.316 -> ~0.332. One case on n = 29 in scope each way; CIs fully overlap.
+- Behaviour change: troponin now ties or precedes the ECG for chest pain (sourced LR+ 14.4). Flagged in OWNER_REVIEW.md.
+- Tests: 272 pass.

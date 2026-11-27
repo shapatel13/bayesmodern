@@ -155,8 +155,15 @@ Effect on the dev splits (previous commit vs round 2):
 | DiReCT dev, Brier / ECE | 0.582 / 0.303 | 0.584 / 0.269 |
 | DiReCT dev, out-of-scope silent confident errors | 8.0% | 8.9% |
 | SDBench train (vignette), in-scope top-1 / ECE | 37.9% / 0.240 | 34.5% / 0.216 |
+| SDBench train cost curve, VOI at lambda = 0 | 31.0% at $1,323 | 34.5% at $1,265 |
+| SDBench train cost curve, VOI at lambda 5e-6 to 1e-4 | 27.6% / 24.1% at $736-$1,031 | 31.0% at $752-$1,088 |
+| SDBench train cost curve, VOI at lambda 5e-4 to 1e-3 | 17.2% at ~$605 | 13.8% at ~$604 |
+| SDBench train cost curve, all-class Brier (mid-grid) | ~0.316 | ~0.332 |
+| SDBench train cost curve, out-of-scope confident error (mid-grid) | 6.2% | 6.2-7.0% |
 
-Calibration improves; accuracy is flat to slightly lower (one case on each split). Neither change is outside noise.
+Calibration improves on DiReCT and on SDBench vignettes; accuracy is flat to slightly lower (one case on each split). On the
+SDBench cost curve, the sequential policy gains one case across most of the grid for $15-$60 more per case, loses one case at
+the cheapest end, and its all-class Brier is slightly worse. All differences are one case on n = 29 in scope; none is outside noise.
 
 ## Coverage after this change
 
