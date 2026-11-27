@@ -29,7 +29,8 @@ def test_anticoagulated_melena_case_prefers_bleeding_workup_over_pe_rule_out() -
         "review-bleed-2",
         "Patient on warfarin with melena and symptomatic anemia after recent dose escalation.",
     )
-    top_tests = [recommendation.slug for recommendation in report.next_best_tests[:4]]
+    # Top 5: with approximate urinalysis LRs, legacy mode ranks urinalysis just above type and screen (OWNER_REVIEW).
+    top_tests = [recommendation.slug for recommendation in report.next_best_tests[:5]]
 
     assert top_tests[0] == "repeat_hemoglobin"
     assert "pt_inr" in top_tests[:3]

@@ -32,7 +32,8 @@ def test_lr_math_back_solves_missing_side():
 
 def test_every_source_has_pmid_and_finite_lrs():
     for src in SOURCED_LRS:
-        assert src.pmid.isdigit() and src.citation and src.population
+        assert src.citation and src.population and src.tier in {"sourced", "approximate"}
+        assert (src.pmid.isdigit() if src.tier == "sourced" else (src.url.startswith("https://") or src.pmid.isdigit()))
         for value in src.lrs():
             assert value is None or (math.isfinite(value) and value > 0)
 
@@ -42,8 +43,8 @@ def test_overlay_replaces_catalog_rows_with_sourced_provenance():
         if key.startswith("test:"):
             continue
         row = _row(dx, key)
-        assert f"sourced:pmid:{src.pmid}" in row.provenance_refs
-        assert provenance_state(row) == "sourced"
+        assert src.ref() in row.provenance_refs
+        assert provenance_state(row) == src.tier
         pos, neg = src.lrs()
         if pos is not None:
             assert row.lr.positive_lr == pytest.approx(pos, abs=1e-4)
@@ -57,6 +58,12 @@ def test_unreported_side_is_marked_estimated():
     assert _row("upper_gi_bleed", "melena").lr.positive_lr == 5.5
 
 
+def test_approximate_tier_is_labelled():
+    row = _row("hsv_encephalitis", "temporal_lobe_mri_pattern")
+    assert provenance_state(row) == "approximate"
+    assert row.lr.positive_lr == pytest.approx(16.0)
+
+
 def test_neck_stiffness_correction_is_applied():
     assert _row("bacterial_meningitis", "neck_stiffness").lr.positive_lr == pytest.approx(0.94)
 
@@ -65,6 +72,8 @@ def test_test_level_overlay():
     assert TEST_CATALOG["cta_pe"].diagnosis_lrs["pe"].positive_lr == pytest.approx(0.83 / 0.04, abs=1e-3)
     assert TEST_CATALOG["d_dimer"].diagnosis_lrs["pe"].negative_lr == 0.13
     assert "sourced:pmid:42888496" in TEST_CATALOG["bnp"].provenance_refs
+    assert TEST_CATALOG["hs_troponin"].diagnosis_lrs["acs"].positive_lr == pytest.approx(0.72 / 0.05, abs=1e-3)
+    assert any(r.startswith("approximate:") for r in TEST_CATALOG["cxr"].provenance_refs)
 
 
 def test_ntprobnp_strata_are_coherent():

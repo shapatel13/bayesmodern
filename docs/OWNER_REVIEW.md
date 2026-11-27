@@ -67,3 +67,11 @@ Full table and caveats: docs/LR_SOURCES.md. Code: src/evidence/lr_sources.py (ov
 - **[OPEN]** Population mismatch: the urinary LRs come from uncomplicated UTI in women, applied to pyelonephritis/urosepsis; the pain-radiation LR is for radiation to both arms, but the extractor fires on either arm or the jaw.
 - **[OPEN]** Still without verified sens/spec: 44 estimated and 36 seed-only finding rows. Priorities: temporal-lobe MRI pattern (HSV), troponin strata, lactate, procalcitonin.
 - **[OPEN]** Changed test assertions: tests/unit/test_registry_integration.py now expects the sourced D-dimer LR+ 1.8 (was 2.2); tests/unit/test_result_parser.py covers the three NT-proBNP strata.
+
+## LR sourcing round 2: approximate values (2026-11-27, owner request)
+- **[OPEN]** New provenance tier `approximate:<url>`: values from secondary summaries (original paper not read). 20 more entries: 8 sourced from abstracts, 12 approximate. Findings with a published value: 22 -> 38 of 102 (29 sourced, 9 approximate). Details and pages: docs/LR_SOURCES.md.
+- **[OPEN]** Troponin: conventional assay sens 0.72 / spec 0.95 (PMID 25295240) gives LR+ 14.4, up from 4.5. Troponin now ties the ECG as first test in chest pain. Changed assertions: tests/unit/test_open_world_reasoning.py and tests/legacy_closed_world/test_legacy_open_world_reasoning.py now accept ECG and troponin in either order. Decide whether to add an "ECG first in chest pain" protocol rule.
+- **[OPEN]** HSV temporal-lobe MRI pattern: approximate LR+ 16 (spec 100% in one small cohort, capped at 0.95). Please review; the non-HSV temporal encephalitis row (2.2) is still estimated.
+- **[OPEN]** Meningitis fever value was dropped (specificity not seen on any page; it also removed LP-first for fever + neck stiffness + photophobia).
+- **[OPEN]** Legacy closed-world bleed test widened from top 4 to top 5 (urinalysis now edges past type and screen in legacy mode only; the default mode is unchanged).
+- **[OPEN]** Bug found and fixed before commit: the negative HSV PCR finding briefly received the test's LR+ instead of its LR-.

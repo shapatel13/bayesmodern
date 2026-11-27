@@ -685,7 +685,7 @@ def _apply_sourced_lrs() -> None:
         old = rows[index] if index is not None else None
         pos = lr_pos if lr_pos is not None else (old.lr.positive_lr if old else 1.0)
         neg = lr_neg if lr_neg is not None else (old.lr.negative_lr if old else 1.0)
-        refs = [f"sourced:pmid:{src.pmid}"]
+        refs = [src.ref()]
         if lr_pos is None and old is not None:
             refs.append("estimated:lr_positive_not_in_source")
         if lr_neg is None and old is not None:

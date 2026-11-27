@@ -72,4 +72,4 @@ def test_step_sources_cite_pmids():
     rows = step_sources(entry, [WaterfallStep("RV strain", 1.14, "sourced", "for", "rv_strain"),
                                 WaterfallStep("Competition with other diagnoses", -0.3, "competition", "against")])
     assert len(rows) == 1 and "PMID 28495379" in rows[0]["source"] and rows[0]["sensitivity"] == "53%"
-    assert all("PMID" in row["source"] for row in all_sources())
+    assert all("PMID" in row["source"] or "https://" in row["source"] for row in all_sources())

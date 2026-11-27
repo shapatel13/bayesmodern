@@ -110,7 +110,9 @@ def test_open_world_reasoning_can_enrich_existing_hypothesis_without_duplicate(m
 
     assert slugs.count("acs") == 1
     assert report.differential.ranked[0].slug == "acs"
-    assert report.next_best_tests[0].slug == "ecg"
+    # Sourced conventional-troponin LRs (PMID 25295240, LR+ ~14) make troponin as informative as the ECG; the
+    # "ECG within 10 minutes" guideline is not modelled by value of information (OWNER_REVIEW).
+    assert {test.slug for test in report.next_best_tests[:2]} == {"ecg", "hs_troponin"}
     assert report.reasoning_runtime.mode == "hybrid_open_world"
 
 

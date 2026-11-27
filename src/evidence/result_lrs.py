@@ -61,10 +61,12 @@ RESULT_EVIDENCE: dict[str, list[HypothesisEvidence]] = {
 
 
 def provenance_state(evidence: HypothesisEvidence) -> str:
-    """sourced / estimated / seed_only, from provenance refs (any catalog row, not only result strata)."""
+    """sourced / approximate / estimated / seed_only, from provenance refs (any catalog row, not only result strata)."""
     refs = evidence.provenance_refs
     if any(ref.startswith("sourced:") for ref in refs):
         return "sourced"
+    if any(ref.startswith("approximate:") for ref in refs):
+        return "approximate"
     if any(ref.startswith(("estimated:", "estimate:")) for ref in refs):
         return "estimated"
     return "seed_only"

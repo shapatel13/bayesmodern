@@ -92,7 +92,73 @@ patient's age. The VOI policy values the NT-proBNP order with the test-level dic
 Neutral within the confidence intervals. The changes make the numbers defensible, not the scores higher. The small rise in
 out-of-scope confident errors comes from stronger sourced positive LRs and is reported, not tuned away.
 
+
+## Round 2 (2026-11-27): wider search, approximate values accepted
+
+The owner asked for approximate values where exact ones are not available. A second tier was added:
+`approximate:<url>` provenance means the number comes from a secondary summary (review page, teaching site or
+web-search summary of a named study) and the original paper was not read. The app shows it as its own texture
+(horizontal lines) and its own tier in the sources table.
+
+Sourced (read in the abstract via NCBI E-utilities):
+
+| Diagnosis | Finding / test | Reported | LR+ | LR- | Before | PMID |
+|---|---|---|---|---|---|---|
+| PE | Hemodynamic instability (shock) | pooled LR 4.07 | 4.07 | 0.82 (est.) | 1.8 / 0.82 | 18089542 |
+| PE | Hemoptysis | pooled LR 1.62 | 1.62 | 0.88 (est.) | 2.0 / 0.88 | 18089542 |
+| PE | Unilateral calf symptoms (leg swelling) | pooled LR 2.11 | 2.11 | 0.76 (est.) | 2.6 / 0.76 | 18089542 |
+| PE | Dyspnea | absence: LR 0.521 | 1.4 (est.) | 0.52 | 1.4 / 0.88 | 18089542 |
+| ACS | Troponin positive; test: troponin | conventional assay sens 0.72, spec 0.95 | 14.4 | 0.29 | 4.5 / 0.4 | 25295240 |
+| Pyelonephritis / urosepsis | Nitrite positive | LR+ 7.5-24.5 (lower bound used) | 7.5 | 0.8 (est.) | 2.4 / 0.8 | 23859578 |
+| Pyelonephritis / urosepsis | Pyuria | negative LE LR- 0.2 | 3.0 (est.) | 0.2 | 3.0 / 0.68 | 23859578 |
+
+Approximate (secondary summaries; page recorded in the code and shown in the app):
+
+| Diagnosis | Finding / test | Value used | LR+ | LR- | Before | Page |
+|---|---|---|---|---|---|---|
+| ACS | Pressure-like ("typical") chest pain | Fanaroff 2015 via summary | 1.9 | 0.52 | 2.2 / 0.7 | umem.org pearl 1770 |
+| ACS | Diaphoresis | Fanaroff via summary (1.3-1.4) | 1.4 | 0.8 (est.) | 1.9 / 0.8 | aafp.org 2018 od2 |
+| ACS | Hemodynamic instability (SBP < 100) | Fanaroff via summary, CI 0.98-15 | 3.9 | 0.86 (est.) | 1.75 / 0.86 | umem.org pearl 1770 |
+| Pneumonia | Fever (> 37.8 C) | Metlay 1997 via UW tables | 1.2 | 0.66 | 2.1 / 0.5 | depts.washington.edu/physdx |
+| Pneumonia | Crackles | pooled LR+ 3.2 (CCJM 2017); LR- Metlay range midpoint | 3.2 | 0.75 | 2.5 / 0.7 | ccjm.org 84/12/943 |
+| Pneumonia | Lung opacity; test: chest radiograph | CXR vs CT sens 0.435, spec 0.93 | 6.2 | 0.61 | 3.8 / 0.52 (test 3.0 / 0.4) | PMC3556231 |
+| Heart failure | Elevated JVP | most conservative of 3.9-9.7 | 3.9 | 0.68 (est.) | 2.6 / 0.68 | georgetown bedside page |
+| Pyelonephritis / urosepsis | Test: urinalysis | LE or nitrite sens 0.75, spec 0.82 (lower bounds) | 4.2 | 0.30 | 3.2 / 0.38 | aafp.org 2005 p933 |
+| HSV encephalitis | Timed negative CSF HSV PCR | PCR sens 0.96, spec 0.99 -> LR of a negative | 0.04 | n/a | 0.04 | litfl.com |
+| HSV encephalitis | Test: repeat CSF HSV PCR | LR+ 0.96/0.01 | 96 | 0.25 (kept) | 10 / 0.25 | litfl.com |
+| HSV encephalitis | Temporal-lobe MRI pattern | MRI sens ~0.80, spec 100% (one cohort, capped at 0.95) | 16 | 0.21 | 2.6 / 0.86 | PMC5021199 |
+
+Considered and not used:
+- **Meningitis fever** (Attia 1999 via summary: sens 85%, spec "around 45%"): the specificity was only in a
+  search summary, not on a page I read. Applying it (LR 1.55 / 0.33) also took the lumbar puncture out of first place
+  for fever + neck stiffness + photophobia. Dropped.
+- **HSV no-pleocytosis**: 16-24% of HSV encephalitis has a normal initial CSF cell count (two cohorts), but no
+  specificity was found, so no LR can be computed.
+- **HSV EEG**: summary gives sens 84%, spec 32% for any EEG abnormality, but the catalog finding is "no classic
+  temporal features", a different test.
+- **Renal ultrasound**: the pooled POCUS values (2.85 / 0.39, PMID 29427476) are for kidney stones, not obstruction.
+- **Blood cultures, endoscopy, CSF Gram stain**: only yields or sensitivities found, no specificity.
+- **PE tachycardia, pleuritic pain, fever, hypoxemia**: West 2007 says these have LRs "near one" without giving them.
+- **Metabolic encephalopathy and medication-toxicity rows**: modelling constructs with no published sens/spec.
+
+Behaviour changes, accepted and flagged:
+- Troponin (LR+ 14.4) now ties the ECG for first test in chest pain; tests accept either order. The "ECG within
+  10 minutes" guideline is a protocol, not a value-of-information result, and is not modelled.
+- The HSV MRI pattern (16) is far stronger than the non-HSV row (2.2, still estimated). The HSV gold case (two
+  negative PCRs) still moves away from HSV, because the corrected negative-PCR LR (0.04) is applied.
+
+Effect on the dev splits (previous commit vs round 2):
+
+| | Round 1 | Round 2 |
+|---|---|---|
+| DiReCT dev, in-scope top-1 / top-3 | 81.8% / 100% | 81.8% / 98.2% |
+| DiReCT dev, Brier / ECE | 0.582 / 0.303 | 0.584 / 0.269 |
+| DiReCT dev, out-of-scope silent confident errors | 8.0% | 8.9% |
+| SDBench train (vignette), in-scope top-1 / ECE | 37.9% / 0.240 | 34.5% / 0.216 |
+
+Calibration improves; accuracy is flat to slightly lower (one case on each split). Neither change is outside noise.
+
 ## Coverage after this change
 
-102 finding rows: 22 sourced (was 6), 44 estimated, 36 seed only. The remaining estimated and seed-only rows have no
+102 finding rows: 29 sourced, 9 approximate (38 with a published value; was 6 before 2026-11-26), 40 estimated, 24 seed only. The remaining estimated and seed-only rows have no
 verified sensitivity/specificity yet. See OWNER_REVIEW.md.

@@ -71,7 +71,8 @@ def _source_row(src, finding: str) -> dict:
         "LR+": f"{lr_pos:.2f}" if lr_pos is not None else "not reported",
         "LR-": f"{lr_neg:.2f}" if lr_neg is not None else "not reported",
         "method": src.method.replace("_", " "),
-        "source": f"{src.citation} (PMID {src.pmid})",
+        "source": f"{src.citation} ({src.where()})" if src.where() else src.citation,
+        "tier": src.tier,
         "population": src.population,
         "caveat": src.caveat,
     }
@@ -120,11 +121,11 @@ def all_sources() -> list[dict]:
     return [{"diagnosis": src.diagnosis.replace("_", " "), **_source_row(src, label(src))} for src in SOURCED_LRS]
 
 
-def provenance_share(steps: list[WaterfallStep]) -> float | None:
-    """Share of the total |change in log-odds| from findings that rests on sourced evidence."""
-    evidence = [s for s in steps if s.provenance in {"sourced", "estimated", "seed_only"}]
+def provenance_share(steps: list[WaterfallStep], kinds: frozenset[str] = frozenset({"sourced"})) -> float | None:
+    """Share of the total |change in log-odds| from findings that rests on evidence of the given kinds."""
+    evidence = [s for s in steps if s.provenance in {"sourced", "approximate", "estimated", "seed_only"}]
     total = sum(abs(s.delta) for s in evidence)
-    return sum(abs(s.delta) for s in evidence if s.provenance == "sourced") / total if total else None
+    return sum(abs(s.delta) for s in evidence if s.provenance in kinds) / total if total else None
 
 
 def icon_array(post: dict[str, float], n: int = 100) -> list[str]:

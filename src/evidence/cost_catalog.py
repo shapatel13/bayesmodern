@@ -435,7 +435,7 @@ def _apply_sourced_test_lrs(catalog: dict[str, CandidateTest]) -> dict[str, Cand
             negative_lr_low=(src.lr_neg_ci or (None, None))[0], negative_lr_high=(src.lr_neg_ci or (None, None))[1],
         )
         catalog[slug] = test.model_copy(update={
-            "diagnosis_lrs": lrs, "provenance_refs": [*test.provenance_refs, f"sourced:pmid:{src.pmid}"]})
+            "diagnosis_lrs": lrs, "provenance_refs": [*test.provenance_refs, src.ref()]})
     return catalog
 
 

@@ -169,7 +169,7 @@ def demo_figures(case_id: str) -> list[Path]:
     post = views.posterior_map(report)
     entry = report.differential.ranked[0]
     start, steps, end = views.waterfall(entry)
-    hatch = {"sourced": "", "estimated": "///", "seed_only": "...", "competition": "xx"}
+    hatch = {"sourced": "", "approximate": "---", "estimated": "///", "seed_only": "...", "competition": "xx"}
     fig, ax = plt.subplots(figsize=(11, 0.6 * (len(steps) + 2) + 1), facecolor=SURFACE)
     _style(ax)
     labels = ["Prior"] + [s.label for s in steps] + ["Posterior"]

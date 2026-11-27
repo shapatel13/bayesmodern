@@ -24,7 +24,7 @@ from ui import dec2_views as views  # noqa: E402
 CASES_DIR = Path(__file__).parent / "demo_cases"
 SERIES = ("#2a78d6", "#eb6834", "#1baf7a")       # validated categorical slots 1-3
 OTHER_GREY, LISTED_GREY, INK2 = "#9b9a95", "#d5d4cf", "#52514e"
-PATTERN = {"sourced": "", "estimated": "/", "seed_only": ".", "competition": "x"}
+PATTERN = {"sourced": "", "approximate": "-", "estimated": "/", "seed_only": ".", "competition": "x"}
 PRETTY = {voi.OTHER: "Not in catalog"}
 
 st.set_page_config(page_title="PRIORI-X demo", layout="wide")
@@ -128,8 +128,11 @@ with st.expander("Evidence waterfall (log-odds)", expanded=True):
                          xaxis_title=f"log-odds ({entry.prior:.1%} -> {entry.posterior:.1%})")
     st.plotly_chart(figure, use_container_width=True)
     share = views.provenance_share(steps)
-    st.caption("Texture: solid = sourced, hatched = estimated, dotted = seed only, cross = competition. " +
-               (f"**{share:.0%} of this change rests on sourced evidence.**" if share is not None else ""))
+    published = views.provenance_share(steps, frozenset({"sourced", "approximate"}))
+    st.caption("Texture: solid = sourced, horizontal lines = approximate (published, from a secondary summary), "
+               "hatched = estimated, dotted = seed only, cross = competition. " +
+               (f"**{share:.0%} of this change rests on sourced evidence, {published:.0%} on published evidence "
+                f"(sourced or approximate).**" if share is not None else ""))
     sources = views.step_sources(entry, steps)
     if sources:
         st.markdown("**Where each number comes from.** LR+ = sensitivity / (1 - specificity); "
@@ -139,8 +142,9 @@ with st.expander("Evidence waterfall (log-odds)", expanded=True):
                                    "source", "population", "caveat"])
 
 with st.expander("Evidence sources: likelihood ratios computed from published sensitivity / specificity"):
-    st.caption("Every row was read from the cited abstract (NCBI E-utilities, 2026-11-26). Where a source reports only "
-               "one side, the other side keeps its earlier value and is marked estimated. Full list: docs/LR_SOURCES.md.")
+    st.caption("Tier 'sourced': read in the cited abstract (NCBI E-utilities). Tier 'approximate': from a secondary "
+               "summary of the named study (page linked); the original was not read. Where a source reports only one "
+               "side, the other side keeps its earlier value and is marked estimated. Full list: docs/LR_SOURCES.md.")
     st.dataframe(views.all_sources(), use_container_width=True, hide_index=True)
 
 # --- icon array --------------------------------------------------------------------------------------------------
