@@ -49,12 +49,7 @@ RESULT_EVIDENCE: dict[str, list[HypothesisEvidence]] = {
         _stratum("bnp_100_or_more", "BNP >= 100 pg/mL", 3.2, 2.2, 4.3,
                  "An elevated BNP supports heart failure.",
                  ["estimated:bnp_ge_100_lr_positive_not_in_abstract"]),
-        _stratum("ntprobnp_below_300", "NT-proBNP < 300 pg/mL", 0.11, 0.07, 0.2,
-                 "A low NT-proBNP argues against heart failure (assumed equivalent to BNP < 100).",
-                 ["estimated:ntprobnp_rule_out_assumed_equivalent_to_bnp_100"]),
-        _stratum("ntprobnp_300_or_more", "NT-proBNP >= 300 pg/mL", 3.2, 2.2, 4.3,
-                 "An elevated NT-proBNP supports heart failure.",
-                 ["estimated:ntprobnp_ge_300_lr_positive"]),
+        # NT-proBNP strata are sourced in evidence/lr_sources.py (PMID 42888496) and added by lr_catalog.
         _stratum("cxr_pulmonary_venous_congestion", "Chest radiograph: pulmonary venous congestion", 12.0, 6.8, 21.0,
                  "Pulmonary venous congestion on chest radiograph strongly supports heart failure.",
                  ["sourced:pmid:16234501"]),

@@ -60,7 +60,6 @@ def reference_rate(diagnosis_lrs: Mapping[str, object]) -> float:
 RESULT_OUTCOMES: dict[str, tuple[tuple[str, dict[str, bool]], tuple[str, dict[str, bool]]]] = {
     "cta_pe": (("positive", {"ct_pulmonary_embolism": True}), ("negative", {"ct_pulmonary_embolism": False})),
     "d_dimer": (("above_cutoff", {"d_dimer_above_cutoff": True}), ("below_cutoff", {"d_dimer_below_cutoff": True})),
-    "bnp": (("ntprobnp_300_plus", {"ntprobnp_300_or_more": True}), ("ntprobnp_below_300", {"ntprobnp_below_300": True})),
     "hs_troponin": (("positive", {"troponin_positive": True}), ("negative", {"troponin_positive": False})),
 }
 

@@ -31,6 +31,7 @@ class WaterfallStep:
     delta: float          # change in log-odds
     provenance: str       # sourced / estimated / seed_only / prior / competition
     direction: str        # for / against / neutral
+    finding_key: str | None = None
 
 
 def posterior_map(report) -> dict[str, float]:
@@ -52,12 +53,71 @@ def waterfall(entry) -> tuple[float, list[WaterfallStep], float]:
     for item in entry.evidence_for + entry.evidence_against:
         if item.applied_lr <= 0 or item.applied_lr == 1.0:
             continue
-        steps.append(WaterfallStep(item.label, math.log(item.applied_lr), provenance_state(item), item.direction))
+        steps.append(WaterfallStep(item.label, math.log(item.applied_lr), provenance_state(item), item.direction,
+                                   item.finding_key))
     residual = end - start - sum(s.delta for s in steps)
     if abs(residual) > 1e-9:
         steps.append(WaterfallStep("Competition with other diagnoses", residual, "competition",
                                    "for" if residual > 0 else "against"))
     return start, steps, end
+
+
+def _source_row(src, finding: str) -> dict:
+    lr_pos, lr_neg = src.lrs()
+    return {
+        "finding": finding,
+        "sensitivity": f"{src.sensitivity:.0%}" if src.sensitivity is not None else "",
+        "specificity": f"{src.specificity:.0%}" if src.specificity is not None else "",
+        "LR+": f"{lr_pos:.2f}" if lr_pos is not None else "not reported",
+        "LR-": f"{lr_neg:.2f}" if lr_neg is not None else "not reported",
+        "method": src.method.replace("_", " "),
+        "source": f"{src.citation} (PMID {src.pmid})",
+        "population": src.population,
+        "caveat": src.caveat,
+    }
+
+
+def step_sources(entry, steps: list[WaterfallStep]) -> list[dict]:
+    """For each waterfall step: the LR applied and where it comes from (citation, PMID, sens/spec)."""
+    from evidence.lr_catalog import LR_CATALOG
+    from evidence.lr_sources import by_key
+
+    sources = by_key()
+    rows_by_key = {row.finding_key: row for row in LR_CATALOG.get(entry.slug, [])}
+    out = []
+    for step in steps:
+        if step.finding_key is None:
+            continue
+        src = sources.get((entry.slug, step.finding_key))
+        if src is not None:
+            row = _source_row(src, step.label)
+        else:
+            catalog_row = rows_by_key.get(step.finding_key)
+            refs = [r for r in (catalog_row.provenance_refs if catalog_row else []) if r.startswith("sourced:pmid:")]
+            row = {"finding": step.label, "sensitivity": "", "specificity": "", "LR+": "", "LR-": "", "method": "",
+                   "source": ", ".join("PMID " + r.split(":")[-1] for r in refs) or
+                             ("estimated (no verified sensitivity/specificity yet)" if step.provenance == "estimated"
+                              else "seed value (no verified source yet)"),
+                   "population": "", "caveat": catalog_row.rationale if catalog_row and refs else ""}
+        row["provenance"] = step.provenance
+        row["applied LR"] = f"{math.exp(step.delta):.2f}"
+        out.append(row)
+    return out
+
+
+def all_sources() -> list[dict]:
+    from evidence.cost_catalog import TEST_CATALOG
+    from evidence.lr_catalog import LR_CATALOG
+    from evidence.lr_sources import SOURCED_LRS
+
+    def label(src) -> str:
+        if src.finding_key.startswith("test:"):
+            test = TEST_CATALOG.get(src.finding_key.split(":", 1)[1])
+            return f"Test: {test.name}" if test is not None else src.finding_key
+        row = next((r for r in LR_CATALOG.get(src.diagnosis, []) if r.finding_key == src.finding_key), None)
+        return row.label if row is not None else (src.label or src.finding_key)
+
+    return [{"diagnosis": src.diagnosis.replace("_", " "), **_source_row(src, label(src))} for src in SOURCED_LRS]
 
 
 def provenance_share(steps: list[WaterfallStep]) -> float | None:

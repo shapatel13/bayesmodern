@@ -72,6 +72,7 @@ KEYWORD_FINDINGS: dict[str, tuple[str, str]] = {
     "substernal": ("pressure_chest_pain", "Pressure-like chest pain"),
     "tightness": ("pressure_chest_pain", "Pressure-like chest pain"),
     "chest heaviness": ("pressure_chest_pain", "Pressure-like chest pain"),
+    # B-lines stay mapped to crackles in free text (same pulmonary-edema signal; avoids double counting).
     "b-lines": ("crackles", "Pulmonary edema signal"),
     "b lines": ("crackles", "Pulmonary edema signal"),
     "troponin": ("troponin_positive", "Positive troponin"),
@@ -705,6 +706,16 @@ def _extract_numeric_findings(note_text: str) -> tuple[dict[str, ClinicalFinding
                 value=bun,
                 units="mg/dL",
                 note=f"BUN {bun:.0f} mg/dL",
+            )
+        creatinine_value = numeric_values.get("creatinine")
+        if creatinine_value and bun / creatinine_value > 30:
+            _upsert_numeric_finding(
+                findings,
+                key="bun_creatinine_ratio_gt_30",
+                label="BUN:creatinine ratio > 30",
+                value=round(bun / creatinine_value, 1),
+                units="ratio",
+                note=f"BUN:creatinine {bun / creatinine_value:.0f}",
             )
 
     if match := SERUM_OSM_PATTERN.search(lowered):

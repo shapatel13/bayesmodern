@@ -14,7 +14,8 @@ from collections.abc import Iterable
 FAMILIES: dict[str, tuple[str, ...]] = {
     "congestion": ("elevated_jvp", "leg_edema", "crackles", "orthopnea", "bnp_elevated", "pleural_effusion",
                    "cardiomegaly", "venous_congestion_signal", "fluid_intolerance_signal", "bnp_below_100",
-                   "bnp_100_or_more", "ntprobnp_below_300", "ntprobnp_300_or_more",
+                   "bnp_100_or_more", "ntprobnp_below_300", "ntprobnp_grey_zone", "ntprobnp_above_age_threshold",
+                   "cxr_pulmonary_edema", "lus_b_lines",
                    "cxr_pulmonary_venous_congestion", "cxr_no_cardiomegaly"),
     "low_forward_flow": ("hemodynamic_instability", "tachycardia", "reduced_ef", "oliguria", "anuria",
                          "elevated_lactate", "cool_extremities", "low_preload_signal"),
@@ -22,6 +23,7 @@ FAMILIES: dict[str, tuple[str, ...]] = {
                                "nitrite_positive", "dysuria", "flank_pain", "neck_stiffness", "photophobia",
                                "warm_extremities"),
     "hemorrhage": ("active_gi_bleeding", "melena", "low_hemoglobin", "severe_anemia", "symptomatic_anemia",
+                   "bun_creatinine_ratio_gt_30",
                    "supratherapeutic_inr", "anticoagulated"),
     "hypoxemia": ("hypoxemia", "dyspnea"),
     "encephalopathy": ("altered_mental_status", "seizure", "focal_neurologic_finding", "temporal_lobe_mri_pattern",

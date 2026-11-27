@@ -38,12 +38,17 @@ def parse_d_dimer(value: float, age_years: int | None) -> list[ClinicalFinding]:
         [_finding("d_dimer_above_cutoff", "D-dimer above (age-adjusted) cutoff")]
 
 
-def parse_natriuretic(value: float, kind: str) -> list[ClinicalFinding]:
+def parse_natriuretic(value: float, kind: str, age_years: int | None = None) -> list[ClinicalFinding]:
     if kind == "bnp":
         return [_finding("bnp_below_100", "BNP < 100 pg/mL")] if value < 100 else \
             [_finding("bnp_100_or_more", "BNP >= 100 pg/mL")]
-    return [_finding("ntprobnp_below_300", "NT-proBNP < 300 pg/mL")] if value < 300 else \
-        [_finding("ntprobnp_300_or_more", "NT-proBNP >= 300 pg/mL")]
+    from evidence.lr_sources import ntprobnp_age_threshold
+
+    if value <= 300:
+        return [_finding("ntprobnp_below_300", "NT-proBNP <= 300 ng/L")]
+    if value < ntprobnp_age_threshold(age_years):
+        return [_finding("ntprobnp_grey_zone", "NT-proBNP between 300 ng/L and the age-dependent threshold")]
+    return [_finding("ntprobnp_above_age_threshold", "NT-proBNP at or above the age-dependent threshold")]
 
 
 def _sentence_state(text: str, positive: str) -> bool | None:
@@ -68,6 +73,8 @@ def parse_chest_radiograph(text: str) -> list[ClinicalFinding]:
         findings.append(_finding("cxr_no_cardiomegaly", "Chest radiograph: no cardiomegaly"))
     elif _sentence_state(text, r"cardiomegaly|enlarged cardiac silhouette|heart (size )?is enlarged"):
         findings.append(_finding("cardiomegaly", "Cardiomegaly"))
+    if _sentence_state(text, r"pulmonary edema|interstitial edema|alveolar edema"):
+        findings.append(_finding("cxr_pulmonary_edema", "Chest radiograph: pulmonary edema"))
     for key, label, pattern in (("lung_opacity", "Lung opacity", r"consolidation|opacit|infiltrate|airspace disease"),
                                 ("pleural_effusion", "Pleural effusion", r"pleural effusion|effusions?\b")):
         state = _sentence_state(text, pattern)
@@ -81,6 +88,9 @@ def parse_echo(text: str) -> list[ClinicalFinding]:
     ef = re.search(r"(?:lvef|ejection fraction)[^0-9]{0,30}(\d{1,2})", text, re.IGNORECASE)
     if ef:
         findings.append(_finding("reduced_ef", "Reduced ejection fraction", int(ef.group(1)) <= 40))
+    b_lines = _sentence_state(text, r"b-?\s?lines?")
+    if b_lines is not None:
+        findings.append(_finding("lus_b_lines", "Lung ultrasound: B-line pattern", b_lines))
     rv = _sentence_state(text, r"(right ventric\w*|\brv\b)[^.;]{0,40}(dilat|enlarg|hypokines|strain|pressure overload)")
     if rv is not None:
         findings.append(_finding("rv_strain", "RV enlargement / strain", rv))
@@ -96,7 +106,7 @@ def parse(revealed: Revealed, age_years: int | None = None) -> tuple[list[Clinic
         return parse_d_dimer(values["d_dimer"], age_years), ""
     if revealed.test == "bnp" and values:
         kind, value = next(iter(values.items()))
-        return parse_natriuretic(value, kind), ""
+        return parse_natriuretic(value, kind, age_years), ""
     if revealed.test == "cxr":
         return parse_chest_radiograph(revealed.text), ""
     if revealed.test == "bedside_echo":

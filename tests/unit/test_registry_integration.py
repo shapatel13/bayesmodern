@@ -92,7 +92,8 @@ def test_seed_only_registry_row_keeps_starter_math_and_surfaces_notice() -> None
     )[0]
 
     assert d_dimer.source_type == "hard_coded"
-    assert d_dimer.diagnosis_lrs["pe"].positive_lr == 2.2
+    # A seed-only registry row does not override the catalog; the catalog value is the sourced one (PMID 15096330).
+    assert d_dimer.diagnosis_lrs["pe"].positive_lr == 1.8
     assert recommendation.rationale.startswith(
         "No sourced LR data available yet for this condition/test; using seed registry only."
     )

@@ -244,6 +244,9 @@ class Gatekeeper:
             findings.append(_finding("metabolic_acidosis_signal", "Low bicarbonate", hco3[0] <= 20))
         if cr is not None:
             findings.append(_finding("creatinine_elevated", "Creatinine elevated", cr[0] >= 2.0))
+        bun = self._lab("urean", "bun")
+        if bun is not None and cr is not None and cr[0] > 0 and bun[0] / cr[0] > 30:
+            findings.append(_finding("bun_creatinine_ratio_gt_30", "BUN:creatinine ratio > 30", True))
         return Revealed("basic_metabolic_panel", True, "BMP resulted", findings)
 
     def _test_repeat_creatinine(self) -> Revealed:

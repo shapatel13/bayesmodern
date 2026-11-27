@@ -669,3 +669,59 @@ from evidence.result_lrs import RESULT_EVIDENCE as _RESULT_EVIDENCE  # noqa: E40
 
 for _diagnosis, _rows in _RESULT_EVIDENCE.items():
     LR_CATALOG.setdefault(_diagnosis, []).extend(_rows)
+
+
+# Sourced LRs from published sensitivity / specificity (evidence/lr_sources.py), applied last so they win.
+def _apply_sourced_lrs() -> None:
+    from core.models import LikelihoodRatioRange
+    from evidence.lr_sources import NTPROBNP_STRATA, SOURCED_LRS
+
+    for src in SOURCED_LRS:
+        if src.finding_key.startswith("test:"):
+            continue
+        lr_pos, lr_neg = src.lrs()
+        rows = LR_CATALOG.setdefault(src.diagnosis, [])
+        index = next((i for i, row in enumerate(rows) if row.finding_key == src.finding_key), None)
+        old = rows[index] if index is not None else None
+        pos = lr_pos if lr_pos is not None else (old.lr.positive_lr if old else 1.0)
+        neg = lr_neg if lr_neg is not None else (old.lr.negative_lr if old else 1.0)
+        refs = [f"sourced:pmid:{src.pmid}"]
+        if lr_pos is None and old is not None:
+            refs.append("estimated:lr_positive_not_in_source")
+        if lr_neg is None and old is not None:
+            refs.append("estimated:lr_negative_not_in_source")
+        pos_ci = src.lr_pos_ci or ((old.lr.positive_lr_low, old.lr.positive_lr_high) if old and lr_pos is None else (None, None))
+        neg_ci = src.lr_neg_ci or ((old.lr.negative_lr_low, old.lr.negative_lr_high) if old and lr_neg is None else (None, None))
+        row = HypothesisEvidence(
+            finding_key=src.finding_key,
+            label=old.label if old else (src.label or src.finding_key.replace("_", " ")),
+            lr=LikelihoodRatioRange(positive_lr=round(pos, 4), negative_lr=round(neg, 4),
+                                    positive_lr_low=pos_ci[0], positive_lr_high=pos_ci[1],
+                                    negative_lr_low=neg_ci[0], negative_lr_high=neg_ci[1]),
+            rationale=f"{src.citation} [{src.population}]." + (f" {src.caveat}" if src.caveat else ""),
+            provenance_refs=refs,
+        )
+        if index is None:
+            rows.append(row)
+        else:
+            rows[index] = row
+
+    # NT-proBNP: three sourced strata replace the earlier estimated two-stratum rows.
+    hf = [row for row in LR_CATALOG["heart_failure"]
+          if row.finding_key not in {"ntprobnp_below_300", "ntprobnp_300_or_more", "ntprobnp_grey_zone",
+                                     "ntprobnp_above_age_threshold"}]
+    labels = {"ntprobnp_below_300": "NT-proBNP <= 300 ng/L",
+              "ntprobnp_grey_zone": "NT-proBNP between 300 ng/L and the age-dependent threshold",
+              "ntprobnp_above_age_threshold": "NT-proBNP at or above the age-dependent threshold (450/900/1,800 ng/L)"}
+    for key, (p_hf, p_no) in NTPROBNP_STRATA.items():
+        hf.append(HypothesisEvidence(
+            finding_key=key, label=labels[key],
+            lr=LikelihoodRatioRange(positive_lr=round(p_hf / p_no, 4), negative_lr=1.0),
+            rationale="Strata derived from two reported dichotomies (<=300 ng/L: sens 97.9%, spec 46.2%; age-dependent "
+                      "thresholds: sens 85.9%, spec 82.0%) in an ED-dyspnea meta-analysis, Eur J Heart Fail 2026.",
+            provenance_refs=["sourced:pmid:42888496"],
+        ))
+    LR_CATALOG["heart_failure"] = hf
+
+
+_apply_sourced_lrs()

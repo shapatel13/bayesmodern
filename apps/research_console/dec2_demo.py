@@ -130,6 +130,18 @@ with st.expander("Evidence waterfall (log-odds)", expanded=True):
     share = views.provenance_share(steps)
     st.caption("Texture: solid = sourced, hatched = estimated, dotted = seed only, cross = competition. " +
                (f"**{share:.0%} of this change rests on sourced evidence.**" if share is not None else ""))
+    sources = views.step_sources(entry, steps)
+    if sources:
+        st.markdown("**Where each number comes from.** LR+ = sensitivity / (1 - specificity); "
+                    "LR- = (1 - sensitivity) / specificity.")
+        st.dataframe(sources, use_container_width=True, hide_index=True,
+                     column_order=["finding", "applied LR", "provenance", "sensitivity", "specificity", "LR+", "LR-",
+                                   "source", "population", "caveat"])
+
+with st.expander("Evidence sources: likelihood ratios computed from published sensitivity / specificity"):
+    st.caption("Every row was read from the cited abstract (NCBI E-utilities, 2026-11-26). Where a source reports only "
+               "one side, the other side keeps its earlier value and is marked estimated. Full list: docs/LR_SOURCES.md.")
+    st.dataframe(views.all_sources(), use_container_width=True, hide_index=True)
 
 # --- icon array --------------------------------------------------------------------------------------------------
 with st.expander("Of 100 patients like this", expanded=True):

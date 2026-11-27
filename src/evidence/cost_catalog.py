@@ -413,6 +413,35 @@ def _apply_chargemaster_prices(catalog: dict[str, CandidateTest]) -> dict[str, C
 TEST_CATALOG = _apply_chargemaster_prices(TEST_CATALOG)
 
 
+def _apply_sourced_test_lrs(catalog: dict[str, CandidateTest]) -> dict[str, CandidateTest]:
+    """Test-level LRs from published sensitivity / specificity (evidence/lr_sources.py)."""
+    from core.models import LikelihoodRatioRange
+    from evidence.lr_sources import SOURCED_LRS
+
+    for src in SOURCED_LRS:
+        if not src.finding_key.startswith("test:"):
+            continue
+        slug = src.finding_key.split(":", 1)[1]
+        test = catalog.get(slug)
+        if test is None:
+            continue
+        lr_pos, lr_neg = src.lrs()
+        old = test.diagnosis_lrs.get(src.diagnosis)
+        lrs = dict(test.diagnosis_lrs)
+        lrs[src.diagnosis] = LikelihoodRatioRange(
+            positive_lr=round(lr_pos if lr_pos is not None else old.positive_lr, 4),
+            negative_lr=round(lr_neg if lr_neg is not None else old.negative_lr, 4),
+            positive_lr_low=(src.lr_pos_ci or (None, None))[0], positive_lr_high=(src.lr_pos_ci or (None, None))[1],
+            negative_lr_low=(src.lr_neg_ci or (None, None))[0], negative_lr_high=(src.lr_neg_ci or (None, None))[1],
+        )
+        catalog[slug] = test.model_copy(update={
+            "diagnosis_lrs": lrs, "provenance_refs": [*test.provenance_refs, f"sourced:pmid:{src.pmid}"]})
+    return catalog
+
+
+TEST_CATALOG = _apply_sourced_test_lrs(TEST_CATALOG)
+
+
 def default_test_catalog(
     *,
     context: ClinicalDecisionContext | None = None,

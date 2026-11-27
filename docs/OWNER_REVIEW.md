@@ -55,3 +55,15 @@ Format: **[status]** item (file:line) - what to check. Status: OPEN until the ow
 - **[OPEN]** MAI-DxO budgeted marker (73.2% at $2,634) from the plan not found on the PhysioNet SDBench page; omitted until a source is verified.
 - **[OPEN]** Must-not-miss harm weights (src/evidence/data/harm_weights.json), seeded from the existing urgency weights.
 - **[OPEN]** Extractor: added "radiating/radiates to the/his/her left/right arm/jaw/shoulder" phrases; "radiating to the left arm" was previously missed (src/llm/extraction.py).
+
+## LRs computed from published sensitivity / specificity (2026-11-26, after the freeze; evidence update)
+Full table and caveats: docs/LR_SOURCES.md. Code: src/evidence/lr_sources.py (overlay on LR_CATALOG and TEST_CATALOG).
+- **[OPEN]** 18 source entries from 9 verified abstracts. Sourced finding rows went from 6 to 22 of 102. Test-level LRs are now sourced for ECG (ACS), NT-proBNP (HF), bedside echo (PE), CT angiogram (PE) and D-dimer (PE).
+- **[OPEN]** Largest correction: **neck stiffness for bacterial meningitis went from 3.6 (unsourced estimate) to 0.94** (Thomas 2002, PMID 12060874; reference standard was CSF pleocytosis, not bacterial meningitis specifically). The meningitis demo still orders LP first. Please confirm you accept this source for the bacterial-meningitis row.
+- **[OPEN]** NT-proBNP now has three age-aware strata (<= 300; 300 to 450/900/1,800 by age; above), LRs 0.045 / 0.335 / 4.77, derived from two dichotomies in one 2026 meta-analysis (PMID 42888496). This replaces the estimated two-stratum rows. The middle stratum is approximate (see LR_SOURCES.md).
+- **[OPEN]** Half-sourced rows: where an abstract reports only LR+ or only LR-, the other side keeps its earlier value, tagged `estimated:` (reduced_ef LR-, crackles LR+, melena LR-). New rows with an unreported LR- use 1.0 (no update when the finding is absent).
+- **[OPEN]** New findings: pleuritic chest pain against ACS (0.25), CXR pulmonary edema (4.8) and lung-ultrasound B-lines (7.4 / 0.16) for HF, and BUN:creatinine > 30 for upper GI bleed (7.5), which comes from the extractor (BUN and creatinine in the same note) and from the SDBench BMP.
+- **[OPEN]** Free-text "B-lines" still maps to `crackles`. Mapping it to the new sourced key multiplied two correlated signs as if independent and moved a mixed HF + GI-bleed test case from HF 0.70 to 0.95. The new key applies only to echo/ultrasound results parsed in sequential mode. Correlated-finding handling (family damping is implemented but off) is the real fix.
+- **[OPEN]** Population mismatch: the urinary LRs come from uncomplicated UTI in women, applied to pyelonephritis/urosepsis; the pain-radiation LR is for radiation to both arms, but the extractor fires on either arm or the jaw.
+- **[OPEN]** Still without verified sens/spec: 44 estimated and 36 seed-only finding rows. Priorities: temporal-lobe MRI pattern (HSV), troponin strata, lactate, procalcitonin.
+- **[OPEN]** Changed test assertions: tests/unit/test_registry_integration.py now expects the sourced D-dimer LR+ 1.8 (was 2.2); tests/unit/test_result_parser.py covers the three NT-proBNP strata.

@@ -61,3 +61,15 @@ def test_streamlit_page_renders_headless():
     app = AppTest.from_file(str(CASES.parent / "dec2_demo.py"), default_timeout=120).run()
     assert not app.exception
     assert len(app.metric) == 4
+
+
+def test_step_sources_cite_pmids():
+    from types import SimpleNamespace
+
+    from ui.dec2_views import WaterfallStep, all_sources, step_sources
+
+    entry = SimpleNamespace(slug="pe")
+    rows = step_sources(entry, [WaterfallStep("RV strain", 1.14, "sourced", "for", "rv_strain"),
+                                WaterfallStep("Competition with other diagnoses", -0.3, "competition", "against")])
+    assert len(rows) == 1 and "PMID 28495379" in rows[0]["source"] and rows[0]["sensitivity"] == "53%"
+    assert all("PMID" in row["source"] for row in all_sources())

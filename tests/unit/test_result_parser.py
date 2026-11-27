@@ -37,7 +37,12 @@ def test_natriuretic_strata():
     assert keys(parse_natriuretic(80, "bnp")) == {("bnp_below_100", True)}
     assert keys(parse_natriuretic(450, "bnp")) == {("bnp_100_or_more", True)}
     assert keys(parse_natriuretic(250, "ntprobnp")) == {("ntprobnp_below_300", True)}
-    assert keys(parse_natriuretic(3100, "ntprobnp")) == {("ntprobnp_300_or_more", True)}
+    # Age-dependent threshold (PMID 42888496): 450 / 900 / 1,800 ng/L for <50 / 50-74 / >=75 years.
+    assert keys(parse_natriuretic(600, "ntprobnp", 40)) == {("ntprobnp_above_age_threshold", True)}
+    assert keys(parse_natriuretic(600, "ntprobnp", 60)) == {("ntprobnp_grey_zone", True)}
+    assert keys(parse_natriuretic(1500, "ntprobnp", 80)) == {("ntprobnp_grey_zone", True)}
+    assert keys(parse_natriuretic(3100, "ntprobnp", 80)) == {("ntprobnp_above_age_threshold", True)}
+    assert keys(parse_natriuretic(3100, "ntprobnp")) == {("ntprobnp_above_age_threshold", True)}
 
 
 def test_chest_radiograph_negation_and_orders():

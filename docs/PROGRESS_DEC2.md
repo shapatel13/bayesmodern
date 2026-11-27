@@ -60,3 +60,13 @@ Branch `dec2-sequential` (from `phase0-stabilize` @ 23472e5). Not pushed.
 ## T12 freeze + held-out run, T13 figures (done)
 - Frozen at tag dec2-freeze; held-out run once as pre-registered. Results with CIs and paired tests in docs/RESULTS_DEC2.md. Headline: all-class Brier 1.03 -> 0.37 (DiReCT) and 1.24 -> 0.30 (SDBench); ECE 0.094 -> 0.007 and 0.128 -> 0.010; DiReCT top-1 60.5% -> 72.6% (McNemar p = 0.004); SDBench VOI 40% at $651 vs recorded workup 43% at >= $3,296.
 - Five figure sets in artifacts/figures/. The results table lives in RESULTS_DEC2.md (markdown, not an image).
+
+## LRs from published sensitivity / specificity (2026-11-26/27, after the freeze; evidence update, not a bug fix)
+- src/evidence/lr_sources.py: 18 entries from 9 abstracts verified via NCBI E-utilities; LR+ = sens/(1-spec), LR- = (1-sens)/spec, with back-solving when one LR plus sens or spec is reported. Overlay on LR_CATALOG and TEST_CATALOG. Sourced finding rows 6 -> 22 of 102. Full table: docs/LR_SOURCES.md.
+- NT-proBNP: three age-aware strata (0.045 / 0.335 / 4.77). BUN:creatinine > 30 (extractor and SDBench BMP). Result parser reads CXR pulmonary edema and lung-ultrasound B-lines.
+- App: the evidence waterfall now has a "where each number comes from" table (finding, applied LR, provenance, sens, spec, LR+, LR-, citation with PMID, population, caveat), and a full "Evidence sources" panel. Checked in the browser pane.
+- Dev splits only (held-out sets not re-run), HEAD vs this change, open-world default:
+  - DiReCT dev (167; 55 in scope): top-1 81.8% -> 81.8%; top-3 98.2% -> 100%; Brier 0.582 -> 0.582; ECE 0.305 -> 0.303. Out-of-scope silent confident errors 6.3% -> 8.0% (regression; positive sourced LRs push a few OOS cases into a confident named call).
+  - SDBench train, vignette mode: identical in scope; OOS confident rate 0.8% -> 0.0%.
+  - SDBench train cost curve: VOI at lambda = 0, top-1 34.5% at $1,404 -> 31.0% at $1,323; lambda >= 2e-6 unchanged in accuracy, cost within $20; all-class Brier 0.323 -> 0.318 across the middle of the grid. CIs fully overlap; net effect on dev is neutral.
+- Tests: 271 pass. Changed assertions listed in OWNER_REVIEW.md.
