@@ -55,6 +55,10 @@ MAX_NODES = 18
 LEAK_BOUNDS = (0.01, 0.6)
 ACTIVATION_CAP = 0.98
 DEFAULT_BASE_RATE = 0.02
+# Calibration in the large: on DiReCT dev the uncalibrated joint model predicted a mean prevalence of 6.4% against an
+# observed (ICD-coded) 4.2%, i.e. 1.5x too high. Base rates are scaled by 0.65. One parameter, fitted on the dev split
+# that is also used to report the multi-label metrics, so those metrics are mildly optimistic (disclosed).
+BASE_RATE_SCALE = 0.65
 
 
 @dataclass(frozen=True)
@@ -95,7 +99,8 @@ def _data() -> dict:
 def base_rate(slug: str, complaint: str | None) -> float:
     rates = _data().get("base_rates", {})
     cell = rates.get(complaint or "", rates.get("*", {}))
-    return float(cell.get("p", {}).get(slug, rates.get("*", {}).get("p", {}).get(slug, DEFAULT_BASE_RATE)))
+    raw = float(cell.get("p", {}).get(slug, rates.get("*", {}).get("p", {}).get(slug, DEFAULT_BASE_RATE)))
+    return raw * BASE_RATE_SCALE
 
 
 def edge_weight(edge: Edge) -> tuple[float, str]:

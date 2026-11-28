@@ -1,0 +1,62 @@
+{
+ "id": "copd-flare-edema",
+ "title": "COPD flare, or heart failure? (both)",
+ "intended_path": "Joint model keeps COPD flare AND heart failure; troponin is explained by demand ischemia, not ACS; treat both.",
+ "vignette": "72 year old man with known COPD presents with 3 days of worsening shortness of breath.",
+ "history_and_exam": "50 pack-year smoker. Diffuse wheezing and prolonged expiration, accessory muscle use. HR 118. Bibasilar crackles and bilateral leg edema. No chest pain.",
+ "results": {
+  "hs_troponin": {
+   "text": "Troponin T 0.09 (mildly elevated), flat on repeat.",
+   "findings": {
+    "troponin_positive": true
+   }
+  },
+  "ecg": {
+   "text": "ECG: sinus tachycardia 118, no acute ST changes.",
+   "findings": {
+    "ecg_ischemia": false,
+    "atrial_fibrillation_rhythm": false
+   }
+  },
+  "bnp": {
+   "text": "NT-proBNP 4,800 ng/L.",
+   "findings": {
+    "ntprobnp_above_age_threshold": true
+   }
+  },
+  "cxr": {
+   "text": "Chest radiograph: hyperinflation, interstitial pulmonary edema, no consolidation.",
+   "findings": {
+    "cxr_pulmonary_edema": true,
+    "lung_opacity": false
+   }
+  },
+  "bedside_echo": {
+   "text": "Bedside ultrasound: diffuse bilateral B-lines; LVEF about 55% with impaired relaxation.",
+   "findings": {
+    "lus_b_lines": true,
+    "reduced_ef": false
+   }
+  },
+  "basic_metabolic_panel": {
+   "text": "Creatinine 1.6 (baseline 1.1).",
+   "findings": {
+    "creatinine_elevated": true
+   }
+  },
+  "cbc": {
+   "text": "WBC 9.1, hemoglobin 13.8.",
+   "findings": {
+    "leukocytosis": false,
+    "low_hemoglobin": false
+   }
+  },
+  "d_dimer": {
+   "text": "D-dimer below the age-adjusted cutoff.",
+   "findings": {
+    "d_dimer_below_cutoff": true
+   }
+  }
+ },
+ "notice": "Synthetic case written from clinical knowledge for demonstration. Not a real patient."
+}

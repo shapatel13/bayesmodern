@@ -118,7 +118,7 @@ def multilabel(summary_path: Path) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--multilabel", default=str(ROOT / "artifacts/evals/credentialed/multilabel/v2/summary.json"))
+    parser.add_argument("--multilabel", default=str(ROOT / "artifacts/evals/credentialed/multilabel/v3/summary.json"))
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     single_vs_joint()

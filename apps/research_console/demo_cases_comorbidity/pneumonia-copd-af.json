@@ -1,0 +1,51 @@
+{
+ "id": "pneumonia-copd-af",
+ "title": "Pneumonia that triggers a COPD flare and AF",
+ "intended_path": "Infection -> COPD flare and AF -> HF decompensation risk; AKI flagged before labs.",
+ "vignette": "70 year old woman with COPD presents with fever and productive cough.",
+ "history_and_exam": "Shortness of breath for 2 days. Temperature 38.9. Wheezing and right basal crackles. Irregularly irregular pulse at 130.",
+ "results": {
+  "cxr": {
+   "text": "Chest radiograph: right lower lobe consolidation.",
+   "findings": {
+    "lung_opacity": true
+   }
+  },
+  "cbc": {
+   "text": "WBC 17.2.",
+   "findings": {
+    "leukocytosis": true
+   }
+  },
+  "ecg": {
+   "text": "ECG: atrial fibrillation with rapid ventricular response, 128.",
+   "findings": {
+    "atrial_fibrillation_rhythm": true,
+    "ecg_ischemia": false
+   }
+  },
+  "basic_metabolic_panel": {
+   "text": "Creatinine 1.9 (baseline 0.9).",
+   "findings": {
+    "creatinine_elevated": true
+   }
+  },
+  "hs_troponin": {
+   "text": "Troponin negative.",
+   "findings": {
+    "troponin_positive": false
+   }
+  },
+  "bnp": {
+   "text": "NT-proBNP 620 ng/L.",
+   "findings": {
+    "ntprobnp_grey_zone": true
+   }
+  },
+  "blood_cultures": {
+   "text": "Blood cultures pending.",
+   "findings": {}
+  }
+ },
+ "notice": "Synthetic case written from clinical knowledge for demonstration. Not a real patient."
+}

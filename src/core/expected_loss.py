@@ -108,10 +108,15 @@ def positive_likelihood(test, states: np.ndarray, index: dict) -> np.ndarray | N
     key = TEST_FINDINGS.get(test.slug)
     model = comorbidity.finding_model(key, nodes) if key else None
     if model is None:
+        from evidence.catalog_expansion import TEST_LRS
+
+        pairs = {d: (lr.positive_lr, lr.negative_lr) for d, lr in test.diagnosis_lrs.items()}
+        for d, pair in TEST_LRS.get(test.slug, {}).items():  # new diagnoses; used here only, not by the main engine
+            pairs.setdefault(d, pair)
         sens_spec = {}
-        for d, lr in test.diagnosis_lrs.items():
+        for d, (lr_pos, lr_neg) in pairs.items():
             if d in nodes:
-                ss = comorbidity._sens_spec(lr.positive_lr, lr.negative_lr)
+                ss = comorbidity._sens_spec(lr_pos, lr_neg)
                 if ss is not None:
                     sens_spec[d] = ss
         if not sens_spec:

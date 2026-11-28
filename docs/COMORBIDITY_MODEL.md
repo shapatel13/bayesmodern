@@ -9,7 +9,7 @@ re-run; everything below is measured on the development splits (DiReCT dev, SDBe
 | 2 | Comorbidity DAG: clinical directions, MIMIC-IV strengths | `src/evidence/comorbidity_dag.py`, `scripts/build_comorbidity_edges.py` |
 | 3 | Joint (multi-label) inference with a physiology layer | `src/core/comorbidity.py` |
 | 4 | Expected-loss (Bayes risk) tests and treatment thresholds | `src/core/expected_loss.py`, `src/evidence/data/decision_losses.json` |
-| 5 | Validation + demo | `src/eval/multilabel_eval.py`, `apps/research_console/comorbidity_demo.py` |
+| 5 | Validation + demo | `src/eval/multilabel_eval.py`, `apps/research_console/priorix_demo.py` |
 
 ## Why
 
@@ -104,36 +104,40 @@ the new diagnoses is low and is the main next target: their LRs are mostly estim
 
 ### Joint model, multi-label (DiReCT dev, 151 notes linked to their admission's ICD codes, 4,077 note x diagnosis pairs)
 
-| | Joint | Single label | Prior only |
+Final model: base rates scaled by 0.65 (calibration in the large; see below). Uncalibrated values in brackets.
+
+| | Joint (calibrated) [uncalibrated] | Single label | Prior only |
 |---|---|---|---|
-| Co-existing (secondary) conditions found, threshold 0.3 / 0.5 | **50.6% / 40.5%** | 8.9% / 5.1% | 8.9% / 2.5% |
-| Precision, threshold 0.3 / 0.5 | 28.4% / 48.4% | 63.6% / 76.9% | 45.5% / 57.1% |
-| False-positive rate at 0.3 | 6.0% | 0.7% | 0.9% |
-| AUROC (all pairs) | 0.843 | 0.837 | 0.816 |
-| Brier | 0.0363 | 0.0308 | 0.0366 |
-| Mean predicted vs observed prevalence | 6.4% vs 4.2% | 1.9% vs 4.2% | 5.0% vs 4.2% |
+| Co-existing (secondary) conditions found, threshold 0.3 | **45.6%** [50.6%] | 8.9% | 2.5% |
+| Co-existing conditions found, threshold 0.5 | 29.1% [40.5%] | 5.1% | 1.3% |
+| Precision, threshold 0.3 / 0.5 | 35.1% / 55.9% [28.4% / 48.4%] | 63.6% / 76.9% | 70.6% / 100% |
+| False-positive rate at 0.3 | 4.0% [6.0%] | 0.7% | 0.1% |
+| Flags per note at 0.3 (true conditions per note: 1.14) | 1.60 [2.17] | 0.51 | 0.11 |
+| AUROC (all pairs) | 0.842 [0.843] | 0.837 | 0.816 |
+| Brier | 0.0333 [0.0363] | 0.0308 | 0.0364 |
+| Mean predicted vs observed prevalence | 5.3% vs 4.2% [6.4%] | 1.9% vs 4.2% | 3.3% vs 4.2% |
 
-The joint model finds 5-8x more of the coded co-existing conditions, at lower precision. It over-predicts (mean 6.4%
-vs 4.2%); the single-label engine under-predicts co-existing conditions by construction. Ranking (AUROC) is similar.
-ICD coding is an imperfect reference: chronic conditions coded during the stay count as "present".
+The joint model finds about 5x more of the coded co-existing conditions than the single-label engine, at lower
+precision; ranking quality (AUROC) is preserved. The 0.65 base-rate scale is one parameter fitted on this same dev
+split (uncalibrated mean 6.4% vs observed 4.2%), so the calibrated row is mildly optimistic. ICD coding is an imperfect
+reference: chronic conditions coded during the stay count as "present".
 
-### Expected-loss policy (SDBench train, deterministic gatekeeper; n = 157, 47 in scope)
+### Expected-loss policy (SDBench train, deterministic gatekeeper; n = 157, 47 in scope; calibrated joint model)
 
 | Policy | Top-1 [95% CI] | Mean cost | True dx above its treatment threshold | Treatments per case |
 |---|---|---|---|---|
-| VOI (accuracy gain), lambda 0 | 36.2% [24.0, 50.5] | $1,396 | 55.3% | 3.9 |
-| VOI, lambda 2e-5 | 34.0% [22.2, 48.3] | $1,017 | 55.3% | 4.0 |
-| VOI, lambda 1e-4 | 34.0% [22.2, 48.3] | $750 | 55.3% | 3.9 |
-| Expected loss, $250 / harm unit | 25.5% [15.3, 39.5] | $827 | 57.4% | 3.9 |
-| Expected loss, $1,000 / harm unit | 25.5% [15.3, 39.5] | $1,469 | 59.6% | 3.8 |
-| Expected loss, $5,000 / harm unit | 25.5% [15.3, 39.5] | $1,891 | 59.6% | 3.7 |
+| VOI (accuracy gain), lambda 2e-5 | 34.0% [22.2, 48.3] | $1,026 | 51.1% | 3.4 |
+| VOI, lambda 1e-4 | 34.0% [22.2, 48.3] | $757 | 51.1% | 3.4 |
+| Expected loss, $250 / harm unit | 23.4% [13.6, 37.2] | $1,014 | 51.1% | 3.3 |
+| Expected loss, $1,000 / harm unit | 27.7% [16.9, 41.8] | $1,807 | 55.3% | 2.6 |
 
-Honest reading: the expected-loss policy optimizes harm, not top-1. It puts the true diagnosis above its treatment
-threshold slightly more often (+1 to +2 cases of 47, within noise) and spends more as harm is valued more, as
-designed; it loses 4 cases of top-1 accuracy against VOI. Both policies "treat" about 4 conditions per case, which
-is too many: it inherits the joint model's over-prediction. Next: calibrate the joint marginals (base-rate
-shrinkage fitted on a split we have not used for scoring), then re-run.
+Honest reading: the expected-loss policy optimizes harm, not top-1 accuracy. At $1,000 per harm unit it narrows the
+treatment set (2.6 vs 3.4 conditions per case) while putting the true diagnosis above its threshold at least as often
+(+2 cases of 47, within noise), and it spends more ($1,807 vs $1,026) and loses top-1 accuracy (27.7% vs 34.0%).
+It is a decision framework to show and discuss, not an accuracy win. (This run had the new-diagnosis test LRs in the
+shared test catalog; they now live only in the loss layer, which leaves the VOI rows as in the earlier run: 34.0% at
+$1,017 / $750.) Earlier uncalibrated run: docs history, commit 68e26be.
 
 ### Figures
 `artifacts/figures/comorbidity/`: single_vs_joint.png, edge_strengths.png, multilabel_validation.png
-(`scripts/comorbidity_figures.py`). Demo: `streamlit run apps/research_console/comorbidity_demo.py`.
+(`scripts/comorbidity_figures.py`). Demo: `streamlit run apps/research_console/priorix_demo.py`.

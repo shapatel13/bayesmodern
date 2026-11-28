@@ -526,6 +526,17 @@ ICD_RULES_AFTER: tuple[tuple[str, str, str], ...] = (
     ("pericarditis", r"^(I30|I314)", r"^(420|4233)"),
 )
 
+# --------------------------------------------------------------------------------------- test-level LRs
+# How existing tests inform the new diagnoses (estimated). Used only by the expected-loss layer (core/expected_loss.py);
+# the main engine's test catalog is unchanged so its next-best-test behaviour is not disturbed.
+TEST_LRS: dict[str, dict[str, tuple[float, float]]] = {
+    "ecg": {"atrial_fibrillation": (15.0, 0.05), "pericarditis": (5.0, 0.5), "demand_ischemia": (1.5, 0.8)},
+    "hs_troponin": {"demand_ischemia": (8.0, 0.05), "pericarditis": (1.3, 0.9)},
+    "cxr": {"aortic_dissection": (1.35, 0.3), "pneumothorax": (10.0, 0.5), "copd_exacerbation": (1.3, 0.9)},
+    "basic_metabolic_panel": {"aki": (4.0, 0.15), "dka": (3.0, 0.3)},
+    "bedside_echo": {"pericarditis": (4.0, 0.6), "aortic_dissection": (3.0, 0.7), "pneumothorax": (10.0, 0.3)},
+}
+
 # ------------------------------------------------------------------------------------- benchmark labels
 DIRECT_CATEGORIES: dict[str, str] = {
     "COPD": "copd_exacerbation",

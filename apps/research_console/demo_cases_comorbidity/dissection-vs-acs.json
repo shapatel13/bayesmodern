@@ -1,0 +1,41 @@
+{
+ "id": "dissection-vs-acs",
+ "title": "Chest pain: dissection must not be anticoagulated",
+ "intended_path": "Aortic dissection rises with pulse deficit and abnormal mediastinum; ACS falls with negative troponin/ECG.",
+ "vignette": "58 year old man with sudden onset severe chest pain.",
+ "history_and_exam": "Tearing pain radiating to the back. History of hypertension. Blood pressure 182/100 right arm, pulse deficit in the left arm. Diaphoretic.",
+ "results": {
+  "ecg": {
+   "text": "ECG: left ventricular hypertrophy, no acute ST elevation.",
+   "findings": {
+    "ecg_ischemia": false
+   }
+  },
+  "hs_troponin": {
+   "text": "Troponin negative.",
+   "findings": {
+    "troponin_positive": false
+   }
+  },
+  "cxr": {
+   "text": "Chest radiograph: widened mediastinum.",
+   "findings": {
+    "cxr_abnormal_mediastinum": true,
+    "lung_opacity": false
+   }
+  },
+  "d_dimer": {
+   "text": "D-dimer markedly elevated.",
+   "findings": {
+    "d_dimer_above_cutoff": true
+   }
+  },
+  "bedside_echo": {
+   "text": "Bedside echo: dilated aortic root, small pericardial effusion.",
+   "findings": {
+    "pericardial_effusion": true
+   }
+  }
+ },
+ "notice": "Synthetic case written from clinical knowledge for demonstration. Not a real patient."
+}

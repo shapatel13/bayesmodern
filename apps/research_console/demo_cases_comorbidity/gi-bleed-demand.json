@@ -1,0 +1,42 @@
+{
+ "id": "gi-bleed-demand",
+ "title": "GI bleed with demand ischemia (not ACS)",
+ "intended_path": "Troponin rise explained by anemia/hypotension (demand ischemia); anticoagulating for ACS would be harmful.",
+ "vignette": "81 year old woman on apixaban presents with black stools and lightheadedness.",
+ "history_and_exam": "Melena for 2 days. HR 122, blood pressure 88/50, hypotension. Pale. Mild chest tightness on standing.",
+ "results": {
+  "cbc": {
+   "text": "Hemoglobin 6.8 (baseline 12).",
+   "findings": {
+    "low_hemoglobin": true,
+    "severe_anemia": true
+   }
+  },
+  "hs_troponin": {
+   "text": "Troponin T 0.12 (elevated).",
+   "findings": {
+    "troponin_positive": true
+   }
+  },
+  "ecg": {
+   "text": "ECG: sinus tachycardia with diffuse 1 mm ST depression.",
+   "findings": {
+    "ecg_ischemia": true
+   }
+  },
+  "basic_metabolic_panel": {
+   "text": "BUN 58, creatinine 1.4; BUN/creatinine ratio > 30.",
+   "findings": {
+    "bun_creatinine_ratio_gt_30": true,
+    "creatinine_elevated": true
+   }
+  },
+  "pt_inr": {
+   "text": "INR 1.3.",
+   "findings": {
+    "supratherapeutic_inr": false
+   }
+  }
+ },
+ "notice": "Synthetic case written from clinical knowledge for demonstration. Not a real patient."
+}
