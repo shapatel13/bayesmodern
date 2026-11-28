@@ -75,3 +75,14 @@ Full table and caveats: docs/LR_SOURCES.md. Code: src/evidence/lr_sources.py (ov
 - **[OPEN]** Meningitis fever value was dropped (specificity not seen on any page; it also removed LP-first for fever + neck stiffness + photophobia).
 - **[OPEN]** Legacy closed-world bleed test widened from top 4 to top 5 (urinalysis now edges past type and screen in legacy mode only; the default mode is unchanged).
 - **[OPEN]** Bug found and fixed before commit: the negative HSV PCR finding briefly received the test's LR+ instead of its LR-.
+
+## 2026-11-28: catalog expansion, comorbidity DAG, expected loss (all OPEN)
+
+- **[OPEN]** 15 new diagnoses (docs/CATALOG_EXPANSION.md). 108 of their LR rows are clinical estimates (`estimate:catalog_expansion_v1`); 11 sourced (Klompas 2002 dissection, Goldstein 2005 stroke, Brigo 2012 tongue bite, Trowbridge 2003 cholecystitis, Straus 2002 COPD), 2 approximate (Cochrane lipase, Cochrane pneumothorax ultrasound). Please review the estimated rows, especially AF (LR+ 6 because the extractor cannot tell AF history from the presenting rhythm) and the GERD/peptic-ulcer rows.
+- **[OPEN]** Trigger rules: a new diagnosis enters a case only with a disease-specific trigger. Asthma needs wheeze or prolonged expiration (history alone pulled HF/pneumonia cases on dev); pneumothorax needs imaging; DKA needs ketones or Kussmaul breathing; dissection opens on tearing pain, pulse deficit, abnormal mediastinum, CT flap or sudden onset.
+- **[OPEN]** Demand ischemia and AKI are complication-only: reported by the joint model, never the single label. ICD I21.A1 / I24.8 (type 2 MI) now maps to demand ischemia instead of ACS in the priors.
+- **[OPEN]** DiReCT mapping: Gastritis and Peptic Ulcer Disease -> peptic_ulcer_gastritis; "COPD Asthma" -> COPD flare; Epilepsy (incl. non-epileptic seizure) -> seizure. Diabetes, Hypertension, Cardiomyopathy stay out of scope.
+- **[OPEN]** DAG edge directions (src/evidence/comorbidity_dag.py), in particular AF -> HF kept and HF -> AF dropped for acyclicity; COPD flare -> HF as a direct edge in addition to the WOB -> demand ischemia -> congestion path.
+- **[OPEN]** Mechanism strengths and mechanism -> finding activations are estimates (`estimate:comorbidity_dag_v1`).
+- **[OPEN]** Multi-label base rates count acute/unspecified HF codes anywhere (chronic stable HF codes excluded) and GERD/peptic ulcer only as principal; AF codes cannot separate chronic from acute AF, so P(AF) means "AF present", not "AF needing acute treatment".
+- **[OPEN]** Decision losses (src/evidence/data/decision_losses.json): harm of missing vs needlessly treating each diagnosis, the treatment thresholds they imply, the test-harm weights, and the exchange rate of $1,000 per harm unit.

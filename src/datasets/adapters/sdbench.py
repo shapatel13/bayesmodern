@@ -40,6 +40,10 @@ INCLUDE_RULES: tuple[tuple[str, str], ...] = (
     ("iatrogenic_medication_toxicity", r"toxicity|adverse drug"),
 )
 
+from evidence.catalog_expansion import SDBENCH_INCLUDE_RULES as _EXP_RULES  # noqa: E402
+
+INCLUDE_RULES = INCLUDE_RULES + _EXP_RULES
+
 # Patterns that make an otherwise-matching diagnosis a judgment call. Reviewed by a clinician before use.
 AMBIGUOUS_RULES: dict[str, tuple[str, ...]] = {
     "acs": (r"demand ischemia", r"type 2"),
@@ -53,7 +57,7 @@ AMBIGUOUS_RULES: dict[str, tuple[str, ...]] = {
 # Diagnoses that match an include pattern but are clinically a different entity: out of scope, not ambiguous.
 OUT_OF_SCOPE_OVERRIDES: tuple[str, ...] = (
     r"eosinophilic pneumonia",
-    r"aortic aneurysm|aortic dissection",
+    r"aortic aneurysm",
     r"^anoxic brain injury",
 )
 

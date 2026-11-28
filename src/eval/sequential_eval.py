@@ -231,6 +231,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--lam-grid", nargs="+", type=float, default=None,
                         help="T8: run the VOI policy over this lambda grid plus baselines (eval/cost_curve.py)")
     parser.add_argument("--no-baselines", action="store_true")
+    parser.add_argument("--loss-grid", nargs="+", type=float, default=None,
+                        help="also run the expected-loss policy at these dollars-per-harm-unit values")
     parser.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     parser.add_argument("--root", default=None)
     parser.add_argument("--split", default="train", choices=sorted(SPLIT_GROUPS))

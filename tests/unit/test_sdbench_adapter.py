@@ -30,7 +30,10 @@ from eval.diagnostic_eval import run_tasks, summarize
         ("Heroin overdose with respiratory depression", (None, "ambiguous")),
         ("Serotonin toxicity", ("iatrogenic_medication_toxicity", "in_scope")),
         ("Lyme meningitis", ("bacterial_meningitis", "ambiguous")),
-        ("Acute ischemic stroke of the left MCA territory", (None, "out_of_scope")),
+        ("Acute ischemic stroke of the left MCA territory", ("stroke", "in_scope")),
+        ("Relapsing multiple sclerosis flare", (None, "out_of_scope")),
+        ("Duodenal ulcer", ("peptic_ulcer_gastritis", "in_scope")),
+        ("Type 2 NSTEMI secondary to anemia", ("acs", "ambiguous")),
     ],
 )
 def test_map_diagnosis(diagnosis, expected):
@@ -43,10 +46,10 @@ def fake_sdbench(tmp_path):
         {"case_id": "c1", "final_diagnosis": "Non-ST elevation myocardial infarction", "case_sets": ["train"],
          "case_summary": "A 66-year-old man presents with crushing chest pressure and diaphoresis.",
          "full_text": "synthetic", "tests": [{"name": "Troponin"}], "estimated_clinician_visits": 2},
-        {"case_id": "c2", "final_diagnosis": "Acute ischemic stroke", "case_sets": ["validation"],
+        {"case_id": "c2", "final_diagnosis": "Relapsing multiple sclerosis flare", "case_sets": ["validation"],
          "case_summary": "A 71-year-old woman presents with sudden right-sided weakness.",
          "full_text": "synthetic", "tests": [], "estimated_clinician_visits": 1},
-        {"case_id": "c3", "final_diagnosis": "Type 2 NSTEMI secondary to anemia", "case_sets": ["test"],
+        {"case_id": "c3", "final_diagnosis": "Sigmoid colon mass with gastrointestinal hemorrhage", "case_sets": ["test"],
          "case_summary": "A 80-year-old woman presents with fatigue.",
          "full_text": "synthetic", "tests": [], "estimated_clinician_visits": 1},
     ]

@@ -9,6 +9,10 @@ the T6 result parser, posterior from the engine after every result. Absent tests
 
 Policies / baselines (same cases, same prices):
 - ``voi@lam``: value-of-information policy (sequential/policy.py), stops when no test has positive net value.
+- ``loss@d``: expected-loss policy (core/expected_loss.py) over the joint comorbidity model; ``d`` = dollars per
+  harm unit. Orders the test that most lowers expected harm net of price and test risk; stops when none does.
+Every point also records the joint model's treatment set (diagnoses above their Pauker-Kassirer threshold), so
+each policy is scored on whether the true diagnosis would be treated, not only on the single top call.
 - ``cheapest``: cheapest remaining test first; one curve point per step.
 - ``entropy``: largest expected entropy reduction, cost ignored; one point per step.
 - ``random@seed``: random order (10 seeds); one point per step.
@@ -68,11 +72,18 @@ def _posterior(report) -> dict[str, float]:
 
 
 def _point(step: int, cost: float, tests: list[str], report) -> dict[str, Any]:
+    from core.comorbidity import from_report
+    from core.expected_loss import bayes_risk
+
     post = _posterior(report)
     call = max(post, key=post.get) if post else None
+    joint = from_report(report)
+    risk = bayes_risk(joint.marginals, joint.diseases)
     return {"step": step, "cost": round(cost, 2), "tests": tests, "call": call,
             "call_p": round(post.get(call, 0.0), 4) if call else 0.0,
-            "post": {k: round(v, 5) for k, v in sorted(post.items(), key=lambda kv: -kv[1])[:8]}}
+            "post": {k: round(v, 5) for k, v in sorted(post.items(), key=lambda kv: -kv[1])[:8]},
+            "treat": risk.treat, "risk": round(risk.total, 3),
+            "joint": {d: round(joint.marginals[d], 4) for d in joint.diseases}}
 
 
 def run_policy_case(job: tuple[dict, str, float, int]) -> dict[str, Any]:
@@ -131,7 +142,7 @@ def run_policy_case(job: tuple[dict, str, float, int]) -> dict[str, Any]:
                 c for c in (prices.actual_test_cost(n) for n in actual) if c is not None)
             trajectory.append(_point(2, actual_cost, list(ordered), report))
         else:
-            limit = MAX_STEPS if policy == "voi" else BASELINE_STEPS
+            limit = MAX_STEPS if policy in {"voi", "loss"} else BASELINE_STEPS
             unavailable = 0
             for step in range(2, 2 + limit):
                 post = _posterior(report)
@@ -141,6 +152,13 @@ def run_policy_case(job: tuple[dict, str, float, int]) -> dict[str, Any]:
                     break
                 if policy == "voi":
                     slug, _ = voi.choose(post, models, lam)
+                elif policy == "loss":
+                    from core.expected_loss import choose as loss_choose
+
+                    candidates = {e.slug: float(e.posterior) for e in report.differential.ranked}
+                    remaining = [t for s, t in TEST_CATALOG.items() if s not in ordered]
+                    slug, _ = loss_choose(report.context.findings, candidates, parse_presentation(text).complaint,
+                                          remaining, dollars_per_unit=lam)
                 elif policy == "cheapest":
                     slug = min(models, key=lambda m: (m.cost, m.slug)).slug
                 elif policy == "entropy":
@@ -197,6 +215,9 @@ def point_metrics(points: Sequence[tuple[dict, dict]]) -> dict[str, Any]:
         "oos_other_probability": sum(p["post"].get(OTHER, 0.0) for _, p in oos) / len(oos) if oos else None,
         "oos_confident_error": (sum(p["call"] != OTHER and p["call_p"] >= 0.5 for _, p in oos) / len(oos)) if oos else None,
         "gap_70_90": bin_gap(pairs, 0.7, 0.9),
+        "gold_treated": (sum(c["gold"] in p.get("treat", []) for c, p in in_scope) / len(in_scope)) if in_scope else None,
+        "mean_treated": sum(len(p.get("treat", [])) for _, p in points) / len(points) if points else None,
+        "mean_risk": sum(p.get("risk", 0.0) for _, p in points) / len(points) if points else None,
         "mean_tests": sum(len([q for q in c["trajectory"] if q["step"] >= 2 and q["step"] <= p["step"]]) for c, p in points) / len(points)
         if points else None,
     }
@@ -206,7 +227,7 @@ def curves(cases_by_config: dict[str, list[dict]]) -> dict[str, list[dict]]:
     out: dict[str, list[dict]] = {}
     for config, cases in cases_by_config.items():
         scored = [c for c in cases if "error" not in c and c["label_status"] != "ambiguous" and c.get("trajectory")]
-        if config.startswith("voi@") or config == "actual":
+        if config.startswith(("voi@", "loss@")) or config == "actual":
             out[config] = [{"config": config, **point_metrics([(c, c["trajectory"][-1]) for c in scored])}]
         else:
             steps = range(0, BASELINE_STEPS + 2)
@@ -239,7 +260,7 @@ def render(curve_table: dict[str, list[dict]], title: str, n_cases: int) -> str:
 
     lines = [f"# {title}", "", f"Scored cases: {n_cases} (ambiguous labels excluded).", "",
              "| policy | point | in-scope top-1 [95% CI] | mean cost [95% CI] | Brier (all) | OOS P(other) | "
-             "OOS confident error | tests |", "|---|---|---|---|---|---|---|---|"]
+             "OOS confident error | tests | true dx treated | treatments/case |", "|---|---|---|---|---|---|---|---|---|---|"]
     for config, rows in curve_table.items():
         for row in rows:
             ci, cci = row["top1_ci"], row["mean_cost_ci"]
@@ -249,7 +270,8 @@ def render(curve_table: dict[str, list[dict]], title: str, n_cases: int) -> str:
             lines.append(
                 f"| {config} | {row.get('step', '-')} | {acc} | {f(row['mean_cost'], True)} "
                 f"[{f(cci[0], True)}, {f(cci[1], True)}] | {f(row['brier_all'])} | {f(row['oos_other_probability'])} | "
-                f"{f(row['oos_confident_error'])} | {f(row['mean_tests'])} |")
+                f"{f(row['oos_confident_error'])} | {f(row['mean_tests'])} | {f(row.get('gold_treated'))} | "
+                f"{f(row.get('mean_treated'))} |")
     lines += ["", "Reference (not head-to-head; LLM gatekeeper and judge, 325 validation + test cases, PhysioNet page): "
               + "; ".join(f"{m['label']} {m['accuracy']:.1%} at ${m['cost']:,.0f}" for m in MAI_DXO_MARKERS)]
     return "\n".join(lines) + "\n"
@@ -263,7 +285,7 @@ def main(args) -> int:
     records = json.loads(resolve_sdbench_file(args.root).read_text(encoding="utf-8"))
     wanted = set(SPLIT_GROUPS[args.split])
     records = [r for r in records if any(s in wanted for s in (r.get("case_sets") or []))][: args.limit]
-    configs = [("voi", lam, 0) for lam in args.lam_grid]
+    configs = [("voi", lam, 0) for lam in args.lam_grid] + [("loss", d, 0) for d in (args.loss_grid or [])]
     if not args.no_baselines:
         configs += [("cheapest", 0.0, 0), ("entropy", 0.0, 0), ("actual", 0.0, 0)]
         configs += [("random", 0.0, seed) for seed in range(RANDOM_SEEDS)]
@@ -281,7 +303,7 @@ def main(args) -> int:
                 print(f"  {index}/{len(jobs)}", flush=True)
     by_config: dict[str, list[dict]] = {}
     for r in results:
-        key = f"voi@{r['lam']:g}" if r["policy"] == "voi" else (f"random@{r['seed']}" if r["policy"] == "random" else r["policy"])
+        key = f"{r['policy']}@{r['lam']:g}" if r["policy"] in {"voi", "loss"} else (f"random@{r['seed']}" if r["policy"] == "random" else r["policy"])
         by_config.setdefault(key, []).append(r)
     with (out_dir / "cases.jsonl").open("w", encoding="utf-8") as handle:
         for r in results:

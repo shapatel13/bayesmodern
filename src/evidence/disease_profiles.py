@@ -156,6 +156,26 @@ DISEASE_PROFILES: dict[str, DiseaseProfile] = {
 }
 
 
+def _expansion_profiles() -> dict[str, DiseaseProfile]:
+    from evidence.catalog_expansion import COMORBIDITY_ONLY, PROFILES
+
+    return {
+        slug: DiseaseProfile(slug=slug, name=name, category=category, prior=prior, dangerous=dangerous,
+                             urgency_weight=urgency, description=description)
+        for slug, (name, category, prior, dangerous, urgency, description) in PROFILES.items()
+        if slug not in COMORBIDITY_ONLY
+    }
+
+
+DISEASE_PROFILES.update(_expansion_profiles())
+
+# Development-only ablation hook: PRIORI_EXCLUDE_DX="slug1,slug2" drops diagnoses (used for leave-one-out on dev).
+import os as _os  # noqa: E402
+
+for _slug in filter(None, _os.getenv("PRIORI_EXCLUDE_DX", "").split(",")):
+    DISEASE_PROFILES.pop(_slug.strip(), None)
+
+
 def default_hypotheses(
     *,
     context: ClinicalDecisionContext | None = None,

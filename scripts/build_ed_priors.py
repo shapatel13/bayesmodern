@@ -31,13 +31,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from evidence.catalog_expansion import ICD_RULES_AFTER, ICD_RULES_BEFORE  # noqa: E402
 from evidence.complaints import COMPLAINT_CATEGORIES, classify_complaint  # noqa: E402
+
+
+def _icd_lines(rules) -> str:
+    newline = chr(10)
+    return "".join(
+        f"  WHEN icd_version = 10 AND REGEXP_CONTAINS(icd_code, r'{icd10}') THEN '{slug}'{newline}"
+        f"  WHEN icd_version = 9  AND REGEXP_CONTAINS(icd_code, r'{icd9}') THEN '{slug}'{newline}"
+        for slug, icd10, icd9 in rules
+    )
 
 PRIOR_SLUGS = (
     "acs", "pe", "heart_failure", "pneumonia", "upper_gi_bleed", "bacterial_meningitis", "hsv_encephalitis",
     "non_hsv_temporal_encephalitis", "pyelonephritis_urosepsis", "urinary_obstruction",
     "metabolic_encephalopathy", "iatrogenic_medication_toxicity",
-)
+) + tuple(slug for slug, *_ in (*ICD_RULES_BEFORE, *ICD_RULES_AFTER))
 AGE_BANDS = ((18, 39, "18-39"), (40, 64, "40-64"), (65, 79, "65-79"), (80, 200, "80+"))
 MIN_CELL_N = 30          # cells smaller than this are not stored; lookups back off to a coarser level
 SMOOTHING_K = 20.0       # Dirichlet pseudo-count pulling each cell toward its parent level
@@ -50,7 +60,7 @@ ICD_CASE = r"""
 CASE
   WHEN icd_version = 10 AND REGEXP_CONTAINS(icd_code, r'^(A40|A41|R652[01])') THEN 'sepsis'
   WHEN icd_version = 9  AND REGEXP_CONTAINS(icd_code, r'^(038|99591|99592|78552)') THEN 'sepsis'
-  WHEN icd_version = 10 AND REGEXP_CONTAINS(icd_code, r'^(I21|I22|I24|I200)') THEN 'acs'
+{BEFORE}  WHEN icd_version = 10 AND REGEXP_CONTAINS(icd_code, r'^(I21|I22|I24|I200)') THEN 'acs'
   WHEN icd_version = 9  AND REGEXP_CONTAINS(icd_code, r'^(410|4111)') THEN 'acs'
   WHEN icd_version = 10 AND REGEXP_CONTAINS(icd_code, r'^I26') THEN 'pe'
   WHEN icd_version = 9  AND REGEXP_CONTAINS(icd_code, r'^4151') THEN 'pe'
@@ -74,9 +84,9 @@ CASE
   WHEN icd_version = 9  AND REGEXP_CONTAINS(icd_code, r'^(3483|34982|5722)') THEN 'metabolic_encephalopathy'
   WHEN icd_version = 10 AND REGEXP_CONTAINS(icd_code, r'^T(3[6-9]|4[0-9]|50)..5') THEN 'iatrogenic_medication_toxicity'
   WHEN icd_version = 9  AND REGEXP_CONTAINS(icd_code, r'^9952') THEN 'iatrogenic_medication_toxicity'
-  ELSE 'other'
+{AFTER}  ELSE 'other'
 END
-"""
+""".replace("{BEFORE}", _icd_lines(ICD_RULES_BEFORE)).replace("{AFTER}", _icd_lines(ICD_RULES_AFTER))
 
 SQL = f"""
 WITH stays AS (

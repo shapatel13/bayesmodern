@@ -147,6 +147,11 @@ KEYWORD_FINDINGS: dict[str, tuple[str, str]] = {
     "overdose": ("medication_toxicity_signal", "Medication / toxicity signal"),
 }
 
+from evidence.catalog_expansion import KEYWORDS as _EXPANSION_KEYWORDS  # noqa: E402
+from evidence.catalog_expansion import augment_findings as _augment_expansion_findings  # noqa: E402
+
+KEYWORD_FINDINGS.update({k: v for k, v in _EXPANSION_KEYWORDS.items() if k not in KEYWORD_FINDINGS})
+
 KEYWORD_MEDICATIONS: dict[str, str] = {
     "warfarin": "warfarin",
     "heparin": "heparin",
@@ -796,6 +801,7 @@ def _keyword_extract_context(case_id: str, note_text: str) -> ClinicalDecisionCo
             findings_by_key[key] = ClinicalFinding(key=key, label=label, present=False)
     numeric_findings, numeric_values, units = _extract_numeric_findings(note_text)
     findings_by_key.update(numeric_findings)
+    _augment_expansion_findings(lowered, findings_by_key)
     medications = sorted({canonical for needle, canonical in KEYWORD_MEDICATIONS.items() if needle in lowered})
     adverse_events = sorted(
         {

@@ -80,3 +80,11 @@ Branch `dec2-sequential` (from `phase0-stabilize` @ 23472e5). Not pushed.
   - SDBench train cost curve: VOI at lambda = 0, 31.0% at $1,323 -> 34.5% at $1,265; lambda 5e-6 to 1e-4, 27.6%/24.1% -> 31.0% for $15-$60 more; lambda >= 5e-4, 17.2% -> 13.8%; all-class Brier ~0.316 -> ~0.332. One case on n = 29 in scope each way; CIs fully overlap.
 - Behaviour change: troponin now ties or precedes the ECG for chest pain (sourced LR+ 14.4). Flagged in OWNER_REVIEW.md.
 - Tests: 272 pass.
+
+## Beyond either/or: 5 steps (2026-11-28, after the freeze; development splits only)
+1. Catalog 12 -> 27 diagnoses (src/evidence/catalog_expansion.py; docs/CATALOG_EXPANSION.md). Priors rebuilt from MIMIC-IV-ED (catalog covers 27.4% of admitted principal diagnoses, was 15.4%). 11 new sourced LRs (PubMed abstracts), 2 approximate, 108 estimated.
+2. Comorbidity DAG (src/evidence/comorbidity_dag.py): clinical edge directions, MIMIC-IV co-coding strengths (scripts/build_comorbidity_edges.py; 28 of 32 edges estimated from data, age-adjusted). 32% of admitted ED stays carry >= 2 catalog acute diagnoses.
+3. Joint multi-label inference with a physiology layer (src/core/comorbidity.py), exact enumeration, 1-30 ms/case.
+4. Expected-loss tests and Pauker-Kassirer treatment sets (src/core/expected_loss.py, decision_losses.json); `loss@d` policy in eval/cost_curve.py.
+5. Validation (src/eval/multilabel_eval.py, scripts/build_direct_multilabel.py), demo page (apps/research_console/comorbidity_demo.py), figures. Results: docs/COMORBIDITY_MODEL.md. Headline: co-existing conditions found 50.6% (joint) vs 8.9% (single label) at precision 28% vs 64%; original-scope DiReCT top-1 81.8% -> 78.2% (2 cases); expected-loss policy does not beat VOI on top-1.
+- Tests: 318 pass (8 new in tests/unit/test_comorbidity.py).

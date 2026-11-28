@@ -1,5 +1,5 @@
 {
- "description": "Harm weights for the 'Must not miss' column: rank = posterior x harm weight. Seeded from the engine's existing disease urgency weights (src/evidence/disease_profiles.py); owner review pending.",
+ "description": "Harm weights for the 'Must not miss' column: rank = posterior x harm weight. Seeded from the engine's existing disease urgency weights (src/evidence/disease_profiles.py); owner review pending. Expansion diagnoses (2026-11-28) seeded from their urgency weights.",
  "provenance": "estimated",
  "weights": {
   "pe": 0.95,
@@ -13,6 +13,21 @@
   "pyelonephritis_urosepsis": 0.9,
   "urinary_obstruction": 0.72,
   "metabolic_encephalopathy": 0.78,
-  "iatrogenic_medication_toxicity": 0.7
+  "iatrogenic_medication_toxicity": 0.7,
+  "copd_exacerbation": 0.7,
+  "asthma_exacerbation": 0.68,
+  "atrial_fibrillation": 0.6,
+  "aortic_dissection": 0.99,
+  "stroke": 0.97,
+  "pneumothorax": 0.85,
+  "demand_ischemia": 0.6,
+  "aki": 0.65,
+  "dka": 0.9,
+  "seizure": 0.75,
+  "pancreatitis": 0.7,
+  "cholecystitis": 0.65,
+  "gerd": 0.15,
+  "peptic_ulcer_gastritis": 0.45,
+  "pericarditis": 0.55
  }
 }

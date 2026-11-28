@@ -39,6 +39,11 @@ FAMILIES: dict[str, tuple[str, ...]] = {
     "exposure": ("nephrotoxin_exposure", "ace_inhibitor_exposure", "diuretic_exposure", "diuretic_escalation"),
 }
 
+from evidence.catalog_expansion import FINDING_FAMILIES as _EXPANSION_FAMILIES  # noqa: E402
+
+for _family, _keys in _EXPANSION_FAMILIES.items():
+    FAMILIES[_family] = tuple(k for k in _keys if not any(k in v for f, v in FAMILIES.items() if f != _family))
+
 FAMILY_OF: dict[str, str] = {finding: family for family, findings in FAMILIES.items() for finding in findings}
 
 

@@ -20,6 +20,7 @@ SyndromeName = Literal[
     "metabolic",
     "tox",
     "multisystem",
+    "abdominal",
 ]
 
 
@@ -232,6 +233,19 @@ _DIAGNOSIS_RULES: dict[str, _DiagnosisRule] = {
     ),
 }
 
+def _merge_expansion() -> None:
+    from evidence.catalog_expansion import ABDOMINAL_COMPLAINT_PATTERNS, RULES, SYNDROME_WEIGHTS
+
+    for syndrome, weights in SYNDROME_WEIGHTS.items():
+        _SYNDROME_FINDING_WEIGHTS.setdefault(syndrome, {}).update(weights)  # type: ignore[arg-type]
+    _CHIEF_COMPLAINT_PATTERNS["abdominal"] = ABDOMINAL_COMPLAINT_PATTERNS
+    for slug, (families, explanatory, required) in RULES.items():
+        _DIAGNOSIS_RULES[slug] = _DiagnosisRule(syndrome_families=list(families), explanatory_keys=set(explanatory),
+                                                required_any=set(required), hard_exclude_without_trigger=True)
+
+
+_merge_expansion()
+
 _CATEGORY_RULES: tuple[tuple[str, _DiagnosisRule], ...] = (
     ("neuro", _DiagnosisRule(
         syndrome_families=["neurologic"],
@@ -300,6 +314,12 @@ _EXAM_KEYS = {
     "flank_pain",
     "suprapubic_fullness",
 }
+_LAB_KEYS |= {"lipase_elevated", "hyperglycemia_severe", "ketones_positive", "hypercapnia"}
+_IMAGING_KEYS |= {"neuroimaging_stroke", "pneumothorax_imaging", "ct_aortic_dissection", "cxr_abnormal_mediastinum",
+                  "us_cholecystitis", "ct_pancreatitis", "pericardial_effusion"}
+_EXAM_KEYS |= {"wheeze", "prolonged_expiration", "decreased_breath_sounds", "pulse_deficit",
+               "facial_droop_arm_drift_speech", "murphy_sign", "ruq_pain", "friction_rub", "tongue_bite",
+               "kussmaul_respiration", "increased_work_of_breathing", "epigastric_pain", "atrial_fibrillation_rhythm"}
 _CHIEF_COMPLAINT_KEYS = {"dyspnea", "pleuritic_chest_pain", "pressure_chest_pain", "altered_mental_status", "active_gi_bleeding", "melena"}
 
 _CATEGORY_TOKEN_TO_SYNDROME: tuple[tuple[str, SyndromeName], ...] = (

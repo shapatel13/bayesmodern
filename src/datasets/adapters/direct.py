@@ -39,6 +39,13 @@ LABEL_LEAK_TERMS: dict[str, tuple[str, ...]] = {
     "upper_gi_bleed": ("gi bleed", "gastrointestinal bleed", "ugib", "upper gi bleed"),
 }
 
+from evidence.catalog_expansion import DIRECT_CATEGORIES as _EXP_CATEGORIES  # noqa: E402
+from evidence.catalog_expansion import DIRECT_SUBCATEGORY_OVERRIDES  # noqa: E402,F401
+from evidence.catalog_expansion import LABEL_LEAK_TERMS as _EXP_LEAK  # noqa: E402
+
+DIRECT_TO_PRIORIX.update(_EXP_CATEGORIES)
+LABEL_LEAK_TERMS.update(_EXP_LEAK)
+
 # input1..input6 in DiReCT note order (per the dataset README: Chief Complaint .. Pertinent Results).
 SECTION_LABELS: tuple[str, ...] = (
     "Chief Complaint",
@@ -117,7 +124,7 @@ def load_direct_tasks(root: str | Path | None = None, split: str = "all") -> lis
         if split != "all" and note_split != split:
             continue
         category, pdd = _category_and_pdd(note_path, samples_root)
-        gold_slug = DIRECT_TO_PRIORIX.get(category)
+        gold_slug = DIRECT_SUBCATEGORY_OVERRIDES.get(pdd) or DIRECT_TO_PRIORIX.get(category)
         prompt = build_prompt(note)
         tasks.append(
             BenchmarkTask(

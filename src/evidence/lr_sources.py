@@ -9,6 +9,7 @@ Methods:
 - ``reported_lr``: the abstract reports the LR directly (itself computed by the authors from sens/spec).
 - ``lr_and_spec``: LR+ and specificity reported; sensitivity = LR+ x (1 - spec), then LR- computed.
 - ``lr_and_sens``: LR+ and sensitivity reported; specificity = 1 - sens / LR+, then LR- computed.
+- ``lrneg_and_sens``: LR- and sensitivity reported; specificity = (1 - sens) / LR-, then LR+ computed.
 - ``strata``: P(stratum | disease) and P(stratum | no disease) derived from two reported dichotomies.
 
 A side the source doesn't report keeps the previous catalog value, tagged ``estimated:``.
@@ -73,6 +74,9 @@ class SourcedLR:
         if self.method == "lr_and_sens":
             spec = 1 - sens / self.reported_lr_pos
             return self.reported_lr_pos, (1 - sens) / spec
+        if self.method == "lrneg_and_sens":
+            spec = (1 - sens) / self.reported_lr_neg
+            return sens / (1 - spec), self.reported_lr_neg
         raise ValueError(self.method)
 
 
@@ -221,6 +225,58 @@ SOURCED_LRS = SOURCED_LRS + (
               url="https://pmc.ncbi.nlm.nih.gov/articles/PMC5021199",
               caveat="Reported specificity 100% in one small cohort; capped at 0.95. Measures a neuroradiologist's HSV "
                      "read; temporal involvement also occurs in autoimmune limbic encephalitis (Chow 2015)."),
+)
+
+
+# Round 3 (2026-11-28): values for the catalog expansion (evidence/catalog_expansion.py). Sourced rows were read in
+# the abstract via NCBI E-utilities on 2026-11-28.
+KLOMPAS = "Klompas M. Does this patient have an acute thoracic aortic dissection? JAMA 2002;287:2262-72 (Rational Clinical Examination)"
+GOLDSTEIN = "Goldstein LB, Simel DL. Is this patient having a stroke? JAMA 2005;293:2391-402 (Rational Clinical Examination)"
+TROWBRIDGE = "Trowbridge RL et al. Does this patient have acute cholecystitis? JAMA 2003;289:80-6 (Rational Clinical Examination)"
+STRAUS_COPD = "Straus SE et al. Accuracy of history, wheezing, and forced expiratory time in the diagnosis of COPD. J Gen Intern Med 2002;17:684-8"
+SOURCED_LRS = SOURCED_LRS + (
+    SourcedLR("aortic_dissection", "pulse_deficit", "lr_and_sens", "11980527", KLOMPAS, "suspected acute aortic dissection",
+              sensitivity=0.31, reported_lr_pos=5.7,
+              caveat="Abstract reports 31% with pulse deficits or BP differentials and LR+ 5.7; specificity back-solved."),
+    SourcedLR("aortic_dissection", "focal_neurologic_finding", "lr_and_sens", "11980527", KLOMPAS,
+              "suspected acute aortic dissection", sensitivity=0.17, reported_lr_pos=6.6,
+              caveat="Abstract reports LR+ 6.6-33.0; the lower bound is used."),
+    SourcedLR("aortic_dissection", "sudden_onset_pain", "lrneg_and_sens", "11980527", KLOMPAS,
+              "suspected acute aortic dissection", sensitivity=0.84, reported_lr_neg=0.3, lr_neg_ci=(0.2, 0.5),
+              caveat="Absence of sudden onset: LR- 0.3; LR+ back-solved from sensitivity 84%."),
+    SourcedLR("aortic_dissection", "cxr_abnormal_mediastinum", "lrneg_and_sens", "11980527", KLOMPAS,
+              "suspected acute aortic dissection", sensitivity=0.90, reported_lr_neg=0.3, lr_neg_ci=(0.2, 0.4),
+              caveat="A normal aorta and mediastinum on CXR: LR- 0.3; LR+ back-solved from sensitivity 90%."),
+    SourcedLR("aortic_dissection", "diastolic_murmur", "lr_and_sens", "11980527", KLOMPAS,
+              "suspected acute aortic dissection", sensitivity=0.28, reported_lr_pos=1.4, lr_pos_ci=(1.0, 2.0)),
+    SourcedLR("stroke", "facial_droop_arm_drift_speech", "reported_lr", "15900010", GOLDSTEIN,
+              "patients with neurologically relevant symptoms (prehospital / ED)", reported_lr_pos=5.5,
+              reported_lr_neg=0.39, lr_pos_ci=(3.3, 9.1), lr_neg_ci=(0.25, 0.61),
+              caveat="LR of >= 1 of facial paresis, arm drift, abnormal speech; LR of none 0.39."),
+    SourcedLR("seizure", "tongue_bite", "sens_spec", "22770819", "Brigo F et al. Value of tongue biting in the differential "
+              "diagnosis between epileptic seizures and syncope. Seizure 2012;21:568-72",
+              "transient loss of consciousness: epileptic seizure vs syncope", sensitivity=0.33, specificity=0.96,
+              lr_pos_ci=(2.97, 22.46), lr_neg_ci=(0.59, 0.82),
+              caveat="Two studies pooled; the comparison group is syncope."),
+    SourcedLR("cholecystitis", "murphy_sign", "reported_lr", "12503981", TROWBRIDGE, "suspected acute cholecystitis",
+              reported_lr_pos=2.8, lr_pos_ci=(0.8, 8.6), caveat="95% CI includes 1; LR- not in the abstract."),
+    SourcedLR("cholecystitis", "ruq_pain", "reported_lr", "12503981", TROWBRIDGE, "suspected acute cholecystitis",
+              reported_lr_neg=0.4, lr_neg_ci=(0.2, 1.1), caveat="LR- of RUQ tenderness; 95% CI includes 1; LR+ estimated."),
+    SourcedLR("copd_exacerbation", "copd_history", "reported_lr", "12220364", STRAUS_COPD,
+              "adults referred for spirometry", reported_lr_pos=4.4,
+              caveat="Adjusted LR for diagnosing COPD, not for an exacerbation; used as the nearest available estimate."),
+    SourcedLR("copd_exacerbation", "wheeze", "reported_lr", "12220364", STRAUS_COPD, "adults referred for spirometry",
+              reported_lr_pos=2.9, caveat="Adjusted LR for diagnosing COPD, not for an exacerbation."),
+    SourcedLR("pancreatitis", "lipase_elevated", "sens_spec", "", "Rompianesi G et al. Serum amylase and lipase and urinary "
+              "trypsinogen and amylase for diagnosis of acute pancreatitis. Cochrane Database Syst Rev 2017 (CD012010)",
+              "suspected acute pancreatitis (admission sample)", sensitivity=0.79, specificity=0.89, tier="approximate",
+              url="https://cochranelibrary.com/cdsr/doi/10.1002/14651858.CD012010.pub2/information",
+              caveat="Lipase > 3x ULN; specificity CI 0.46-0.99 (imprecise)."),
+    SourcedLR("pneumothorax", "pneumothorax_imaging", "sens_spec", "", "Chan KK et al. Chest ultrasonography versus "
+              "supine chest radiography for diagnosis of pneumothorax in trauma patients in the ED. Cochrane 2020 (CD013031)",
+              "ED trauma patients", sensitivity=0.91, specificity=0.99, tier="approximate",
+              url="https://cochranelibrary.com/cdsr/doi/10.1002/14651858.CD013031.pub2/information",
+              caveat="Ultrasound accuracy; a pneumothorax named on CT is near-definitive, on supine CXR less sensitive."),
 )
 
 # NT-proBNP strata from two dichotomies in PMID 42888496 (<=300 ng/L: sens 97.9%, spec 46.2%; age-dependent

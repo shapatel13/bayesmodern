@@ -37,9 +37,9 @@ def fake_direct(tmp_path):
         input6="BNP 2400. Chest x-ray with pleural effusions.",
     )
     _write_note(
-        root / "samples/Finished/Aortic Dissection/Type A Aortic Dissection/note-ad.json",
-        input1="Chest pain",
-        input2="Sudden tearing chest pain radiating to the back.",
+        root / "samples/Finished/Migraine/Migraine/note-ad.json",  # a category the catalog does not cover
+        input1="Headache",
+        input2="Throbbing unilateral headache with nausea and photophobia, similar to prior episodes.",
     )
     return root
 
@@ -62,6 +62,10 @@ def test_loader_maps_categories_scope_and_leakage(fake_direct, monkeypatch):
     assert tasks["direct-note-acs"].metadata["label_leaked"] is False
     assert tasks["direct-note-ad"].gold_diagnosis is None
     assert tasks["direct-note-ad"].metadata["in_scope"] is False
+    from datasets.adapters.direct import DIRECT_SUBCATEGORY_OVERRIDES, DIRECT_TO_PRIORIX
+
+    assert DIRECT_TO_PRIORIX["Aortic Dissection"] == "aortic_dissection"  # catalog expansion 2026-11-28
+    assert DIRECT_SUBCATEGORY_OVERRIDES["COPD Asthma"] == "copd_exacerbation"
     assert "Chief Complaint: Chest pain" in tasks["direct-note-acs"].prompt
 
 

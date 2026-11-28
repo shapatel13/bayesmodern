@@ -217,6 +217,10 @@ _DISEASE_MECHANISM_LINKS: dict[str, tuple[str, ...]] = {
     "iatrogenic_medication_toxicity": ("medication_toxicity_effect", "metabolic_derangement"),
 }
 
+from evidence.catalog_expansion import MECHANISM_LINKS as _EXPANSION_MECHANISMS  # noqa: E402
+
+_DISEASE_MECHANISM_LINKS.update(_EXPANSION_MECHANISMS)
+
 _MODIFIER_NODES: tuple[OntologyNode, ...] = (
     OntologyNode(
         slug="renal_impairment_modifier",

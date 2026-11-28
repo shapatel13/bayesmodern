@@ -664,6 +664,13 @@ LR_CATALOG: dict[str, list[HypothesisEvidence]] = {
 }
 
 
+# Catalog expansion (2026-11-28): 15 more diagnoses; sourced values for them are applied by the overlay below.
+from evidence.catalog_expansion import LR_ROWS as _EXPANSION_ROWS  # noqa: E402
+
+for _diagnosis, _rows in _EXPANSION_ROWS.items():
+    LR_CATALOG.setdefault(_diagnosis, []).extend(_rows)
+
+
 # Stratum-specific result LRs (T6), appended per diagnosis; see evidence/result_lrs.py for sources.
 from evidence.result_lrs import RESULT_EVIDENCE as _RESULT_EVIDENCE  # noqa: E402
 

@@ -1,0 +1,1754 @@
+{
+ "description": "Comorbidity DAG edge strengths (noisy-OR w, age-band stratified) and multi-label base rates (P(dx coded anywhere | complaint)) from MIMIC-IV co-coding.",
+ "source": "MIMIC-IV-ED 2.2 + MIMIC-IV 3.1 hosp diagnoses_icd (all positions), BigQuery physionet-data",
+ "built_at": "2026-11-28T20:31:55+00:00",
+ "excluded_benchmark_subjects": 933,
+ "min_cell_n": 30,
+ "base_rates": {
+  "*": {
+   "n": 155539,
+   "p": {
+    "acs": 0.03452,
+    "pe": 0.01794,
+    "heart_failure": 0.13577,
+    "pneumonia": 0.09372,
+    "upper_gi_bleed": 0.0315,
+    "bacterial_meningitis": 0.00077,
+    "hsv_encephalitis": 0.00022,
+    "non_hsv_temporal_encephalitis": 0.00112,
+    "pyelonephritis_urosepsis": 0.10903,
+    "urinary_obstruction": 0.05761,
+    "metabolic_encephalopathy": 0.07208,
+    "iatrogenic_medication_toxicity": 0.06682,
+    "demand_ischemia": 0.01764,
+    "copd_exacerbation": 0.02038,
+    "asthma_exacerbation": 0.01152,
+    "atrial_fibrillation": 0.1698,
+    "aortic_dissection": 0.00275,
+    "stroke": 0.04138,
+    "pneumothorax": 0.00368,
+    "aki": 0.18694,
+    "dka": 0.008,
+    "seizure": 0.06215,
+    "pancreatitis": 0.01791,
+    "cholecystitis": 0.01264,
+    "gerd": 0.00108,
+    "peptic_ulcer_gastritis": 0.00352,
+    "pericarditis": 0.00295
+   }
+  },
+  "fall_trauma": {
+   "n": 10942,
+   "p": {
+    "acs": 0.01098,
+    "pe": 0.00745,
+    "heart_failure": 0.09478,
+    "pneumonia": 0.06238,
+    "upper_gi_bleed": 0.01015,
+    "bacterial_meningitis": 0.0,
+    "hsv_encephalitis": 0.0,
+    "non_hsv_temporal_encephalitis": 0.00037,
+    "pyelonephritis_urosepsis": 0.12522,
+    "urinary_obstruction": 0.06203,
+    "metabolic_encephalopathy": 0.07111,
+    "iatrogenic_medication_toxicity": 0.03951,
+    "demand_ischemia": 0.01136,
+    "copd_exacerbation": 0.00682,
+    "asthma_exacerbation": 0.00178,
+    "atrial_fibrillation": 0.17663,
+    "aortic_dissection": 0.0011,
+    "stroke": 0.01957,
+    "pneumothorax": 0.00293,
+    "aki": 0.12248,
+    "dka": 0.00186,
+    "seizure": 0.05187,
+    "pancreatitis": 0.00163,
+    "cholecystitis": 0.00133,
+    "gerd": 0.0001,
+    "peptic_ulcer_gastritis": 0.0002,
+    "pericarditis": 0.0002
+   }
+  },
+  "abdominal_pain": {
+   "n": 21405,
+   "p": {
+    "acs": 0.00814,
+    "pe": 0.00741,
+    "heart_failure": 0.05135,
+    "pneumonia": 0.03303,
+    "upper_gi_bleed": 0.03447,
+    "bacterial_meningitis": 5e-05,
+    "hsv_encephalitis": 5e-05,
+    "non_hsv_temporal_encephalitis": 0.00014,
+    "pyelonephritis_urosepsis": 0.07492,
+    "urinary_obstruction": 0.05369,
+    "metabolic_encephalopathy": 0.02571,
+    "iatrogenic_medication_toxicity": 0.05553,
+    "demand_ischemia": 0.00722,
+    "copd_exacerbation": 0.00382,
+    "asthma_exacerbation": 0.00147,
+    "atrial_fibrillation": 0.08494,
+    "aortic_dissection": 0.00248,
+    "stroke": 0.00294,
+    "pneumothorax": 0.00127,
+    "aki": 0.13034,
+    "dka": 0.00603,
+    "seizure": 0.02993,
+    "pancreatitis": 0.08585,
+    "cholecystitis": 0.06202,
+    "gerd": 0.00187,
+    "peptic_ulcer_gastritis": 0.01562,
+    "pericarditis": 0.00071
+   }
+  },
+  "other_complaint": {
+   "n": 17971,
+   "p": {
+    "acs": 0.04277,
+    "pe": 0.0273,
+    "heart_failure": 0.12307,
+    "pneumonia": 0.08239,
+    "upper_gi_bleed": 0.01818,
+    "bacterial_meningitis": 0.00133,
+    "hsv_encephalitis": 0.00028,
+    "non_hsv_temporal_encephalitis": 0.00117,
+    "pyelonephritis_urosepsis": 0.0917,
+    "urinary_obstruction": 0.04927,
+    "metabolic_encephalopathy": 0.06268,
+    "iatrogenic_medication_toxicity": 0.04108,
+    "demand_ischemia": 0.01192,
+    "copd_exacerbation": 0.01066,
+    "asthma_exacerbation": 0.00408,
+    "atrial_fibrillation": 0.14441,
+    "aortic_dissection": 0.007,
+    "stroke": 0.03396,
+    "pneumothorax": 0.00745,
+    "aki": 0.15856,
+    "dka": 0.00934,
+    "seizure": 0.05866,
+    "pancreatitis": 0.01414,
+    "cholecystitis": 0.00797,
+    "gerd": 0.00056,
+    "peptic_ulcer_gastritis": 0.00101,
+    "pericarditis": 0.00345
+   }
+  },
+  "dizziness": {
+   "n": 3074,
+   "p": {
+    "acs": 0.01368,
+    "pe": 0.01213,
+    "heart_failure": 0.09532,
+    "pneumonia": 0.03607,
+    "upper_gi_bleed": 0.03059,
+    "bacterial_meningitis": 1e-05,
+    "hsv_encephalitis": 0.0,
+    "non_hsv_temporal_encephalitis": 0.00034,
+    "pyelonephritis_urosepsis": 0.08817,
+    "urinary_obstruction": 0.03613,
+    "metabolic_encephalopathy": 0.03604,
+    "iatrogenic_medication_toxicity": 0.07341,
+    "demand_ischemia": 0.01085,
+    "copd_exacerbation": 0.00833,
+    "asthma_exacerbation": 0.00114,
+    "atrial_fibrillation": 0.1967,
+    "aortic_dissection": 0.001,
+    "stroke": 0.07909,
+    "pneumothorax": 0.00038,
+    "aki": 0.17361,
+    "dka": 0.00621,
+    "seizure": 0.06117,
+    "pancreatitis": 0.00541,
+    "cholecystitis": 0.00116,
+    "gerd": 0.00162,
+    "peptic_ulcer_gastritis": 0.00166,
+    "pericarditis": 0.00133
+   }
+  },
+  "psych_tox": {
+   "n": 4769,
+   "p": {
+    "acs": 0.00243,
+    "pe": 0.00288,
+    "heart_failure": 0.01635,
+    "pneumonia": 0.04891,
+    "upper_gi_bleed": 0.01319,
+    "bacterial_meningitis": 1e-05,
+    "hsv_encephalitis": 0.0,
+    "non_hsv_temporal_encephalitis": 0.00043,
+    "pyelonephritis_urosepsis": 0.03745,
+    "urinary_obstruction": 0.01637,
+    "metabolic_encephalopathy": 0.05698,
+    "iatrogenic_medication_toxicity": 0.01937,
+    "demand_ischemia": 0.00392,
+    "copd_exacerbation": 0.00623,
+    "asthma_exacerbation": 0.00219,
+    "atrial_fibrillation": 0.02646,
+    "aortic_dissection": 3e-05,
+    "stroke": 0.0025,
+    "pneumothorax": 0.00066,
+    "aki": 0.05548,
+    "dka": 0.00403,
+    "seizure": 0.06601,
+    "pancreatitis": 0.00932,
+    "cholecystitis": 0.00034,
+    "gerd": 1e-05,
+    "peptic_ulcer_gastritis": 0.00066,
+    "pericarditis": 3e-05
+   }
+  },
+  "chest_pain": {
+   "n": 9726,
+   "p": {
+    "acs": 0.21765,
+    "pe": 0.03579,
+    "heart_failure": 0.21131,
+    "pneumonia": 0.07055,
+    "upper_gi_bleed": 0.01622,
+    "bacterial_meningitis": 0.0,
+    "hsv_encephalitis": 0.0,
+    "non_hsv_temporal_encephalitis": 1e-05,
+    "pyelonephritis_urosepsis": 0.04976,
+    "urinary_obstruction": 0.02464,
+    "metabolic_encephalopathy": 0.01837,
+    "iatrogenic_medication_toxicity": 0.05241,
+    "demand_ischemia": 0.03006,
+    "copd_exacerbation": 0.02128,
+    "asthma_exacerbation": 0.00855,
+    "atrial_fibrillation": 0.20658,
+    "aortic_dissection": 0.0084,
+    "stroke": 0.00686,
+    "pneumothorax": 0.00861,
+    "aki": 0.15061,
+    "dka": 0.00495,
+    "seizure": 0.02937,
+    "pancreatitis": 0.00879,
+    "cholecystitis": 0.00661,
+    "gerd": 0.00706,
+    "peptic_ulcer_gastritis": 0.00391,
+    "pericarditis": 0.01638
+   }
+  },
+  "dyspnea": {
+   "n": 13362,
+   "p": {
+    "acs": 0.04651,
+    "pe": 0.04875,
+    "heart_failure": 0.43981,
+    "pneumonia": 0.25534,
+    "upper_gi_bleed": 0.01764,
+    "bacterial_meningitis": 8e-05,
+    "hsv_encephalitis": 0.0,
+    "non_hsv_temporal_encephalitis": 0.00045,
+    "pyelonephritis_urosepsis": 0.09189,
+    "urinary_obstruction": 0.0445,
+    "metabolic_encephalopathy": 0.06409,
+    "iatrogenic_medication_toxicity": 0.08562,
+    "demand_ischemia": 0.04189,
+    "copd_exacerbation": 0.12892,
+    "asthma_exacerbation": 0.0664,
+    "atrial_fibrillation": 0.29544,
+    "aortic_dissection": 0.00173,
+    "stroke": 0.00746,
+    "pneumothorax": 0.01157,
+    "aki": 0.28015,
+    "dka": 0.00339,
+    "seizure": 0.0346,
+    "pancreatitis": 0.00201,
+    "cholecystitis": 0.00221,
+    "gerd": 0.0006,
+    "peptic_ulcer_gastritis": 0.00061,
+    "pericarditis": 0.00739
+   }
+  },
+  "altered_mental_status": {
+   "n": 7359,
+   "p": {
+    "acs": 0.02223,
+    "pe": 0.01254,
+    "heart_failure": 0.12671,
+    "pneumonia": 0.15868,
+    "upper_gi_bleed": 0.02221,
+    "bacterial_meningitis": 0.00257,
+    "hsv_encephalitis": 0.00203,
+    "non_hsv_temporal_encephalitis": 0.00311,
+    "pyelonephritis_urosepsis": 0.23032,
+    "urinary_obstruction": 0.08097,
+    "metabolic_encephalopathy": 0.41822,
+    "iatrogenic_medication_toxicity": 0.09277,
+    "demand_ischemia": 0.03116,
+    "copd_exacerbation": 0.01282,
+    "asthma_exacerbation": 0.0021,
+    "atrial_fibrillation": 0.20779,
+    "aortic_dissection": 0.0015,
+    "stroke": 0.1011,
+    "pneumothorax": 0.00272,
+    "aki": 0.27971,
+    "dka": 0.0091,
+    "seizure": 0.15186,
+    "pancreatitis": 0.00538,
+    "cholecystitis": 0.00346,
+    "gerd": 0.00014,
+    "peptic_ulcer_gastritis": 0.00016,
+    "pericarditis": 0.00083
+   }
+  },
+  "palpitations_arrhythmia": {
+   "n": 2110,
+   "p": {
+    "acs": 0.04108,
+    "pe": 0.01754,
+    "heart_failure": 0.25036,
+    "pneumonia": 0.07532,
+    "upper_gi_bleed": 0.01693,
+    "bacterial_meningitis": 2e-05,
+    "hsv_encephalitis": 1e-05,
+    "non_hsv_temporal_encephalitis": 3e-05,
+    "pyelonephritis_urosepsis": 0.08447,
+    "urinary_obstruction": 0.03513,
+    "metabolic_encephalopathy": 0.03732,
+    "iatrogenic_medication_toxicity": 0.06729,
+    "demand_ischemia": 0.04022,
+    "copd_exacerbation": 0.01066,
+    "asthma_exacerbation": 0.00351,
+    "atrial_fibrillation": 0.53495,
+    "aortic_dissection": 0.00145,
+    "stroke": 0.00975,
+    "pneumothorax": 0.00101,
+    "aki": 0.20248,
+    "dka": 0.00667,
+    "seizure": 0.03153,
+    "pancreatitis": 0.00551,
+    "cholecystitis": 0.004,
+    "gerd": 0.00095,
+    "peptic_ulcer_gastritis": 0.00101,
+    "pericarditis": 0.00238
+   }
+  },
+  "focal_neuro": {
+   "n": 6272,
+   "p": {
+    "acs": 0.01546,
+    "pe": 0.01137,
+    "heart_failure": 0.077,
+    "pneumonia": 0.07777,
+    "upper_gi_bleed": 0.00895,
+    "bacterial_meningitis": 0.00254,
+    "hsv_encephalitis": 0.00032,
+    "non_hsv_temporal_encephalitis": 0.00428,
+    "pyelonephritis_urosepsis": 0.13278,
+    "urinary_obstruction": 0.05534,
+    "metabolic_encephalopathy": 0.07396,
+    "iatrogenic_medication_toxicity": 0.05225,
+    "demand_ischemia": 0.01422,
+    "copd_exacerbation": 0.00443,
+    "asthma_exacerbation": 0.00088,
+    "atrial_fibrillation": 0.22153,
+    "aortic_dissection": 0.0005,
+    "stroke": 0.47486,
+    "pneumothorax": 0.00129,
+    "aki": 0.09101,
+    "dka": 0.00354,
+    "seizure": 0.11327,
+    "pancreatitis": 0.00109,
+    "cholecystitis": 0.00089,
+    "gerd": 1e-05,
+    "peptic_ulcer_gastritis": 0.00034,
+    "pericarditis": 0.00066
+   }
+  },
+  "gi_bleed": {
+   "n": 4188,
+   "p": {
+    "acs": 0.02259,
+    "pe": 0.00965,
+    "heart_failure": 0.10896,
+    "pneumonia": 0.04783,
+    "upper_gi_bleed": 0.37602,
+    "bacterial_meningitis": 0.00025,
+    "hsv_encephalitis": 0.0,
+    "non_hsv_temporal_encephalitis": 1e-05,
+    "pyelonephritis_urosepsis": 0.065,
+    "urinary_obstruction": 0.03938,
+    "metabolic_encephalopathy": 0.04663,
+    "iatrogenic_medication_toxicity": 0.07677,
+    "demand_ischemia": 0.02239,
+    "copd_exacerbation": 0.00449,
+    "asthma_exacerbation": 0.00226,
+    "atrial_fibrillation": 0.21744,
+    "aortic_dissection": 0.00168,
+    "stroke": 0.00568,
+    "pneumothorax": 0.00193,
+    "aki": 0.1787,
+    "dka": 0.00411,
+    "seizure": 0.03613,
+    "pancreatitis": 0.00894,
+    "cholecystitis": 0.0044,
+    "gerd": 0.00143,
+    "peptic_ulcer_gastritis": 0.0057,
+    "pericarditis": 0.00074
+   }
+  },
+  "back_pain": {
+   "n": 2882,
+   "p": {
+    "acs": 0.01491,
+    "pe": 0.0235,
+    "heart_failure": 0.0678,
+    "pneumonia": 0.05446,
+    "upper_gi_bleed": 0.01077,
+    "bacterial_meningitis": 0.00206,
+    "hsv_encephalitis": 0.0,
+    "non_hsv_temporal_encephalitis": 0.00138,
+    "pyelonephritis_urosepsis": 0.11919,
+    "urinary_obstruction": 0.12138,
+    "metabolic_encephalopathy": 0.05409,
+    "iatrogenic_medication_toxicity": 0.08265,
+    "demand_ischemia": 0.00815,
+    "copd_exacerbation": 0.00887,
+    "asthma_exacerbation": 0.00156,
+    "atrial_fibrillation": 0.10931,
+    "aortic_dissection": 0.00516,
+    "stroke": 0.00753,
+    "pneumothorax": 0.00211,
+    "aki": 0.1403,
+    "dka": 0.00321,
+    "seizure": 0.03107,
+    "pancreatitis": 0.00747,
+    "cholecystitis": 0.00772,
+    "gerd": 0.00036,
+    "peptic_ulcer_gastritis": 0.00074,
+    "pericarditis": 0.00176
+   }
+  },
+  "nausea_vomiting_diarrhea": {
+   "n": 5908,
+   "p": {
+    "acs": 0.01456,
+    "pe": 0.00821,
+    "heart_failure": 0.0807,
+    "pneumonia": 0.06104,
+    "upper_gi_bleed": 0.05364,
+    "bacterial_meningitis": 0.00085,
+    "hsv_encephalitis": 0.0,
+    "non_hsv_temporal_encephalitis": 0.00102,
+    "pyelonephritis_urosepsis": 0.11622,
+    "urinary_obstruction": 0.05554,
+    "metabolic_encephalopathy": 0.04441,
+    "iatrogenic_medication_toxicity": 0.07441,
+    "demand_ischemia": 0.01307,
+    "copd_exacerbation": 0.00638,
+    "asthma_exacerbation": 0.00345,
+    "atrial_fibrillation": 0.11791,
+    "aortic_dissection": 0.00069,
+    "stroke": 0.00958,
+    "pneumothorax": 0.00154,
+    "aki": 0.22732,
+    "dka": 0.02843,
+    "seizure": 0.04399,
+    "pancreatitis": 0.02247,
+    "cholecystitis": 0.01454,
+    "gerd": 0.00236,
+    "peptic_ulcer_gastritis": 0.01178,
+    "pericarditis": 0.00221
+   }
+  },
+  "skin_wound": {
+   "n": 4150,
+   "p": {
+    "acs": 0.00541,
+    "pe": 0.00474,
+    "heart_failure": 0.08471,
+    "pneumonia": 0.02254,
+    "upper_gi_bleed": 0.00561,
+    "bacterial_meningitis": 0.00072,
+    "hsv_encephalitis": 0.0,
+    "non_hsv_temporal_encephalitis": 0.0012,
+    "pyelonephritis_urosepsis": 0.05154,
+    "urinary_obstruction": 0.03902,
+    "metabolic_encephalopathy": 0.02919,
+    "iatrogenic_medication_toxicity": 0.0677,
+    "demand_ischemia": 0.00664,
+    "copd_exacerbation": 0.00215,
+    "asthma_exacerbation": 0.00204,
+    "atrial_fibrillation": 0.14274,
+    "aortic_dissection": 0.00099,
+    "stroke": 0.00335,
+    "pneumothorax": 0.00147,
+    "aki": 0.14175,
+    "dka": 0.00367,
+    "seizure": 0.03645,
+    "pancreatitis": 0.00212,
+    "cholecystitis": 0.00206,
+    "gerd": 1e-05,
+    "peptic_ulcer_gastritis": 0.00052,
+    "pericarditis": 0.00051
+   }
+  },
+  "hypotension_shock": {
+   "n": 1856,
+   "p": {
+    "acs": 0.08642,
+    "pe": 0.01988,
+    "heart_failure": 0.21133,
+    "pneumonia": 0.19501,
+    "upper_gi_bleed": 0.047,
+    "bacterial_meningitis": 0.00054,
+    "hsv_encephalitis": 1e-05,
+    "non_hsv_temporal_encephalitis": 0.00055,
+    "pyelonephritis_urosepsis": 0.14872,
+    "urinary_obstruction": 0.06762,
+    "metabolic_encephalopathy": 0.12571,
+    "iatrogenic_medication_toxicity": 0.09881,
+    "demand_ischemia": 0.05135,
+    "copd_exacerbation": 0.021,
+    "asthma_exacerbation": 0.00397,
+    "atrial_fibrillation": 0.29616,
+    "aortic_dissection": 0.0027,
+    "stroke": 0.063,
+    "pneumothorax": 0.01216,
+    "aki": 0.44929,
+    "dka": 0.0107,
+    "seizure": 0.09554,
+    "pancreatitis": 0.00729,
+    "cholecystitis": 0.00715,
+    "gerd": 3e-05,
+    "peptic_ulcer_gastritis": 0.00062,
+    "pericarditis": 0.00795
+   }
+  },
+  "msk_pain": {
+   "n": 4843,
+   "p": {
+    "acs": 0.01241,
+    "pe": 0.01061,
+    "heart_failure": 0.09213,
+    "pneumonia": 0.03754,
+    "upper_gi_bleed": 0.00788,
+    "bacterial_meningitis": 0.00042,
+    "hsv_encephalitis": 0.0,
+    "non_hsv_temporal_encephalitis": 0.00022,
+    "pyelonephritis_urosepsis": 0.06856,
+    "urinary_obstruction": 0.04044,
+    "metabolic_encephalopathy": 0.03998,
+    "iatrogenic_medication_toxicity": 0.07344,
+    "demand_ischemia": 0.00754,
+    "copd_exacerbation": 0.0045,
+    "asthma_exacerbation": 0.00277,
+    "atrial_fibrillation": 0.14459,
+    "aortic_dissection": 0.0035,
+    "stroke": 0.00758,
+    "pneumothorax": 0.00045,
+    "aki": 0.13577,
+    "dka": 0.00294,
+    "seizure": 0.03129,
+    "pancreatitis": 0.00182,
+    "cholecystitis": 0.00095,
+    "gerd": 1e-05,
+    "peptic_ulcer_gastritis": 4e-05,
+    "pericarditis": 0.00064
+   }
+  },
+  "headache": {
+   "n": 2126,
+   "p": {
+    "acs": 0.00447,
+    "pe": 0.00777,
+    "heart_failure": 0.03621,
+    "pneumonia": 0.03616,
+    "upper_gi_bleed": 0.00624,
+    "bacterial_meningitis": 0.00553,
+    "hsv_encephalitis": 0.00092,
+    "non_hsv_temporal_encephalitis": 0.00462,
+    "pyelonephritis_urosepsis": 0.06041,
+    "urinary_obstruction": 0.02476,
+    "metabolic_encephalopathy": 0.03796,
+    "iatrogenic_medication_toxicity": 0.0599,
+    "demand_ischemia": 0.00408,
+    "copd_exacerbation": 0.00414,
+    "asthma_exacerbation": 0.00164,
+    "atrial_fibrillation": 0.06778,
+    "aortic_dissection": 0.00098,
+    "stroke": 0.14939,
+    "pneumothorax": 0.00054,
+    "aki": 0.07828,
+    "dka": 0.00248,
+    "seizure": 0.07496,
+    "pancreatitis": 0.00225,
+    "cholecystitis": 0.00121,
+    "gerd": 0.00048,
+    "peptic_ulcer_gastritis": 0.001,
+    "pericarditis": 0.00053
+   }
+  },
+  "weakness_fatigue": {
+   "n": 4892,
+   "p": {
+    "acs": 0.02584,
+    "pe": 0.01293,
+    "heart_failure": 0.16143,
+    "pneumonia": 0.10556,
+    "upper_gi_bleed": 0.02804,
+    "bacterial_meningitis": 0.00041,
+    "hsv_encephalitis": 0.00041,
+    "non_hsv_temporal_encephalitis": 0.00487,
+    "pyelonephritis_urosepsis": 0.17654,
+    "urinary_obstruction": 0.0886,
+    "metabolic_encephalopathy": 0.12801,
+    "iatrogenic_medication_toxicity": 0.08769,
+    "demand_ischemia": 0.019,
+    "copd_exacerbation": 0.00709,
+    "asthma_exacerbation": 0.00153,
+    "atrial_fibrillation": 0.21823,
+    "aortic_dissection": 0.00084,
+    "stroke": 0.06699,
+    "pneumothorax": 0.00125,
+    "aki": 0.26251,
+    "dka": 0.00858,
+    "seizure": 0.05992,
+    "pancreatitis": 0.00585,
+    "cholecystitis": 0.00498,
+    "gerd": 0.00042,
+    "peptic_ulcer_gastritis": 0.00105,
+    "pericarditis": 0.00104
+   }
+  },
+  "syncope": {
+   "n": 2024,
+   "p": {
+    "acs": 0.02301,
+    "pe": 0.02599,
+    "heart_failure": 0.11706,
+    "pneumonia": 0.04517,
+    "upper_gi_bleed": 0.0268,
+    "bacterial_meningitis": 0.00147,
+    "hsv_encephalitis": 1e-05,
+    "non_hsv_temporal_encephalitis": 3e-05,
+    "pyelonephritis_urosepsis": 0.09858,
+    "urinary_obstruction": 0.039,
+    "metabolic_encephalopathy": 0.03067,
+    "iatrogenic_medication_toxicity": 0.07249,
+    "demand_ischemia": 0.01441,
+    "copd_exacerbation": 0.00483,
+    "asthma_exacerbation": 0.00269,
+    "atrial_fibrillation": 0.20081,
+    "aortic_dissection": 0.00344,
+    "stroke": 0.01836,
+    "pneumothorax": 0.00105,
+    "aki": 0.21714,
+    "dka": 0.00068,
+    "seizure": 0.05839,
+    "pancreatitis": 0.00284,
+    "cholecystitis": 0.00175,
+    "gerd": 3e-05,
+    "peptic_ulcer_gastritis": 0.0025,
+    "pericarditis": 0.002
+   }
+  },
+  "seizure": {
+   "n": 1963,
+   "p": {
+    "acs": 0.01079,
+    "pe": 0.00839,
+    "heart_failure": 0.03666,
+    "pneumonia": 0.09423,
+    "upper_gi_bleed": 0.01072,
+    "bacterial_meningitis": 0.00201,
+    "hsv_encephalitis": 0.00299,
+    "non_hsv_temporal_encephalitis": 0.004,
+    "pyelonephritis_urosepsis": 0.13684,
+    "urinary_obstruction": 0.03968,
+    "metabolic_encephalopathy": 0.123,
+    "iatrogenic_medication_toxicity": 0.05829,
+    "demand_ischemia": 0.01236,
+    "copd_exacerbation": 0.00398,
+    "asthma_exacerbation": 0.00277,
+    "atrial_fibrillation": 0.07128,
+    "aortic_dissection": 7e-05,
+    "stroke": 0.04425,
+    "pneumothorax": 0.00108,
+    "aki": 0.10549,
+    "dka": 0.00268,
+    "seizure": 0.86841,
+    "pancreatitis": 0.00442,
+    "cholecystitis": 0.0018,
+    "gerd": 3e-05,
+    "peptic_ulcer_gastritis": 0.00058,
+    "pericarditis": 0.00057
+   }
+  },
+  "abnormal_labs_imaging": {
+   "n": 7986,
+   "p": {
+    "acs": 0.03904,
+    "pe": 0.01542,
+    "heart_failure": 0.13238,
+    "pneumonia": 0.07102,
+    "upper_gi_bleed": 0.05458,
+    "bacterial_meningitis": 0.00025,
+    "hsv_encephalitis": 0.0,
+    "non_hsv_temporal_encephalitis": 0.00063,
+    "pyelonephritis_urosepsis": 0.11653,
+    "urinary_obstruction": 0.06693,
+    "metabolic_encephalopathy": 0.07922,
+    "iatrogenic_medication_toxicity": 0.12212,
+    "demand_ischemia": 0.0306,
+    "copd_exacerbation": 0.00797,
+    "asthma_exacerbation": 0.00194,
+    "atrial_fibrillation": 0.17316,
+    "aortic_dissection": 0.003,
+    "stroke": 0.0295,
+    "pneumothorax": 0.00114,
+    "aki": 0.35793,
+    "dka": 0.04335,
+    "seizure": 0.0473,
+    "pancreatitis": 0.01168,
+    "cholecystitis": 0.00618,
+    "gerd": 0.00063,
+    "peptic_ulcer_gastritis": 0.00176,
+    "pericarditis": 0.00213
+   }
+  },
+  "fever": {
+   "n": 6713,
+   "p": {
+    "acs": 0.01223,
+    "pe": 0.01211,
+    "heart_failure": 0.08144,
+    "pneumonia": 0.18523,
+    "upper_gi_bleed": 0.01162,
+    "bacterial_meningitis": 0.00222,
+    "hsv_encephalitis": 0.0,
+    "non_hsv_temporal_encephalitis": 0.00223,
+    "pyelonephritis_urosepsis": 0.19525,
+    "urinary_obstruction": 0.07184,
+    "metabolic_encephalopathy": 0.07225,
+    "iatrogenic_medication_toxicity": 0.10089,
+    "demand_ischemia": 0.0127,
+    "copd_exacerbation": 0.00947,
+    "asthma_exacerbation": 0.00659,
+    "atrial_fibrillation": 0.12398,
+    "aortic_dissection": 0.00135,
+    "stroke": 0.00726,
+    "pneumothorax": 0.00136,
+    "aki": 0.21623,
+    "dka": 0.00376,
+    "seizure": 0.04097,
+    "pancreatitis": 0.00812,
+    "cholecystitis": 0.01355,
+    "gerd": 1e-05,
+    "peptic_ulcer_gastritis": 0.00017,
+    "pericarditis": 0.00254
+   }
+  },
+  "leg_pain_swelling": {
+   "n": 2848,
+   "p": {
+    "acs": 0.01095,
+    "pe": 0.0324,
+    "heart_failure": 0.21559,
+    "pneumonia": 0.03681,
+    "upper_gi_bleed": 0.01021,
+    "bacterial_meningitis": 0.0007,
+    "hsv_encephalitis": 0.0,
+    "non_hsv_temporal_encephalitis": 0.00071,
+    "pyelonephritis_urosepsis": 0.07918,
+    "urinary_obstruction": 0.04827,
+    "metabolic_encephalopathy": 0.03955,
+    "iatrogenic_medication_toxicity": 0.0681,
+    "demand_ischemia": 0.01238,
+    "copd_exacerbation": 0.00932,
+    "asthma_exacerbation": 0.00261,
+    "atrial_fibrillation": 0.19686,
+    "aortic_dissection": 0.00143,
+    "stroke": 0.00796,
+    "pneumothorax": 0.00041,
+    "aki": 0.20578,
+    "dka": 0.00152,
+    "seizure": 0.03868,
+    "pancreatitis": 0.00272,
+    "cholecystitis": 0.00125,
+    "gerd": 2e-05,
+    "peptic_ulcer_gastritis": 0.00041,
+    "pericarditis": 0.00178
+   }
+  },
+  "urinary": {
+   "n": 2813,
+   "p": {
+    "acs": 0.01073,
+    "pe": 0.01603,
+    "heart_failure": 0.08515,
+    "pneumonia": 0.03761,
+    "upper_gi_bleed": 0.01033,
+    "bacterial_meningitis": 0.00036,
+    "hsv_encephalitis": 0.0,
+    "non_hsv_temporal_encephalitis": 0.00107,
+    "pyelonephritis_urosepsis": 0.41825,
+    "urinary_obstruction": 0.34226,
+    "metabolic_encephalopathy": 0.05994,
+    "iatrogenic_medication_toxicity": 0.06089,
+    "demand_ischemia": 0.00834,
+    "copd_exacerbation": 0.00455,
+    "asthma_exacerbation": 0.00195,
+    "atrial_fibrillation": 0.14932,
+    "aortic_dissection": 0.00075,
+    "stroke": 0.00491,
+    "pneumothorax": 0.00146,
+    "aki": 0.29841,
+    "dka": 0.00363,
+    "seizure": 0.03566,
+    "pancreatitis": 0.00485,
+    "cholecystitis": 0.00476,
+    "gerd": 0.00037,
+    "peptic_ulcer_gastritis": 0.00076,
+    "pericarditis": 0.00075
+   }
+  },
+  "cough_respiratory": {
+   "n": 3357,
+   "p": {
+    "acs": 0.0143,
+    "pe": 0.01641,
+    "heart_failure": 0.1734,
+    "pneumonia": 0.35946,
+    "upper_gi_bleed": 0.01338,
+    "bacterial_meningitis": 1e-05,
+    "hsv_encephalitis": 0.0003,
+    "non_hsv_temporal_encephalitis": 0.0009,
+    "pyelonephritis_urosepsis": 0.06881,
+    "urinary_obstruction": 0.03401,
+    "metabolic_encephalopathy": 0.04391,
+    "iatrogenic_medication_toxicity": 0.07465,
+    "demand_ischemia": 0.01347,
+    "copd_exacerbation": 0.09481,
+    "asthma_exacerbation": 0.1481,
+    "atrial_fibrillation": 0.17831,
+    "aortic_dissection": 0.00209,
+    "stroke": 0.0053,
+    "pneumothorax": 0.00534,
+    "aki": 0.18384,
+    "dka": 0.00305,
+    "seizure": 0.03261,
+    "pancreatitis": 0.00437,
+    "cholecystitis": 0.00165,
+    "gerd": 0.0006,
+    "peptic_ulcer_gastritis": 0.00123,
+    "pericarditis": 0.00268
+   }
+  }
+ },
+ "edges": {
+  "pneumonia->copd_exacerbation": {
+   "n_parent": 14577,
+   "n_both": 1245,
+   "w": 0.0709,
+   "rr_mh": 5.408
+  },
+  "pneumonia->asthma_exacerbation": {
+   "n_parent": 14577,
+   "n_both": 438,
+   "w": 0.0212,
+   "rr_mh": 3.323
+  },
+  "pneumonia->heart_failure": {
+   "n_parent": 14577,
+   "n_both": 3456,
+   "w": 0.1013,
+   "rr_mh": 1.547
+  },
+  "pneumonia->atrial_fibrillation": {
+   "n_parent": 14577,
+   "n_both": 3800,
+   "w": 0.0769,
+   "rr_mh": 1.28
+  },
+  "pneumonia->aki": {
+   "n_parent": 14577,
+   "n_both": 4856,
+   "w": 0.1735,
+   "rr_mh": 1.73
+  },
+  "pneumonia->dka": {
+   "n_parent": 14577,
+   "n_both": 127,
+   "w": 0.0027,
+   "rr_mh": 1.437
+  },
+  "pyelonephritis_urosepsis->aki": {
+   "n_parent": 16958,
+   "n_both": 5628,
+   "w": 0.1661,
+   "rr_mh": 1.683
+  },
+  "pyelonephritis_urosepsis->dka": {
+   "n_parent": 16958,
+   "n_both": 158,
+   "w": 0.0041,
+   "rr_mh": 1.757
+  },
+  "pyelonephritis_urosepsis->atrial_fibrillation": {
+   "n_parent": 16958,
+   "n_both": 4170,
+   "w": 0.0257,
+   "rr_mh": 1.081
+  },
+  "copd_exacerbation->atrial_fibrillation": {
+   "n_parent": 3170,
+   "n_both": 805,
+   "w": 0.0364,
+   "rr_mh": 1.115
+  },
+  "copd_exacerbation->heart_failure": {
+   "n_parent": 3170,
+   "n_both": 1057,
+   "w": 0.1979,
+   "rr_mh": 1.954
+  },
+  "copd_exacerbation->pneumothorax": {
+   "n_both": "<30",
+   "w": null
+  },
+  "pe->atrial_fibrillation": {
+   "n_parent": 2790,
+   "n_both": 383,
+   "w": 0.0001,
+   "rr_mh": 0.801
+  },
+  "pe->demand_ischemia": {
+   "n_parent": 2790,
+   "n_both": 71,
+   "w": 0.0078,
+   "rr_mh": 1.432
+  },
+  "atrial_fibrillation->heart_failure": {
+   "n_parent": 26411,
+   "n_both": 9915,
+   "w": 0.2759,
+   "rr_mh": 2.795
+  },
+  "atrial_fibrillation->stroke": {
+   "n_parent": 26411,
+   "n_both": 1694,
+   "w": 0.0172,
+   "rr_mh": 1.345
+  },
+  "atrial_fibrillation->demand_ischemia": {
+   "n_parent": 26411,
+   "n_both": 1095,
+   "w": 0.0214,
+   "rr_mh": 2.078
+  },
+  "upper_gi_bleed->demand_ischemia": {
+   "n_parent": 4899,
+   "n_both": 211,
+   "w": 0.0265,
+   "rr_mh": 2.495
+  },
+  "upper_gi_bleed->aki": {
+   "n_parent": 4899,
+   "n_both": 1387,
+   "w": 0.1179,
+   "rr_mh": 1.509
+  },
+  "acs->heart_failure": {
+   "n_parent": 5369,
+   "n_both": 1988,
+   "w": 0.2519,
+   "rr_mh": 2.282
+  },
+  "acs->atrial_fibrillation": {
+   "n_parent": 5369,
+   "n_both": 1416,
+   "w": 0.0524,
+   "rr_mh": 1.195
+  },
+  "heart_failure->aki": {
+   "n_parent": 21117,
+   "n_both": 8091,
+   "w": 0.2349,
+   "rr_mh": 2.014
+  },
+  "dka->aki": {
+   "n_parent": 1245,
+   "n_both": 580,
+   "w": 0.3887,
+   "rr_mh": 3.373
+  },
+  "urinary_obstruction->aki": {
+   "n_parent": 8961,
+   "n_both": 3309,
+   "w": 0.2109,
+   "rr_mh": 1.839
+  },
+  "iatrogenic_medication_toxicity->aki": {
+   "n_parent": 10393,
+   "n_both": 3523,
+   "w": 0.1896,
+   "rr_mh": 1.823
+  },
+  "cholecystitis->pancreatitis": {
+   "n_parent": 1966,
+   "n_both": 204,
+   "w": 0.0882,
+   "rr_mh": 6.078
+  },
+  "pancreatitis->aki": {
+   "n_parent": 2785,
+   "n_both": 444,
+   "w": 0.0028,
+   "rr_mh": 0.961
+  },
+  "stroke->seizure": {
+   "n_parent": 6436,
+   "n_both": 750,
+   "w": 0.0642,
+   "rr_mh": 2.08
+  },
+  "aortic_dissection->stroke": {
+   "n_both": "<30",
+   "w": null
+  },
+  "aortic_dissection->aki": {
+   "n_parent": 427,
+   "n_both": 120,
+   "w": 0.0783,
+   "rr_mh": 1.286
+  },
+  "peptic_ulcer_gastritis->upper_gi_bleed": {
+   "n_both": "<30",
+   "w": null
+  },
+  "bacterial_meningitis->seizure": {
+   "n_both": "<30",
+   "w": null
+  }
+ },
+ "pairs": {
+  "acs|pe": {
+   "n_both": 83,
+   "rr_mh": 0.823
+  },
+  "acs|heart_failure": {
+   "n_both": 1988,
+   "rr_mh": 2.282
+  },
+  "acs|pneumonia": {
+   "n_both": 669,
+   "rr_mh": 1.179
+  },
+  "acs|upper_gi_bleed": {
+   "n_both": 203,
+   "rr_mh": 1.176
+  },
+  "acs|pyelonephritis_urosepsis": {
+   "n_both": 637,
+   "rr_mh": 0.917
+  },
+  "acs|urinary_obstruction": {
+   "n_both": 287,
+   "rr_mh": 0.788
+  },
+  "acs|metabolic_encephalopathy": {
+   "n_both": 464,
+   "rr_mh": 0.999
+  },
+  "acs|iatrogenic_medication_toxicity": {
+   "n_both": 356,
+   "rr_mh": 0.917
+  },
+  "acs|demand_ischemia": {
+   "n_both": 120,
+   "rr_mh": 1.003
+  },
+  "acs|copd_exacerbation": {
+   "n_both": 131,
+   "rr_mh": 0.964
+  },
+  "acs|atrial_fibrillation": {
+   "n_both": 1416,
+   "rr_mh": 1.195
+  },
+  "acs|stroke": {
+   "n_both": 206,
+   "rr_mh": 0.788
+  },
+  "acs|aki": {
+   "n_both": 1700,
+   "rr_mh": 1.494
+  },
+  "acs|dka": {
+   "n_both": 77,
+   "rr_mh": 2.765
+  },
+  "acs|seizure": {
+   "n_both": 183,
+   "rr_mh": 0.573
+  },
+  "acs|pancreatitis": {
+   "n_both": 30,
+   "rr_mh": 0.353
+  },
+  "pe|heart_failure": {
+   "n_both": 296,
+   "rr_mh": 0.773
+  },
+  "pe|pneumonia": {
+   "n_both": 481,
+   "rr_mh": 1.848
+  },
+  "pe|upper_gi_bleed": {
+   "n_both": 83,
+   "rr_mh": 0.934
+  },
+  "pe|pyelonephritis_urosepsis": {
+   "n_both": 307,
+   "rr_mh": 1.008
+  },
+  "pe|urinary_obstruction": {
+   "n_both": 176,
+   "rr_mh": 1.089
+  },
+  "pe|metabolic_encephalopathy": {
+   "n_both": 243,
+   "rr_mh": 1.198
+  },
+  "pe|iatrogenic_medication_toxicity": {
+   "n_both": 269,
+   "rr_mh": 1.408
+  },
+  "pe|demand_ischemia": {
+   "n_both": 71,
+   "rr_mh": 1.432
+  },
+  "pe|copd_exacerbation": {
+   "n_both": 60,
+   "rr_mh": 0.996
+  },
+  "pe|atrial_fibrillation": {
+   "n_both": 383,
+   "rr_mh": 0.801
+  },
+  "pe|stroke": {
+   "n_both": 152,
+   "rr_mh": 1.291
+  },
+  "pe|aki": {
+   "n_both": 540,
+   "rr_mh": 1.015
+  },
+  "pe|seizure": {
+   "n_both": 145,
+   "rr_mh": 0.826
+  },
+  "heart_failure|pneumonia": {
+   "n_both": 3456,
+   "rr_mh": 1.642
+  },
+  "heart_failure|upper_gi_bleed": {
+   "n_both": 669,
+   "rr_mh": 0.977
+  },
+  "heart_failure|pyelonephritis_urosepsis": {
+   "n_both": 3166,
+   "rr_mh": 1.081
+  },
+  "heart_failure|urinary_obstruction": {
+   "n_both": 1377,
+   "rr_mh": 0.875
+  },
+  "heart_failure|metabolic_encephalopathy": {
+   "n_both": 2233,
+   "rr_mh": 1.165
+  },
+  "heart_failure|iatrogenic_medication_toxicity": {
+   "n_both": 1508,
+   "rr_mh": 0.998
+  },
+  "heart_failure|demand_ischemia": {
+   "n_both": 1199,
+   "rr_mh": 3.394
+  },
+  "heart_failure|copd_exacerbation": {
+   "n_both": 1057,
+   "rr_mh": 2.424
+  },
+  "heart_failure|asthma_exacerbation": {
+   "n_both": 319,
+   "rr_mh": 1.619
+  },
+  "heart_failure|atrial_fibrillation": {
+   "n_both": 9915,
+   "rr_mh": 2.385
+  },
+  "heart_failure|aortic_dissection": {
+   "n_both": 72,
+   "rr_mh": 0.999
+  },
+  "heart_failure|stroke": {
+   "n_both": 652,
+   "rr_mh": 0.555
+  },
+  "heart_failure|pneumothorax": {
+   "n_both": 69,
+   "rr_mh": 0.983
+  },
+  "heart_failure|aki": {
+   "n_both": 8091,
+   "rr_mh": 2.014
+  },
+  "heart_failure|dka": {
+   "n_both": 125,
+   "rr_mh": 1.303
+  },
+  "heart_failure|seizure": {
+   "n_both": 858,
+   "rr_mh": 0.704
+  },
+  "heart_failure|pancreatitis": {
+   "n_both": 179,
+   "rr_mh": 0.563
+  },
+  "heart_failure|cholecystitis": {
+   "n_both": 166,
+   "rr_mh": 0.593
+  },
+  "heart_failure|pericarditis": {
+   "n_both": 99,
+   "rr_mh": 2.13
+  },
+  "pneumonia|upper_gi_bleed": {
+   "n_both": 567,
+   "rr_mh": 1.245
+  },
+  "pneumonia|pyelonephritis_urosepsis": {
+   "n_both": 2048,
+   "rr_mh": 1.148
+  },
+  "pneumonia|urinary_obstruction": {
+   "n_both": 1160,
+   "rr_mh": 1.265
+  },
+  "pneumonia|metabolic_encephalopathy": {
+   "n_both": 2854,
+   "rr_mh": 2.839
+  },
+  "pneumonia|iatrogenic_medication_toxicity": {
+   "n_both": 1395,
+   "rr_mh": 1.438
+  },
+  "pneumonia|demand_ischemia": {
+   "n_both": 690,
+   "rr_mh": 2.671
+  },
+  "pneumonia|copd_exacerbation": {
+   "n_both": 1245,
+   "rr_mh": 5.408
+  },
+  "pneumonia|asthma_exacerbation": {
+   "n_both": 438,
+   "rr_mh": 3.323
+  },
+  "pneumonia|atrial_fibrillation": {
+   "n_both": 3800,
+   "rr_mh": 1.28
+  },
+  "pneumonia|aortic_dissection": {
+   "n_both": 39,
+   "rr_mh": 0.853
+  },
+  "pneumonia|stroke": {
+   "n_both": 795,
+   "rr_mh": 1.21
+  },
+  "pneumonia|pneumothorax": {
+   "n_both": 128,
+   "rr_mh": 3.073
+  },
+  "pneumonia|aki": {
+   "n_both": 4856,
+   "rr_mh": 1.73
+  },
+  "pneumonia|dka": {
+   "n_both": 127,
+   "rr_mh": 1.437
+  },
+  "pneumonia|seizure": {
+   "n_both": 1314,
+   "rr_mh": 1.62
+  },
+  "pneumonia|pancreatitis": {
+   "n_both": 141,
+   "rr_mh": 0.578
+  },
+  "pneumonia|cholecystitis": {
+   "n_both": 85,
+   "rr_mh": 0.441
+  },
+  "pneumonia|pericarditis": {
+   "n_both": 59,
+   "rr_mh": 1.531
+  },
+  "upper_gi_bleed|pyelonephritis_urosepsis": {
+   "n_both": 480,
+   "rr_mh": 0.88
+  },
+  "upper_gi_bleed|urinary_obstruction": {
+   "n_both": 284,
+   "rr_mh": 0.991
+  },
+  "upper_gi_bleed|metabolic_encephalopathy": {
+   "n_both": 489,
+   "rr_mh": 1.371
+  },
+  "upper_gi_bleed|iatrogenic_medication_toxicity": {
+   "n_both": 535,
+   "rr_mh": 1.648
+  },
+  "upper_gi_bleed|demand_ischemia": {
+   "n_both": 211,
+   "rr_mh": 2.495
+  },
+  "upper_gi_bleed|copd_exacerbation": {
+   "n_both": 68,
+   "rr_mh": 0.653
+  },
+  "upper_gi_bleed|atrial_fibrillation": {
+   "n_both": 1035,
+   "rr_mh": 1.221
+  },
+  "upper_gi_bleed|stroke": {
+   "n_both": 107,
+   "rr_mh": 0.508
+  },
+  "upper_gi_bleed|aki": {
+   "n_both": 1387,
+   "rr_mh": 1.509
+  },
+  "upper_gi_bleed|dka": {
+   "n_both": 74,
+   "rr_mh": 2.036
+  },
+  "upper_gi_bleed|seizure": {
+   "n_both": 283,
+   "rr_mh": 0.928
+  },
+  "upper_gi_bleed|pancreatitis": {
+   "n_both": 108,
+   "rr_mh": 1.247
+  },
+  "upper_gi_bleed|cholecystitis": {
+   "n_both": 34,
+   "rr_mh": 0.543
+  },
+  "bacterial_meningitis|metabolic_encephalopathy": {
+   "n_both": 44,
+   "rr_mh": 5.349
+  },
+  "non_hsv_temporal_encephalitis|pyelonephritis_urosepsis": {
+   "n_both": 43,
+   "rr_mh": 2.813
+  },
+  "non_hsv_temporal_encephalitis|metabolic_encephalopathy": {
+   "n_both": 39,
+   "rr_mh": 3.927
+  },
+  "non_hsv_temporal_encephalitis|aki": {
+   "n_both": 37,
+   "rr_mh": 1.19
+  },
+  "non_hsv_temporal_encephalitis|seizure": {
+   "n_both": 40,
+   "rr_mh": 3.127
+  },
+  "pyelonephritis_urosepsis|urinary_obstruction": {
+   "n_both": 2835,
+   "rr_mh": 3.191
+  },
+  "pyelonephritis_urosepsis|metabolic_encephalopathy": {
+   "n_both": 3319,
+   "rr_mh": 2.834
+  },
+  "pyelonephritis_urosepsis|iatrogenic_medication_toxicity": {
+   "n_both": 1438,
+   "rr_mh": 1.252
+  },
+  "pyelonephritis_urosepsis|demand_ischemia": {
+   "n_both": 509,
+   "rr_mh": 1.404
+  },
+  "pyelonephritis_urosepsis|copd_exacerbation": {
+   "n_both": 260,
+   "rr_mh": 0.592
+  },
+  "pyelonephritis_urosepsis|asthma_exacerbation": {
+   "n_both": 71,
+   "rr_mh": 0.365
+  },
+  "pyelonephritis_urosepsis|atrial_fibrillation": {
+   "n_both": 4170,
+   "rr_mh": 1.081
+  },
+  "pyelonephritis_urosepsis|aortic_dissection": {
+   "n_both": 49,
+   "rr_mh": 0.886
+  },
+  "pyelonephritis_urosepsis|stroke": {
+   "n_both": 1053,
+   "rr_mh": 1.365
+  },
+  "pyelonephritis_urosepsis|pneumothorax": {
+   "n_both": 49,
+   "rr_mh": 0.826
+  },
+  "pyelonephritis_urosepsis|aki": {
+   "n_both": 5628,
+   "rr_mh": 1.683
+  },
+  "pyelonephritis_urosepsis|dka": {
+   "n_both": 158,
+   "rr_mh": 1.757
+  },
+  "pyelonephritis_urosepsis|seizure": {
+   "n_both": 1574,
+   "rr_mh": 1.783
+  },
+  "pyelonephritis_urosepsis|pancreatitis": {
+   "n_both": 148,
+   "rr_mh": 0.547
+  },
+  "pyelonephritis_urosepsis|cholecystitis": {
+   "n_both": 112,
+   "rr_mh": 0.501
+  },
+  "pyelonephritis_urosepsis|pericarditis": {
+   "n_both": 38,
+   "rr_mh": 0.815
+  },
+  "urinary_obstruction|metabolic_encephalopathy": {
+   "n_both": 1493,
+   "rr_mh": 2.105
+  },
+  "urinary_obstruction|iatrogenic_medication_toxicity": {
+   "n_both": 1046,
+   "rr_mh": 1.751
+  },
+  "urinary_obstruction|demand_ischemia": {
+   "n_both": 258,
+   "rr_mh": 1.337
+  },
+  "urinary_obstruction|copd_exacerbation": {
+   "n_both": 195,
+   "rr_mh": 0.894
+  },
+  "urinary_obstruction|asthma_exacerbation": {
+   "n_both": 31,
+   "rr_mh": 0.307
+  },
+  "urinary_obstruction|atrial_fibrillation": {
+   "n_both": 2040,
+   "rr_mh": 1.023
+  },
+  "urinary_obstruction|stroke": {
+   "n_both": 423,
+   "rr_mh": 1.0
+  },
+  "urinary_obstruction|pneumothorax": {
+   "n_both": 33,
+   "rr_mh": 1.072
+  },
+  "urinary_obstruction|aki": {
+   "n_both": 3309,
+   "rr_mh": 1.839
+  },
+  "urinary_obstruction|dka": {
+   "n_both": 52,
+   "rr_mh": 0.977
+  },
+  "urinary_obstruction|seizure": {
+   "n_both": 610,
+   "rr_mh": 1.196
+  },
+  "urinary_obstruction|pancreatitis": {
+   "n_both": 89,
+   "rr_mh": 0.63
+  },
+  "urinary_obstruction|cholecystitis": {
+   "n_both": 116,
+   "rr_mh": 1.051
+  },
+  "metabolic_encephalopathy|iatrogenic_medication_toxicity": {
+   "n_both": 1611,
+   "rr_mh": 2.256
+  },
+  "metabolic_encephalopathy|demand_ischemia": {
+   "n_both": 574,
+   "rr_mh": 2.585
+  },
+  "metabolic_encephalopathy|copd_exacerbation": {
+   "n_both": 327,
+   "rr_mh": 1.192
+  },
+  "metabolic_encephalopathy|asthma_exacerbation": {
+   "n_both": 59,
+   "rr_mh": 0.467
+  },
+  "metabolic_encephalopathy|atrial_fibrillation": {
+   "n_both": 2963,
+   "rr_mh": 1.16
+  },
+  "metabolic_encephalopathy|stroke": {
+   "n_both": 769,
+   "rr_mh": 1.48
+  },
+  "metabolic_encephalopathy|pneumothorax": {
+   "n_both": 47,
+   "rr_mh": 1.273
+  },
+  "metabolic_encephalopathy|aki": {
+   "n_both": 4643,
+   "rr_mh": 2.09
+  },
+  "metabolic_encephalopathy|dka": {
+   "n_both": 170,
+   "rr_mh": 3.181
+  },
+  "metabolic_encephalopathy|seizure": {
+   "n_both": 1644,
+   "rr_mh": 2.962
+  },
+  "metabolic_encephalopathy|pancreatitis": {
+   "n_both": 161,
+   "rr_mh": 0.948
+  },
+  "metabolic_encephalopathy|cholecystitis": {
+   "n_both": 113,
+   "rr_mh": 0.803
+  },
+  "iatrogenic_medication_toxicity|demand_ischemia": {
+   "n_both": 312,
+   "rr_mh": 1.656
+  },
+  "iatrogenic_medication_toxicity|copd_exacerbation": {
+   "n_both": 347,
+   "rr_mh": 1.548
+  },
+  "iatrogenic_medication_toxicity|asthma_exacerbation": {
+   "n_both": 136,
+   "rr_mh": 1.154
+  },
+  "iatrogenic_medication_toxicity|atrial_fibrillation": {
+   "n_both": 2419,
+   "rr_mh": 1.294
+  },
+  "iatrogenic_medication_toxicity|aortic_dissection": {
+   "n_both": 40,
+   "rr_mh": 1.345
+  },
+  "iatrogenic_medication_toxicity|stroke": {
+   "n_both": 494,
+   "rr_mh": 1.093
+  },
+  "iatrogenic_medication_toxicity|pneumothorax": {
+   "n_both": 30,
+   "rr_mh": 0.803
+  },
+  "iatrogenic_medication_toxicity|aki": {
+   "n_both": 3523,
+   "rr_mh": 1.823
+  },
+  "iatrogenic_medication_toxicity|dka": {
+   "n_both": 81,
+   "rr_mh": 1.095
+  },
+  "iatrogenic_medication_toxicity|seizure": {
+   "n_both": 771,
+   "rr_mh": 1.223
+  },
+  "iatrogenic_medication_toxicity|pancreatitis": {
+   "n_both": 142,
+   "rr_mh": 0.785
+  },
+  "iatrogenic_medication_toxicity|cholecystitis": {
+   "n_both": 65,
+   "rr_mh": 0.476
+  },
+  "iatrogenic_medication_toxicity|pericarditis": {
+   "n_both": 42,
+   "rr_mh": 1.431
+  },
+  "demand_ischemia|copd_exacerbation": {
+   "n_both": 154,
+   "rr_mh": 2.19
+  },
+  "demand_ischemia|atrial_fibrillation": {
+   "n_both": 1095,
+   "rr_mh": 1.606
+  },
+  "demand_ischemia|stroke": {
+   "n_both": 172,
+   "rr_mh": 1.247
+  },
+  "demand_ischemia|aki": {
+   "n_both": 1347,
+   "rr_mh": 2.224
+  },
+  "demand_ischemia|dka": {
+   "n_both": 61,
+   "rr_mh": 4.984
+  },
+  "demand_ischemia|seizure": {
+   "n_both": 172,
+   "rr_mh": 1.14
+  },
+  "demand_ischemia|cholecystitis": {
+   "n_both": 37,
+   "rr_mh": 1.108
+  },
+  "copd_exacerbation|asthma_exacerbation": {
+   "n_both": 109,
+   "rr_mh": 3.327
+  },
+  "copd_exacerbation|atrial_fibrillation": {
+   "n_both": 805,
+   "rr_mh": 1.115
+  },
+  "copd_exacerbation|stroke": {
+   "n_both": 45,
+   "rr_mh": 0.283
+  },
+  "copd_exacerbation|aki": {
+   "n_both": 862,
+   "rr_mh": 1.242
+  },
+  "copd_exacerbation|seizure": {
+   "n_both": 114,
+   "rr_mh": 0.607
+  },
+  "asthma_exacerbation|atrial_fibrillation": {
+   "n_both": 216,
+   "rr_mh": 0.809
+  },
+  "asthma_exacerbation|aki": {
+   "n_both": 277,
+   "rr_mh": 0.864
+  },
+  "asthma_exacerbation|seizure": {
+   "n_both": 68,
+   "rr_mh": 0.587
+  },
+  "atrial_fibrillation|aortic_dissection": {
+   "n_both": 135,
+   "rr_mh": 1.715
+  },
+  "atrial_fibrillation|stroke": {
+   "n_both": 1694,
+   "rr_mh": 1.345
+  },
+  "atrial_fibrillation|pneumothorax": {
+   "n_both": 111,
+   "rr_mh": 1.438
+  },
+  "atrial_fibrillation|aki": {
+   "n_both": 7839,
+   "rr_mh": 1.402
+  },
+  "atrial_fibrillation|dka": {
+   "n_both": 85,
+   "rr_mh": 0.753
+  },
+  "atrial_fibrillation|seizure": {
+   "n_both": 1291,
+   "rr_mh": 0.898
+  },
+  "atrial_fibrillation|pancreatitis": {
+   "n_both": 257,
+   "rr_mh": 0.69
+  },
+  "atrial_fibrillation|cholecystitis": {
+   "n_both": 316,
+   "rr_mh": 0.986
+  },
+  "atrial_fibrillation|peptic_ulcer_gastritis": {
+   "n_both": 35,
+   "rr_mh": 0.486
+  },
+  "atrial_fibrillation|pericarditis": {
+   "n_both": 150,
+   "rr_mh": 3.618
+  },
+  "aortic_dissection|aki": {
+   "n_both": 120,
+   "rr_mh": 1.286
+  },
+  "stroke|aki": {
+   "n_both": 915,
+   "rr_mh": 0.662
+  },
+  "stroke|dka": {
+   "n_both": 38,
+   "rr_mh": 0.987
+  },
+  "stroke|seizure": {
+   "n_both": 750,
+   "rr_mh": 2.08
+  },
+  "pneumothorax|aki": {
+   "n_both": 108,
+   "rr_mh": 1.088
+  },
+  "pneumothorax|seizure": {
+   "n_both": 34,
+   "rr_mh": 0.944
+  },
+  "aki|dka": {
+   "n_both": 580,
+   "rr_mh": 5.842
+  },
+  "aki|seizure": {
+   "n_both": 1635,
+   "rr_mh": 0.947
+  },
+  "aki|pancreatitis": {
+   "n_both": 444,
+   "rr_mh": 0.953
+  },
+  "aki|cholecystitis": {
+   "n_both": 271,
+   "rr_mh": 0.7
+  },
+  "aki|peptic_ulcer_gastritis": {
+   "n_both": 55,
+   "rr_mh": 0.57
+  },
+  "aki|pericarditis": {
+   "n_both": 104,
+   "rr_mh": 1.392
+  },
+  "dka|seizure": {
+   "n_both": 60,
+   "rr_mh": 0.704
+  },
+  "dka|pancreatitis": {
+   "n_both": 41,
+   "rr_mh": 1.536
+  },
+  "seizure|pancreatitis": {
+   "n_both": 131,
+   "rr_mh": 0.693
+  },
+  "seizure|cholecystitis": {
+   "n_both": 52,
+   "rr_mh": 0.405
+  },
+  "pancreatitis|cholecystitis": {
+   "n_both": 204,
+   "rr_mh": 6.27
+  }
+ },
+ "coverage": {
+  "admitted_ed_stays": 155539,
+  "share_with_2plus_catalog_dx": 0.3204,
+  "share_with_any_catalog_dx": 0.6138
+ }
+}
