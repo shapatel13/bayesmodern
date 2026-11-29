@@ -56,8 +56,7 @@ and counts the cost."** Alternative: **"From diagnosis to decision."**
 5. **Cost-aware sequential diagnosis.** Step through a case: order a test, see the result, watch all probabilities
    update, see the running cost.
 6. **A reader that teaches itself, behind a gate.** The only learning part is the note reader's phrase lexicon.
-   A proposer (an offline span learner, or Microsoft Agent Lightning's automatic prompt optimization, APO) suggests
-   phrases from synthetic training notes; a phrase ships only after a precision screen, a synthetic holdout, and a
+   An offline span learner proposes phrases from synthetic training notes; a phrase ships only after a precision screen, a synthetic holdout, and a
    local check on real notes that no language model ever sees. The probabilities and likelihood ratios never train.
 
 ---
@@ -158,9 +157,10 @@ Reference only, not head-to-head (different gatekeeper, judge and disease set): 
   dyspnea, venous congestion) on one half and confirmed on the other. The adopted version (lex-v2, 59 phrases) leaves
   top-1 unchanged (51.9%, original scope 78.2%), log loss slightly better (2.926 -> 2.922), confident out-of-catalog
   errors unchanged (7.9%). On shorthand notes it changes the answer (demo: GI bleed 0% -> 88%).
-- **Agent Lightning**: integrated as a proposer (Agent Lightning 0.3, APO, WSL2). A free dry run drove the rollouts
-  and rewards end to end; one paid rehearsal ran 25 scored rollouts but returned no usable phrases (version lex-v1,
-  rejected). It is wired in and gated, not yet a source of gains.
+- **An LLM proposer was tried and retired**: Microsoft Agent Lightning's prompt optimizer (APO) proposed edits in two
+  paid runs (25 scored rollouts each) and produced no phrase the gate would accept (lex-v1, lex-v3, rejected); the
+  offline learner had already used up the synthetic training notes. It was removed; the gate stays open to any
+  proposer.
 - **Also tried and rejected by the same gate**: ConText-style negation rules (medspaCy's algorithm): top-1 unchanged,
   log loss worse, confident out-of-catalog errors 7.9% -> 10.5%. Kept off.
 
@@ -183,26 +183,25 @@ Reference only, not head-to-head (different gatekeeper, judge and disease set): 
 
 ## 8. Live demo (about 4 minutes)
 
-Start: `streamlit run apps/research_console/priorix_demo.py` from the repository root (offline, synthetic cases).
+Start from the repository root: `python -m streamlit run apps/research_console/priorix_demo.py --server.port 8518`,
+then open http://localhost:8518 (offline; the first load takes ~15 s). The app has three tabs; every block has a
+one-line explanation, and the (i) badges and underlined words explain more on hover.
 
-1. **"COPD flare, or heart failure? (both)"**. Point at section 1: grey bars (single label) force a choice, with the
-   COPD flare at 80% and heart failure squeezed; blue bars (joint model) show COPD flare and heart failure *both*
-   likely, plus the inferred physiology (airflow obstruction, work of breathing, congestion). Section 2: both are
-   above their treatment thresholds, so treat both. Click **Order** on the recommended test; watch the probabilities
-   and the cost update.
-2. Open **3. Why -> Causal graph**: the COPD flare -> work of breathing -> demand ischemia -> congestion chain.
-   Then **Which condition explains each finding**: crackles are explained by congestion, not pneumonia.
-   Then **Where the numbers come from**: citation, sensitivity, specificity for each step.
-3. **"Chest pain: dissection must not be anticoagulated"**. Tearing pain and a pulse deficit put aortic dissection
-   above its (low) treatment threshold; order troponin (negative, ACS falls), then chest radiograph (widened
-   mediastinum). The harm-based policy stops when no test pays for itself.
-4. **"GI bleed with demand ischemia"**. A rising troponin is attributed to demand ischemia from anemia and
-   hypotension rather than to a coronary plaque: the point is that anticoagulating for "ACS" would be harmful.
-5. Move the **value of avoiding one unit of harm** slider: cheaper settings order fewer tests.
-6. **"Shorthand note: what the self-taught reader adds"**. Switch **Learned reader** off: the hand-written reader
-   sees almost nothing and puts >99% outside the catalog. Switch it on: 'melanotic', 'coffee-ground emesis',
-   'hypotensive', 'meloxicam' become findings and upper GI bleed leads at 88%. Scroll to **4. How it learns**: the
-   version history, and the four phrase groups the real notes rejected.
+1. **Diagnose a note -> "Shorthand note"** (the default). **Read**: the note with the words the engine used
+   underlined; hover 'melanotic' to see what it was read as and how much it moves each diagnosis. Green underline =
+   a phrase the reader taught itself. **Think**: "Most likely: Upper GI bleed", 88 of 100 squares. **Act**: next
+   test, treat list, and each condition's chance against its treatment line. In **Settings**, switch the self-taught
+   phrases off: almost nothing is read and >99% goes to "not on its list"; switch back on.
+2. **Live note**: Start from -> "My own note", type a chest-pain note (e.g. "58M smoker with crushing substernal
+   chest pressure radiating to the left arm for 1 hour, diaphoretic ..."), press Ctrl+Enter: about 43 of 100 for
+   ACS and 51 of 100 outside its list (most ED chest pain is not ACS). It recommends an ECG; type "ST elevation in
+   leads II, III and aVF" and click Order: ACS rises to about 78 of 100.
+3. **"COPD flare, or heart failure? (both)"**: "More than one thing at once?" shows the likely combinations; in
+   **Why** open the causal graph and "Where every number comes from".
+4. **"GI bleed with demand ischemia"**: order troponin; the rise is attributed to demand ischemia, not a plaque.
+5. **Real-world validation** tab: the four held-out headline numbers (hover each (i) for the exact definition), the
+   calibration plot (switch DiReCT / SDBench) and the accuracy-for-the-money plot.
+6. **How it learns** tab: the 80 -> 66 -> 59 gate funnel and every version the gate accepted or rejected.
 
 ---
 
@@ -221,7 +220,7 @@ Start: `streamlit run apps/research_console/priorix_demo.py` from the repository
 | 9 | The comorbidity DAG | clinical directions + MIMIC strengths | artifacts/figures/comorbidity/edge_strengths.png |
 | 10 | One label, or several? | COPD + edema example; treatment thresholds | artifacts/figures/comorbidity/single_vs_joint.png |
 | 11 | Finding co-existing conditions | 45.6% vs 8.9% | artifacts/figures/comorbidity/multilabel_validation.png |
-| 12 | It learns, and refuses to learn the wrong thing | reader bottleneck (1.35 vs 2.69); 57% -> 92% synthetic recall; real-note gate rejects JVD/crackles; lex-v2 adopted with no regression; Agent Lightning as proposer | demo section 4 screenshot |
+| 12 | It learns, and refuses to learn the wrong thing | reader bottleneck (1.35 vs 2.69); 57% -> 92% synthetic recall; real-note gate rejects JVD/crackles; lex-v2 adopted with no regression; LLM proposer tried twice, rejected by the gate | demo 'How it learns' tab |
 | 13 | Limitations and next steps | section 7; next: source the new LRs, external validation on eICU, clinician review | none |
 
 Speaker-note themes: honesty about uncertainty is a feature; the model shows its work; the clinician decides.

@@ -1,0 +1,281 @@
+{
+  "source": "Dec 2 held-out runs (tag dec2-freeze), re-aggregated; bins with n < 30 omitted",
+  "sets": {
+    "direct_closed": {
+      "n_cases": 344,
+      "ece": 0.0948,
+      "bins": [
+        {
+          "low": 0.0,
+          "high": 0.05,
+          "n": 3069,
+          "mean_predicted": 0.003,
+          "observed": 0.072,
+          "ci_low": 0.0634,
+          "ci_high": 0.0817
+        },
+        {
+          "low": 0.05,
+          "high": 0.1,
+          "n": 301,
+          "mean_predicted": 0.0748,
+          "observed": 0.0166,
+          "ci_low": 0.0071,
+          "ci_high": 0.0383
+        },
+        {
+          "low": 0.1,
+          "high": 0.2,
+          "n": 456,
+          "mean_predicted": 0.1472,
+          "observed": 0.0241,
+          "ci_low": 0.0135,
+          "ci_high": 0.0427
+        },
+        {
+          "low": 0.2,
+          "high": 0.3,
+          "n": 263,
+          "mean_predicted": 0.2423,
+          "observed": 0.0798,
+          "ci_low": 0.0528,
+          "ci_high": 0.119
+        },
+        {
+          "low": 0.3,
+          "high": 0.5,
+          "n": 246,
+          "mean_predicted": 0.381,
+          "observed": 0.1504,
+          "ci_low": 0.1111,
+          "ci_high": 0.2004
+        },
+        {
+          "low": 0.5,
+          "high": 0.7,
+          "n": 100,
+          "mean_predicted": 0.5802,
+          "observed": 0.31,
+          "ci_low": 0.2278,
+          "ci_high": 0.4063
+        },
+        {
+          "low": 0.7,
+          "high": 0.9,
+          "n": 30,
+          "mean_predicted": 0.7643,
+          "observed": 0.5,
+          "ci_low": 0.3315,
+          "ci_high": 0.6685
+        }
+      ]
+    },
+    "direct_open": {
+      "n_cases": 344,
+      "ece": 0.007,
+      "bins": [
+        {
+          "low": 0.0,
+          "high": 0.05,
+          "n": 3775,
+          "mean_predicted": 0.0034,
+          "observed": 0.0048,
+          "ci_low": 0.003,
+          "ci_high": 0.0075
+        },
+        {
+          "low": 0.05,
+          "high": 0.1,
+          "n": 122,
+          "mean_predicted": 0.0731,
+          "observed": 0.123,
+          "ci_low": 0.0759,
+          "ci_high": 0.193
+        },
+        {
+          "low": 0.1,
+          "high": 0.2,
+          "n": 109,
+          "mean_predicted": 0.1443,
+          "observed": 0.1743,
+          "ci_low": 0.1145,
+          "ci_high": 0.2563
+        },
+        {
+          "low": 0.2,
+          "high": 0.3,
+          "n": 60,
+          "mean_predicted": 0.2488,
+          "observed": 0.2667,
+          "ci_low": 0.1713,
+          "ci_high": 0.3901
+        },
+        {
+          "low": 0.3,
+          "high": 0.5,
+          "n": 93,
+          "mean_predicted": 0.3996,
+          "observed": 0.3548,
+          "ci_low": 0.2651,
+          "ci_high": 0.4561
+        },
+        {
+          "low": 0.5,
+          "high": 0.7,
+          "n": 87,
+          "mean_predicted": 0.5879,
+          "observed": 0.5747,
+          "ci_low": 0.4698,
+          "ci_high": 0.6733
+        },
+        {
+          "low": 0.7,
+          "high": 0.9,
+          "n": 85,
+          "mean_predicted": 0.8025,
+          "observed": 0.7529,
+          "ci_low": 0.6517,
+          "ci_high": 0.8324
+        },
+        {
+          "low": 0.9,
+          "high": 1.0,
+          "n": 141,
+          "mean_predicted": 0.9577,
+          "observed": 0.9149,
+          "ci_low": 0.8571,
+          "ci_high": 0.9506
+        }
+      ]
+    },
+    "sdbench_closed": {
+      "n_cases": 312,
+      "ece": 0.1281,
+      "bins": [
+        {
+          "low": 0.0,
+          "high": 0.05,
+          "n": 3081,
+          "mean_predicted": 0.0004,
+          "observed": 0.0847,
+          "ci_low": 0.0754,
+          "ci_high": 0.0951
+        },
+        {
+          "low": 0.05,
+          "high": 0.1,
+          "n": 44,
+          "mean_predicted": 0.0722,
+          "observed": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0803
+        },
+        {
+          "low": 0.1,
+          "high": 0.2,
+          "n": 78,
+          "mean_predicted": 0.1454,
+          "observed": 0.0256,
+          "ci_low": 0.0071,
+          "ci_high": 0.0888
+        },
+        {
+          "low": 0.2,
+          "high": 0.3,
+          "n": 288,
+          "mean_predicted": 0.263,
+          "observed": 0.0347,
+          "ci_low": 0.019,
+          "ci_high": 0.0627
+        },
+        {
+          "low": 0.3,
+          "high": 0.5,
+          "n": 526,
+          "mean_predicted": 0.3647,
+          "observed": 0.0627,
+          "ci_low": 0.045,
+          "ci_high": 0.0868
+        }
+      ]
+    },
+    "sdbench_open": {
+      "n_cases": 312,
+      "ece": 0.0096,
+      "bins": [
+        {
+          "low": 0.0,
+          "high": 0.05,
+          "n": 3544,
+          "mean_predicted": 0.0024,
+          "observed": 0.0073,
+          "ci_low": 0.005,
+          "ci_high": 0.0107
+        },
+        {
+          "low": 0.05,
+          "high": 0.1,
+          "n": 58,
+          "mean_predicted": 0.0733,
+          "observed": 0.1034,
+          "ci_low": 0.0483,
+          "ci_high": 0.2079
+        },
+        {
+          "low": 0.1,
+          "high": 0.2,
+          "n": 86,
+          "mean_predicted": 0.1536,
+          "observed": 0.1512,
+          "ci_low": 0.0905,
+          "ci_high": 0.2416
+        },
+        {
+          "low": 0.2,
+          "high": 0.3,
+          "n": 32,
+          "mean_predicted": 0.2354,
+          "observed": 0.25,
+          "ci_low": 0.1325,
+          "ci_high": 0.4211
+        },
+        {
+          "low": 0.3,
+          "high": 0.5,
+          "n": 47,
+          "mean_predicted": 0.4043,
+          "observed": 0.4043,
+          "ci_low": 0.2764,
+          "ci_high": 0.5466
+        },
+        {
+          "low": 0.5,
+          "high": 0.7,
+          "n": 34,
+          "mean_predicted": 0.6107,
+          "observed": 0.5294,
+          "ci_low": 0.3674,
+          "ci_high": 0.6855
+        },
+        {
+          "low": 0.7,
+          "high": 0.9,
+          "n": 49,
+          "mean_predicted": 0.7988,
+          "observed": 0.5714,
+          "ci_low": 0.4327,
+          "ci_high": 0.6998
+        },
+        {
+          "low": 0.9,
+          "high": 1.0,
+          "n": 206,
+          "mean_predicted": 0.9681,
+          "observed": 0.9417,
+          "ci_low": 0.901,
+          "ci_high": 0.9664
+        }
+      ]
+    }
+  }
+}

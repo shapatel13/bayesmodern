@@ -87,7 +87,7 @@ Full table and caveats: docs/LR_SOURCES.md. Code: src/evidence/lr_sources.py (ov
 - **[OPEN]** Multi-label base rates count acute/unspecified HF codes anywhere (chronic stable HF codes excluded) and GERD/peptic ulcer only as principal; AF codes cannot separate chronic from acute AF, so P(AF) means "AF present", not "AF needing acute treatment".
 - **[OPEN]** Decision losses (src/evidence/data/decision_losses.json): harm of missing vs needlessly treating each diagnosis, the treatment thresholds they imply, the test-harm weights, and the exchange rate of $1,000 per harm unit.
 
-## 2026-11-29: learned reader (lexicon ratchet), Agent Lightning proposer, ConText rules (all OPEN)
+## 2026-11-29: learned reader (lexicon ratchet), ConText rules (all OPEN)
 
 - **Adopted lex-v2** (`src/evidence/data/learned_lexicon.json`, 59 phrases, all synthetic-derived). The gate ran
   backward elimination on DiReCT dev half A and confirmed on half B. Please review the phrases, especially `dm`,
@@ -95,9 +95,10 @@ Full table and caveats: docs/LR_SOURCES.md. Code: src/evidence/lr_sources.py (ov
 - **Data rules**: real notes are read only by the local gate, which reports rates over the whole half (n >= 30).
   Adopted phrases are synthetic spans, but *which* of them survive depends on the dev notes. Please confirm that
   this selection is acceptable under the DUA.
-- **Agent Lightning APO** (WSL, 0.3.0): one paid stage-only rehearsal, 25 scored rollouts, 0 usable phrases (lex-v1,
-  rejected). The seed now carries the finding-key vocabulary and the run saves APO's best text. A second paid run
-  needs your approval.
+- **Agent Lightning APO proposer: removed.** Two paid stage-only runs (25 scored rollouts each) produced 0 accepted
+  phrases (lex-v1, lex-v3 rejected): the offline learner had already used up the synthetic training notes, and APO's
+  one edit per round rewrote the format. `learning/lightning_lexicon.py` was deleted; `ratchet.run(proposals=...)`
+  still accepts phrases from any source behind the same gates. The other Lightning work in `src/agent/` is unchanged.
 - **ConText rules** (`PRIORI_CONTEXT_RULES`, off): failed the gate (log loss 2.926 -> 2.951; confident
   out-of-catalog errors 7.9% -> 10.5%).
 - **Conformal prediction sets**: not adopted. The gold diagnosis gets ~0 probability in ~22% of dev half A cases,

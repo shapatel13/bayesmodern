@@ -3,8 +3,8 @@
 The engine reads a note with a deterministic keyword lexicon (``llm/extraction.py``). On DiReCT dev, cases the engine
 gets wrong carry about half the supporting evidence of the cases it gets right (1.35 vs 2.69 extracted findings that
 favour the gold diagnosis), so the reader, not the Bayesian arithmetic, is the bottleneck. This module adds a
-versioned layer of phrases on top of the hand-written lexicon. New phrases come from a proposer (offline span learner
-or Microsoft Agent Lightning APO, see ``learning/ratchet.py``) and enter the runtime only after a promotion gate.
+versioned layer of phrases on top of the hand-written lexicon. New phrases come from a proposer (an offline span learner,
+see ``learning/ratchet.py``) and enter the runtime only after a promotion gate.
 
 Rules that keep learning safe:
 - Learned phrases map to an existing finding key; they never change a likelihood ratio, prior or test.

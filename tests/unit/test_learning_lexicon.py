@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import sys
-import types
 
 import pytest
 
@@ -90,39 +88,19 @@ def test_gate_rules():
 
 def test_run_without_real_gate_stages_a_candidate(tmp_path):
     registry = tmp_path / "lexicon.json"
-    report = ratchet.run(proposer="offline", registry_path=registry)
+    report = ratchet.run(registry_path=registry)
     assert report["status"] == "candidate" and report["added"]
     saved = lexicon.load_registry(registry)
     assert saved["active_version"] == "lex-v0"                     # never activated without the real-data gate
     assert saved["versions"][-1]["status"] == "candidate"
 
 
-def test_lightning_proposals_go_through_the_same_screen(tmp_path):
+def test_external_proposals_go_through_the_same_screen(tmp_path):
     proposals = [LexiconEntry("jvd", "elevated_jvp"), LexiconEntry("heart failure", "elevated_jvp"),
                  LexiconEntry("pitting edema", "fever")]
-    report = ratchet.run(proposer="lightning", registry_path=tmp_path / "lex.json", lightning_proposals=proposals)
+    report = ratchet.run(registry_path=tmp_path / "lex.json", proposals=proposals)
     assert report["synthetic"]["rejected_by_rules"] == {"names_a_diagnosis": 1}
     assert {e["phrase"] for e in report["added"]} == {"jvd"}       # "pitting edema => fever" invents a finding
-
-
-def test_lightning_rollout_scores_the_lexicon_text(monkeypatch):
-    emitted = []
-    fake = types.SimpleNamespace(
-        rollout=lambda fn: fn,
-        emit_object=lambda obj, attributes, propagate: emitted.append(("object", obj, attributes)) or "span",
-        emit_reward=lambda value, propagate: emitted.append(("reward", value)) or "reward",
-    )
-    monkeypatch.setitem(sys.modules, "agentlightning", fake)
-    from learning.lightning_lexicon import create_lexicon_rollout_agent
-
-    note = next(n for n in ratchet.load_notes("train") if n["id"] == "syn-hf-1")
-    agent = create_lexicon_rollout_agent([])
-    agent(note, types.SimpleNamespace(template=lexicon.HEADER))
-    agent(note, types.SimpleNamespace(template=lexicon.HEADER + "jvd => elevated_jvp\nrales => crackles\n"))
-    rewards = [value for kind, value, *_ in emitted if kind == "reward"]
-    assert rewards[1] > rewards[0]
-    prompt = emitted[0][2]["gen_ai.prompt.0.content"]
-    assert "Synthetic note" in prompt and "elevated_jvp" in prompt
 
 
 def test_registry_add_version_archives_previous_active(tmp_path):

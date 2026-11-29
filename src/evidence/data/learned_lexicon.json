@@ -378,6 +378,275 @@
       "notes": [
         "59 new phrases"
       ]
+    },
+    {
+      "version": "lex-v3",
+      "status": "rejected",
+      "source": "lightning",
+      "based_on": "lex-v2",
+      "created_at": "2026-11-29T18:26:35+00:00",
+      "entries": [
+        {
+          "phrase": "bilateral effusions",
+          "key": "pleural_effusion"
+        },
+        {
+          "phrase": "sleeping in recliner",
+          "key": "orthopnea"
+        },
+        {
+          "phrase": "interstitial edema",
+          "key": "cxr_pulmonary_edema"
+        },
+        {
+          "phrase": "rigors",
+          "key": "fever"
+        },
+        {
+          "phrase": "febrile",
+          "key": "fever"
+        },
+        {
+          "phrase": "trop elevated",
+          "key": "troponin_positive"
+        },
+        {
+          "phrase": "dm",
+          "key": "diabetes_history"
+        },
+        {
+          "phrase": "calf swollen",
+          "key": "unilateral_calf_symptoms"
+        },
+        {
+          "phrase": "rle swelling",
+          "key": "unilateral_calf_symptoms"
+        },
+        {
+          "phrase": "black stools",
+          "key": "melena"
+        },
+        {
+          "phrase": "coffee-ground emesis",
+          "key": "active_gi_bleeding"
+        },
+        {
+          "phrase": "melanotic",
+          "key": "melena"
+        },
+        {
+          "phrase": "hypotensive",
+          "key": "hemodynamic_instability"
+        },
+        {
+          "phrase": "stiff neck",
+          "key": "neck_stiffness"
+        },
+        {
+          "phrase": "lethargic",
+          "key": "altered_mental_status"
+        },
+        {
+          "phrase": "kernig",
+          "key": "neck_stiffness"
+        },
+        {
+          "phrase": "meningismus",
+          "key": "neck_stiffness"
+        },
+        {
+          "phrase": "word-finding difficulty",
+          "key": "focal_neurologic_finding"
+        },
+        {
+          "phrase": "confused",
+          "key": "altered_mental_status"
+        },
+        {
+          "phrase": "encephalopathic",
+          "key": "altered_mental_status"
+        },
+        {
+          "phrase": "disoriented",
+          "key": "altered_mental_status"
+        },
+        {
+          "phrase": "mesial temporal",
+          "key": "temporal_lobe_mri_pattern"
+        },
+        {
+          "phrase": "leukocyte esterase",
+          "key": "pyuria"
+        },
+        {
+          "phrase": "+ nitrites",
+          "key": "nitrite_positive"
+        },
+        {
+          "phrase": "burning with urination",
+          "key": "dysuria"
+        },
+        {
+          "phrase": "inability to void",
+          "key": "suprapubic_fullness"
+        },
+        {
+          "phrase": "bladder distended",
+          "key": "suprapubic_fullness"
+        },
+        {
+          "phrase": "decreased uop",
+          "key": "oliguria"
+        },
+        {
+          "phrase": "palpable bladder",
+          "key": "suprapubic_fullness"
+        },
+        {
+          "phrase": "somnolent",
+          "key": "altered_mental_status"
+        },
+        {
+          "phrase": "pack-yr",
+          "key": "smoking_history"
+        },
+        {
+          "phrase": "unable to speak in full sentences",
+          "key": "increased_work_of_breathing"
+        },
+        {
+          "phrase": "co2 retainer",
+          "key": "hypercapnia"
+        },
+        {
+          "phrase": "reactive airway disease",
+          "key": "asthma_history"
+        },
+        {
+          "phrase": "between the shoulder blades",
+          "key": "back_pain"
+        },
+        {
+          "phrase": "pulse asymmetry",
+          "key": "pulse_deficit"
+        },
+        {
+          "phrase": "interscapular",
+          "key": "back_pain"
+        },
+        {
+          "phrase": "unequal bps",
+          "key": "pulse_deficit"
+        },
+        {
+          "phrase": "mca cutoff",
+          "key": "neuroimaging_stroke"
+        },
+        {
+          "phrase": "visceral pleural line",
+          "key": "pneumothorax_imaging"
+        },
+        {
+          "phrase": "t1dm",
+          "key": "diabetes_history"
+        },
+        {
+          "phrase": "n/v",
+          "key": "nausea_vomiting"
+        },
+        {
+          "phrase": "insulin",
+          "key": "diabetes_history"
+        },
+        {
+          "phrase": "deep rapid breathing",
+          "key": "kussmaul_respiration"
+        },
+        {
+          "phrase": "ketonuria",
+          "key": "ketones_positive"
+        },
+        {
+          "phrase": "gtc",
+          "key": "seizure"
+        },
+        {
+          "phrase": "tonic-clonic",
+          "key": "seizure"
+        },
+        {
+          "phrase": "post ictal",
+          "key": "postictal_state"
+        },
+        {
+          "phrase": "somnolence",
+          "key": "altered_mental_status"
+        },
+        {
+          "phrase": "heavy etoh",
+          "key": "alcohol_use"
+        },
+        {
+          "phrase": "boring through to the back",
+          "key": "pain_radiating_to_back"
+        },
+        {
+          "phrase": "fatty meal",
+          "key": "pain_with_meals"
+        },
+        {
+          "phrase": "burning retrosternal",
+          "key": "heartburn"
+        },
+        {
+          "phrase": "sour taste",
+          "key": "heartburn"
+        },
+        {
+          "phrase": "early satiety",
+          "key": "dyspepsia"
+        },
+        {
+          "phrase": "meloxicam",
+          "key": "nsaid_use"
+        },
+        {
+          "phrase": "dark stools",
+          "key": "melena"
+        },
+        {
+          "phrase": "better sitting forward",
+          "key": "positional_chest_pain"
+        },
+        {
+          "phrase": "worse supine",
+          "key": "positional_chest_pain"
+        }
+      ],
+      "gate": {
+        "synthetic_holdout": {
+          "base": {
+            "present_total": 95,
+            "recall": 0.8632,
+            "absent_accuracy": 1.0,
+            "gains": 0,
+            "false_gains": 0,
+            "false_examples": []
+          },
+          "candidate": {
+            "present_total": 95,
+            "recall": 0.8632,
+            "absent_accuracy": 1.0,
+            "gains": 0,
+            "false_gains": 0,
+            "false_examples": []
+          }
+        },
+        "real": null
+      },
+      "notes": [
+        "0 new phrases (not adopted)"
+      ]
     }
   ]
 }

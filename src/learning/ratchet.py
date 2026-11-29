@@ -1,7 +1,6 @@
 """Lexicon ratchet: propose phrases, keep them only if the engine gets better on notes the proposer never saw.
 
-    PYTHONPATH=src python -m learning.ratchet [--proposer offline|lightning] [--direct-root <DiReCT samples dir>]
-                                              [--stage-only] [--out <dir>]
+    PYTHONPATH=src python -m learning.ratchet [--direct-root <DiReCT samples dir>] [--stage-only] [--out <dir>]
 
 Pipeline (each arrow is a gate; a failure leaves the active lexicon unchanged):
 
@@ -14,11 +13,10 @@ Pipeline (each arrow is a gate; a failure leaves the active lexicon unchanged):
                       scope), confident errors on out-of-catalog cases not up
         -> registry: active (pass), candidate (pass with --stage-only, or no real-data gate), rejected (fail)
 
-Proposers:
-- ``offline`` (default, free, deterministic): learns the labelled phrase spans the current lexicon misses.
-- ``lightning``: Microsoft Agent Lightning APO edits the lexicon text from scored rollouts on the synthetic TRAIN
-  notes (``learning/lightning_lexicon.py``). Needs WSL/Linux, the ``lightning`` extra and offline-eval OpenAI
-  credentials; it is billable. Only synthetic notes are ever sent to the model.
+Proposer: an offline span learner (free, deterministic) that learns the labelled phrase spans the current lexicon
+misses. ``run(proposals=...)`` accepts phrases from any other source; they face the same gates. (Microsoft Agent
+Lightning APO was tried as a proposer in two paid runs, registry versions lex-v1 and lex-v3, and produced no phrase
+the gate would accept, so it was removed.)
 
 Credentialed notes never leave this process: the real-data gate reads them locally and prints only rates over the
 whole half (n >= 30), as the project's data rules require.
@@ -252,26 +250,17 @@ def _suppress(summary: dict) -> dict:
 # --------------------------------------------------------------------------------------------- driver
 
 
-def run(*, proposer: str = "offline", direct_root: str | None = None, stage_only: bool = False,
+def run(*, direct_root: str | None = None, stage_only: bool = False,
         registry_path: Path = lexicon.REGISTRY_PATH, out_dir: Path | None = None,
-        lightning_proposals: Sequence[LexiconEntry] | None = None) -> dict:
+        proposals: Sequence[LexiconEntry] | None = None) -> dict:
     registry = lexicon.load_registry(registry_path)
     based_on = registry["active_version"]
     base = lexicon.version_entries(registry, based_on)
     train, holdout = load_notes("train"), load_notes("holdout")
+    proposer = "offline" if proposals is None else "external"
     report: dict = {"proposer": proposer, "based_on": based_on, "synthetic": {}, "real": None, "notes": []}
 
-    if proposer == "offline":
-        raw = propose_offline(train, base)
-    elif proposer == "lightning":
-        if lightning_proposals is None:
-            from learning.lightning_lexicon import propose_with_lightning
-
-            lightning_proposals, info = propose_with_lightning(train, base)
-            report["lightning"] = info
-        raw = list(lightning_proposals)
-    else:
-        raise ValueError(f"unknown proposer {proposer}")
+    raw = propose_offline(train, base) if proposals is None else list(proposals)
 
     valid, rejected = lexicon.validate(raw, base)
     screened, dropped = precision_screen(valid, train, base)
@@ -327,18 +316,14 @@ def run(*, proposer: str = "offline", direct_root: str | None = None, stage_only
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--proposer", choices=["offline", "lightning"], default="offline")
     parser.add_argument("--direct-root", default=None, help="DiReCT samples folder; needs PRIORI_ENABLE_MIMIC=true")
     parser.add_argument("--stage-only", action="store_true", help="never activate; record a candidate")
     parser.add_argument("--out", default=None)
     args = parser.parse_args(argv)
-    if args.proposer == "lightning":   # keep APO's INFO log (scores, beam) visible; it only ever sees synthetic notes
-        logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
-    else:
-        logging.disable(logging.WARNING)
+    logging.disable(logging.WARNING)
     if args.direct_root and os.environ.get("PRIORI_ENABLE_MIMIC", "").lower() != "true":
         parser.error("the real-data gate reads credentialed notes; set PRIORI_ENABLE_MIMIC=true")
-    report = run(proposer=args.proposer, direct_root=args.direct_root, stage_only=args.stage_only,
+    report = run(direct_root=args.direct_root, stage_only=args.stage_only,
                  out_dir=Path(args.out) if args.out else None)
     print(json.dumps({k: v for k, v in report.items() if k != "added"}, indent=2))
     print(f"added {len(report['added'])} phrases -> {report['version']} ({report['status']})")
