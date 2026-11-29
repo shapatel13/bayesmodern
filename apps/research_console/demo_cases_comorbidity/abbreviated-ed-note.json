@@ -1,0 +1,48 @@
+{
+ "id": "abbreviated-ed-note",
+ "title": "Shorthand note: what the self-taught reader adds",
+ "intended_path": "Toggle 'Learned reader' off: the hand-written reader finds almost nothing in this shorthand and puts nearly all probability outside the catalog. On: 'melanotic', 'coffee-ground emesis', 'hypotensive', 'meloxicam' are read as findings and upper GI bleed leads; then demand ischemia appears once troponin is ordered.",
+ "vignette": "67M on daily meloxicam p/w 2 days of melanotic stools and one episode of coffee-ground emesis.",
+ "history_and_exam": "Lightheaded. Hypotensive to 86/50, HR 118. Pale, diaphoretic.",
+ "results": {
+  "cbc": {
+   "text": "Hgb 6.9 (baseline 13), platelets 240.",
+   "findings": {
+    "low_hemoglobin": true,
+    "severe_anemia": true
+   }
+  },
+  "basic_metabolic_panel": {
+   "text": "BUN 58, creatinine 1.1.",
+   "findings": {
+    "bun_creatinine_ratio_gt_30": true
+   }
+  },
+  "hs_troponin": {
+   "text": "Troponin T 0.06, rising to 0.11.",
+   "findings": {
+    "troponin_positive": true
+   }
+  },
+  "ecg": {
+   "text": "ECG: sinus tachycardia 118, diffuse ST depression without ST elevation.",
+   "findings": {
+    "ecg_ischemia": true,
+    "atrial_fibrillation_rhythm": false
+   }
+  },
+  "pt_inr": {
+   "text": "INR 1.1.",
+   "findings": {
+    "supratherapeutic_inr": false
+   }
+  },
+  "upper_endoscopy": {
+   "text": "EGD: 1.5 cm duodenal ulcer with a visible vessel, treated endoscopically.",
+   "findings": {
+    "active_gi_bleeding": true
+   }
+  }
+ },
+ "notice": "Synthetic case written from clinical knowledge for demonstration. Not a real patient."
+}

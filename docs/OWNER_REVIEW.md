@@ -86,3 +86,22 @@ Full table and caveats: docs/LR_SOURCES.md. Code: src/evidence/lr_sources.py (ov
 - **[OPEN]** Mechanism strengths and mechanism -> finding activations are estimates (`estimate:comorbidity_dag_v1`).
 - **[OPEN]** Multi-label base rates count acute/unspecified HF codes anywhere (chronic stable HF codes excluded) and GERD/peptic ulcer only as principal; AF codes cannot separate chronic from acute AF, so P(AF) means "AF present", not "AF needing acute treatment".
 - **[OPEN]** Decision losses (src/evidence/data/decision_losses.json): harm of missing vs needlessly treating each diagnosis, the treatment thresholds they imply, the test-harm weights, and the exchange rate of $1,000 per harm unit.
+
+## 2026-11-29: learned reader (lexicon ratchet), Agent Lightning proposer, ConText rules (all OPEN)
+
+- **Adopted lex-v2** (`src/evidence/data/learned_lexicon.json`, 59 phrases, all synthetic-derived). The gate ran
+  backward elimination on DiReCT dev half A and confirmed on half B. Please review the phrases, especially `dm`,
+  `insulin` (diabetes history) and `hypotensive` (hemodynamic instability). Turn off with `PRIORI_LEARNED_LEXICON=off`.
+- **Data rules**: real notes are read only by the local gate, which reports rates over the whole half (n >= 30).
+  Adopted phrases are synthetic spans, but *which* of them survive depends on the dev notes. Please confirm that
+  this selection is acceptable under the DUA.
+- **Agent Lightning APO** (WSL, 0.3.0): one paid stage-only rehearsal, 25 scored rollouts, 0 usable phrases (lex-v1,
+  rejected). The seed now carries the finding-key vocabulary and the run saves APO's best text. A second paid run
+  needs your approval.
+- **ConText rules** (`PRIORI_CONTEXT_RULES`, off): failed the gate (log loss 2.926 -> 2.951; confident
+  out-of-catalog errors 7.9% -> 10.5%).
+- **Conformal prediction sets**: not adopted. The gold diagnosis gets ~0 probability in ~22% of dev half A cases,
+  so 80-90% coverage needs the whole candidate list (~6.5 labels).
+- **Prompt registry**: the active LLM extraction prompt is `apo-prompt_420241b212f6`, whose template is the test
+  fixture text "Mirrored candidate". Unit tests appear to have written to the runtime registry. It only matters
+  when live LLM extraction is on; please restore a real prompt before using that path.

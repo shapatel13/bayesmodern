@@ -30,6 +30,8 @@ from evidence.complaints import parse_presentation  # noqa: E402
 from evidence.cost_catalog import TEST_CATALOG  # noqa: E402
 from evidence.disease_profiles import DISEASE_PROFILES  # noqa: E402
 from evidence.pricing import CLINICIAN_VISIT_COST  # noqa: E402
+from learning import lexicon  # noqa: E402
+from learning.ratchet import extract_states  # noqa: E402
 from ui import dec2_views as views  # noqa: E402
 
 CASE_DIRS = (Path(__file__).parent / "demo_cases_comorbidity", Path(__file__).parent / "demo_cases")
@@ -52,6 +54,13 @@ st.set_page_config(page_title="PRIORI-X", layout="wide")
 @st.cache_resource
 def orchestrator():
     return build_offline_orchestrator(empirical_priors=True)
+
+
+@st.cache_resource
+def lightning_status():
+    from agent.lightning_adapter import detect_lightning_runtime
+
+    return detect_lightning_runtime()
 
 
 def load_cases() -> dict[str, dict]:
@@ -85,8 +94,14 @@ with st.sidebar:
     per_unit = st.select_slider("Value of avoiding one unit of harm", options=[250, 500, 1000, 2000, 5000],
                                 value=int(config()["dollars_per_harm_unit"]), format_func=usd,
                                 help="Exchange rate between dollars and harm. Lower = more frugal testing.")
-    if st.button("Reset case") or st.session_state.get("case_id") != case_id:
-        st.session_state.update(case_id=case_id, structured={}, ordered=[], log=[], snapshots=[])
+    registry = lexicon.load_registry()
+    learned_version = registry["active_version"]
+    learned_entries = lexicon.version_entries(registry, learned_version)
+    use_learned = st.toggle(f"Learned reader ({learned_version}, {len(learned_entries)} phrases)", value=True,
+                            help="Phrases the system taught itself and kept only after passing its gates (section 4).")
+    if (st.button("Reset case") or st.session_state.get("case_id") != case_id
+            or st.session_state.get("learned") != use_learned):
+        st.session_state.update(case_id=case_id, learned=use_learned, structured={}, ordered=[], log=[], snapshots=[])
     st.caption("Research use only. Synthetic cases; no patient data. Not a clinical decision tool. "
                "Deterministic engine: no language model in the reasoning path.")
 
@@ -96,7 +111,9 @@ for slug in st.session_state["ordered"]:
     result = case["results"].get(slug)
     if result and result.get("text") and not result.get("findings"):
         text += f"\n\n{result['text']}"
-report = _analyze(orchestrator(), case_id, text, st.session_state["structured"], st.session_state["ordered"])
+reader = learned_entries if use_learned else []
+with lexicon.using(reader):
+    report = _analyze(orchestrator(), case_id, text, st.session_state["structured"], st.session_state["ordered"])
 post = views.posterior_map(report)
 single = {e.slug: float(e.posterior) for e in report.differential.ranked}
 complaint = parse_presentation(text).complaint
@@ -259,3 +276,60 @@ with tab_sources:
     st.caption("LR+ = sensitivity / (1 - specificity); LR- = (1 - sensitivity) / specificity. Tiers: sourced (read in "
                "the PubMed abstract), approximate (published value via a secondary summary), estimated (clinical "
                "judgment, owner review).")
+
+# ---------------------------------------------------------------- 4. how it learns -----------------------------------
+st.markdown("### 4. How it learns, safely")
+st.caption("Only the reader learns. The probabilities, likelihood ratios, priors and test logic never train. A proposer "
+           "(offline span learner, or Microsoft Agent Lightning APO) suggests phrases from synthetic notes; each phrase "
+           "must pass a precision screen, a synthetic holdout, and a local check on real notes that no model ever sees. "
+           "Fail any gate and the active reader stays as it was.")
+left, right = st.columns([2, 3])
+with left:
+    st.markdown("**On this case**")
+    on, off = extract_states(text, learned_entries), extract_states(text, [])
+    gained = [k for k, v in on.items() if v and off.get(k) is not True]
+    if gained:
+        labels = lexicon.finding_labels()
+        lowered = text.lower()
+        for key in gained:
+            phrase = next((e.phrase for e in learned_entries if e.key == key and lexicon.signal_state(lowered, e.phrase)), "")
+            st.write(f"'{phrase}' -> {labels.get(key, key)}")
+        with lexicon.using([]):
+            baseline = _analyze(orchestrator(), case_id, text, st.session_state["structured"], st.session_state["ordered"])
+        base_post = views.posterior_map(baseline)
+        base_named = sorted(((k, v) for k, v in base_post.items() if k != views.voi.OTHER), key=lambda kv: -kv[1])
+        base_joint = from_report(baseline).co_existing(0.5)
+        st.caption(f"Hand-written reader only: {len([k for k, v in off.items() if v])} findings, top label "
+                   f"{name(base_named[0][0]) if base_named else 'none'} {pct(base_named[0][1]) if base_named else ''}, "
+                   f"{len(base_joint)} likely conditions, {pct(base_post.get(views.voi.OTHER, 0.0))} outside the catalog. "
+                   f"With learned phrases: {len([k for k, v in on.items() if v])} findings.")
+    else:
+        st.write("No learned phrase changes how this note is read.")
+with right:
+    st.markdown("**Every version the ratchet tried**")
+    history = []
+    for row in registry["versions"]:
+        gate = row.get("gate") or {}
+        hold = (gate.get("synthetic_holdout") or {})
+        real = gate.get("real") or {}
+        b, c = real.get("all_dev_base") or {}, real.get("all_dev_candidate") or {}
+        history.append({
+            "version": row["version"], "proposer": row["source"], "decision": row["status"],
+            "phrases": len(row["entries"]),
+            "synthetic recall": (f"{hold['base']['recall']:.0%} -> {hold['candidate']['recall']:.0%}" if hold else ""),
+            "real notes top-1": (f"{b['top1']:.1%} -> {c['top1']:.1%}" if b.get("top1") is not None else ""),
+            "real notes log loss": (f"{b['logloss']:.3f} -> {c['logloss']:.3f}" if b.get("logloss") is not None else ""),
+        })
+    st.dataframe(history, use_container_width=True, hide_index=True)
+    active_row = next(v for v in registry["versions"] if v["version"] == learned_version)
+    real = (active_row.get("gate") or {}).get("real") or {}
+    if real.get("all_dev_base"):
+        b, c = real["all_dev_base"], real["all_dev_candidate"]
+        dropped = ", ".join(k.replace("_", " ") for k in real.get("groups_dropped_on_A", [])) or "none"
+        st.write(f"**{learned_version} on real notes** (DiReCT dev, {b['n_in_scope']} in-scope + {b['n_out_of_scope']} "
+                 f"out-of-catalog): top-1 {b['top1']:.1%} -> {c['top1']:.1%}, log loss {b['logloss']:.3f} -> "
+                 f"{c['logloss']:.3f}, confident out-of-catalog errors {b['oos_silent_confident']:.1%} -> "
+                 f"{c['oos_silent_confident']:.1%}. Phrase groups the real notes rejected: {dropped}.")
+    lightning = lightning_status()
+    st.caption(f"Agent Lightning here: {lightning.mode} ({lightning.reason}) Real-notes columns: DiReCT dev, local, "
+               "aggregates only; the frozen held-out sets were not used.")

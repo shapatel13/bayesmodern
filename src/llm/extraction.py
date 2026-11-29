@@ -292,17 +292,12 @@ def _keyword_signal_state(lowered: str, needle: str) -> bool | None:
         index = lowered.find(needle, search_start)
         if index == -1:
             break
-        prefix = lowered[max(0, index - 80):index]
-        negated = False
-        for cue in NEGATION_PREFIXES:
-            cue_index = prefix.rfind(cue)
-            if cue_index == -1:
-                continue
-            boundary_index = max(prefix.rfind("."), prefix.rfind(";"), prefix.rfind(":"), prefix.rfind("\n"))
-            if cue_index > boundary_index:
-                negated = True
-                break
-        states.append(not negated)
+        # Same 80-character negation rule as before unless PRIORI_CONTEXT_RULES=on (learning/context_rules.py).
+        from learning.context_rules import mention_state
+
+        state = mention_state(lowered, index, index + len(needle), NEGATION_PREFIXES)
+        if state is not None:
+            states.append(state)
         search_start = index + len(needle)
     if not states:
         return None
@@ -800,6 +795,9 @@ def _keyword_extract_context(case_id: str, note_text: str) -> ClinicalDecisionCo
         if needle in lowered:
             findings_by_key[key] = ClinicalFinding(key=key, label=label, present=False)
     numeric_findings, numeric_values, units = _extract_numeric_findings(note_text)
+    from learning.lexicon import apply_learned  # gated, versioned phrases (learning/ratchet.py); local import avoids a cycle
+
+    apply_learned(lowered, findings_by_key)
     findings_by_key.update(numeric_findings)
     _augment_expansion_findings(lowered, findings_by_key)
     medications = sorted({canonical for needle, canonical in KEYWORD_MEDICATIONS.items() if needle in lowered})

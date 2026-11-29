@@ -55,6 +55,10 @@ and counts the cost."** Alternative: **"From diagnosis to decision."**
    (radiation, contrast, invasiveness, bleeding); testing stops when no test pays for itself.
 5. **Cost-aware sequential diagnosis.** Step through a case: order a test, see the result, watch all probabilities
    update, see the running cost.
+6. **A reader that teaches itself, behind a gate.** The only learning part is the note reader's phrase lexicon.
+   A proposer (an offline span learner, or Microsoft Agent Lightning's automatic prompt optimization, APO) suggests
+   phrases from synthetic training notes; a phrase ships only after a precision screen, a synthetic holdout, and a
+   local check on real notes that no language model ever sees. The probabilities and likelihood ratios never train.
 
 ---
 
@@ -69,6 +73,9 @@ and counts the cost."** Alternative: **"From diagnosis to decision."**
 - **Harm-based test selection with treatment sets**, where a dearer or riskier test must avoid more harm to be
   ordered: a decision-theoretic loss, not an accuracy proxy.
 - **Provenance on every number**, visible to the clinician.
+- **Self-improvement that cannot leak or regress**: the learner and any LLM see only synthetic notes; real notes
+  are used only as a local pass/fail gate (aggregates, cells < 30 suppressed). In its first round the gate rejected
+  four phrase groups that looked right on synthetic notes but hurt real ones.
 - **No LLM in the reasoning path**: deterministic, reproducible, cheap to run, and credentialed data never leaves
   the machine. (LLMs could sit at the edges, e.g. reading free text, without touching the reasoning.)
 
@@ -139,6 +146,24 @@ Reference only, not head-to-head (different gatekeeper, judge and disease set): 
 
 ---
 
+### 6c. Self-improvement, with the gate doing its job (development data only)
+
+- **Why the reader**: on DiReCT development notes, cases the engine gets wrong have half the supporting evidence
+  extracted of cases it gets right (1.35 vs 2.69 findings that favour the true diagnosis; 62 misses, 67 hits). The
+  bottleneck is reading, not the arithmetic.
+- **Round 1 (offline proposer)**: 80 candidate phrases from 45 synthetic training notes; 66 pass the rules and the
+  precision screen. On 25 unseen synthetic notes, finding recall rises **57% -> 92% with zero false findings**.
+- **Real notes decide**: on DiReCT development (local only), all 66 phrases together would have *lowered* top-1
+  (51.9% -> 49.6%; original scope 78.2% -> 74.5%). The gate removed the four phrase groups responsible (JVD, crackles,
+  dyspnea, venous congestion) on one half and confirmed on the other. The adopted version (lex-v2, 59 phrases) leaves
+  top-1 unchanged (51.9%, original scope 78.2%), log loss slightly better (2.926 -> 2.922), confident out-of-catalog
+  errors unchanged (7.9%). On shorthand notes it changes the answer (demo: GI bleed 0% -> 88%).
+- **Agent Lightning**: integrated as a proposer (Agent Lightning 0.3, APO, WSL2). A free dry run drove the rollouts
+  and rewards end to end; one paid rehearsal ran 25 scored rollouts but returned no usable phrases (version lex-v1,
+  rejected). It is wired in and gated, not yet a source of gains.
+- **Also tried and rejected by the same gate**: ConText-style negation rules (medspaCy's algorithm): top-1 unchanged,
+  log loss worse, confident out-of-catalog errors 7.9% -> 10.5%. Kept off.
+
 ## 7. Honest limitations (put on one slide; this audience will respect it)
 
 - The new diagnoses run mostly on **estimated** LRs; top-1 accuracy on the newly scorable cases is 32% (vs 78% on the
@@ -149,6 +174,9 @@ Reference only, not head-to-head (different gatekeeper, judge and disease set): 
   the treatment set (2.6 vs 3.4 conditions per case) and treats the true diagnosis at least as often (55% vs 51%), but
   costs more ($1,807 vs $1,026) and has lower top-1 accuracy (28% vs 34%).
 - Harm values and many DAG strengths are clinical estimates awaiting review; ICD codes are an imperfect reference.
+- Self-improvement so far makes the reader **safer to extend, not more accurate** on real notes: the adopted
+  phrases help shorthand notes but do not move DiReCT top-1. The gate reuses the development split (the frozen test
+  sets are untouched), so repeated rounds could overfit it.
 - Retrospective, single-center data (MIMIC-IV, BIDMC). Research prototype, not a clinical decision tool.
 
 ---
@@ -171,10 +199,14 @@ Start: `streamlit run apps/research_console/priorix_demo.py` from the repository
 4. **"GI bleed with demand ischemia"**. A rising troponin is attributed to demand ischemia from anemia and
    hypotension rather than to a coronary plaque: the point is that anticoagulating for "ACS" would be harmful.
 5. Move the **value of avoiding one unit of harm** slider: cheaper settings order fewer tests.
+6. **"Shorthand note: what the self-taught reader adds"**. Switch **Learned reader** off: the hand-written reader
+   sees almost nothing and puts >99% outside the catalog. Switch it on: 'melanotic', 'coffee-ground emesis',
+   'hypotensive', 'meloxicam' become findings and upper GI bleed leads at 88%. Scroll to **4. How it learns**: the
+   version history, and the four phrase groups the real notes rejected.
 
 ---
 
-## 9. Slide outline (12 slides)
+## 9. Slide outline (13 slides)
 
 | # | Title | Content | Visual |
 |---|---|---|---|
@@ -189,7 +221,8 @@ Start: `streamlit run apps/research_console/priorix_demo.py` from the repository
 | 9 | The comorbidity DAG | clinical directions + MIMIC strengths | artifacts/figures/comorbidity/edge_strengths.png |
 | 10 | One label, or several? | COPD + edema example; treatment thresholds | artifacts/figures/comorbidity/single_vs_joint.png |
 | 11 | Finding co-existing conditions | 45.6% vs 8.9% | artifacts/figures/comorbidity/multilabel_validation.png |
-| 12 | Limitations and next steps | section 7; next: source the new LRs, external validation on eICU, clinician review | none |
+| 12 | It learns, and refuses to learn the wrong thing | reader bottleneck (1.35 vs 2.69); 57% -> 92% synthetic recall; real-note gate rejects JVD/crackles; lex-v2 adopted with no regression; Agent Lightning as proposer | demo section 4 screenshot |
+| 13 | Limitations and next steps | section 7; next: source the new LRs, external validation on eICU, clinician review | none |
 
 Speaker-note themes: honesty about uncertainty is a feature; the model shows its work; the clinician decides.
 
